@@ -8,6 +8,11 @@
 <meta property="og:title" content="Hebra: tu pelo también hace la maleta">
 <meta property="og:description" content="Diagnóstico capilar, agua y clima de 93 destinos y lectura de etiquetas. Ciencia cosmética explicada por una química.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://hebracapilar.github.io/">
+<meta property="og:image" content="https://hebracapilar.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Paula Clemente Carazo">
 <meta name="theme-color" content="#0c4a55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -139,8 +144,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .steps2 div{padding:14px 16px}
 .steps2 b{display:block;font:600 14px var(--head);margin-bottom:4px}
 .steps2 p{font-size:14.5px;margin:0;text-align:left}
-.paulaMini{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
-.paulaMini .pm{width:120px;height:120px;border-radius:50%;background:var(--lag);display:grid;place-items:center;color:#eaf6f5;font:700 56px var(--brand)}
+.paulaMini{display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;align-items:center}
+.paulaMini .pm{width:140px;height:140px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--sand)}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{max-width:300px;order:2}.quick{grid-template-columns:1fr 1fr}.quick .d,.quick .btn{grid-column:1/-1}.tools3{grid-template-columns:1fr}.install{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr 1fr;gap:24px 0}.fact:nth-child(3){border-left:0;padding-left:0}}
 @media(max-width:560px){.steps2{grid-template-columns:1fr}.paulaMini{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr;gap:20px}.fact,.fact:nth-child(3){border-left:0;padding-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:16px}.fact:first-child{border-top:0;padding-top:0}.art{max-width:220px}}
 </style>
@@ -215,8 +220,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="phone" aria-hidden="true"><div><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#0f5a67"/><path d="M7 22c4-1 5-7 9-8s4 4 9-4" fill="none" stroke="#ff6a4d" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="10" r="2.4" fill="#ffd8c8"/></svg>hebra</div></div>
 </div></div>
 <div class="band"><div class="wrap paulaMini">
-  <div class="pm" aria-hidden="true">P</div>
-  <div><span class="kick">Quién está detrás</span><h3 style="font-size:24px">Hecho por Paula, química cosmética</h3><p>Paula formula productos capilares. Hebra nace de una pregunta que le hacen todo el tiempo: ¿por qué mi pelo está perfecto en casa y fatal en vacaciones? La respuesta casi nunca es el producto: es el agua, el aire, el sol y lo que la fibra arrastra de antes. <a href="#paula">Conoce a Paula</a>.</p></div>
+  <img class="pm" src="paula.jpg" alt="Paula Clemente Carazo" width="140" height="140" loading="lazy">
+  <div><span class="kick">Quién está detrás</span><h3 style="font-size:24px">Paula Clemente Carazo, química cosmética</h3><p>Química por la Universidad de Murcia, con un máster en Química Aplicada y Farmacológica y otro en Dermocosmética y Formulación. Hoy desarrolla y reformula productos de cuidado capilar en el laboratorio. Hebra nace de una pregunta que le hacen todo el tiempo: ¿por qué mi pelo está perfecto en casa y fatal en vacaciones? <a href="#paula">Conoce su trayectoria</a>.</p></div>
 </div></div>
 </section>
 
@@ -430,9 +435,24 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .bib li{margin-bottom:9px;break-inside:avoid;text-align:left}
 .bib h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:22px 0 4px;column-span:all}
 .paula{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
-.monogram{aspect-ratio:4/5;border-radius:2px;background:var(--lag);overflow:hidden;max-width:380px}
-.monogram svg{width:100%;height:100%;display:block}
-@media(max-width:900px){.sci{grid-template-columns:1fr 1fr}.fiber,.paula{grid-template-columns:1fr}}
+.ph{margin:0;max-width:400px;position:relative}
+.ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:2px}
+.ph figcaption{background:var(--lag);color:#d7ecea;padding:14px 16px;font-size:13.5px}
+.ph figcaption b{display:block;color:#fff;font:600 16px var(--head)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}
+.stats div{padding:14px 12px 14px 0}
+.stats div+div{padding-left:14px;border-left:1px solid var(--line)}
+.stats b{display:block;font:600 34px/1 var(--head);color:var(--lagT)}
+.stats span{font-size:13.5px;color:var(--mute)}
+.tagp{font:500 12.5px var(--mono);padding:6px 10px;border-radius:2px;background:var(--lag2)}
+.tl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);margin-top:40px;border-top:1px solid var(--ink);padding-top:24px}
+.tlh{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 20px 22px;font-size:14.5px;color:var(--mute)}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--coral)}
+.tl li span{display:block;font:500 12px var(--mono);color:var(--coral);margin-bottom:2px}
+.tl li b{display:block;font:600 15.5px/1.35 var(--head);color:var(--ink);margin-bottom:3px}
+@media(max-width:900px){.sci{grid-template-columns:1fr 1fr}.fiber,.paula,.tl2{grid-template-columns:1fr}}
 @media(max-width:800px){.myths{grid-template-columns:1fr}.myth:nth-child(even){padding-left:0;border-left:0}.bib ol{columns:1}}
 @media(max-width:600px){.sci{grid-template-columns:1fr}.dz{grid-template-columns:1fr}}
 </style>
@@ -509,14 +529,34 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   </div>
   <div class="pane" data-pane="aprendeSub:paula" hidden>
     <div class="paula">
-      <div class="monogram"><svg viewBox="0 0 400 500" aria-hidden="true"><defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2c4"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient></defs><circle cx="300" cy="110" r="70" fill="url(#gP)" opacity=".9"/><path d="M40 430C110 330 120 230 200 200S320 140 360 60" fill="none" stroke="#e6ad7b" stroke-width="6" stroke-linecap="round"/><path d="M52 440C122 344 134 244 210 214S330 156 372 76" fill="none" stroke="#f2c79a" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><text x="200" y="330" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="180" font-weight="700" fill="#eaf6f5">P</text></svg></div>
+      <figure class="ph"><img src="paula.jpg" alt="Paula Clemente Carazo" width="640" height="640" loading="lazy"><figcaption><b>Paula Clemente Carazo</b>Química, especialista en formulación cosmética capilar</figcaption></figure>
       <div>
-        <h3 style="font-size:28px">Hecho por Paula, química cosmética</h3>
-        <p class="lead">Paula formula productos capilares. Su trabajo es decidir qué molécula va en qué porcentaje para que un champú limpie sin arrasar o para que un acondicionador funcione igual en Bilbao que en Valencia.</p>
-        <p>Hebra nace de una pregunta que le hacen todo el tiempo: ¿por qué mi pelo está perfecto en casa y fatal en vacaciones? La respuesta casi nunca es el producto. Es el agua, el aire, el sol y lo que la fibra arrastra de antes. Aquí lo traduce a decisiones concretas y a lo que tienes que buscar en la etiqueta.</p>
-        <p>Sin marcas ni enlaces patrocinados: solo ingredientes, mecanismos y la evidencia que hay detrás, con sus límites. Hebra orienta, no diagnostica. Si tienes dermatitis, caída intensa o una reacción, consulta con dermatología.</p>
+        <span class="kick">Quién está detrás</span>
+        <h3 style="font-size:30px">Química de formación, formuladora de oficio</h3>
+        <p class="lead">Paula es química por la Universidad de Murcia y se ha especializado en formulación cosmética. Su trabajo diario es decidir qué molécula va en qué porcentaje para que un champú limpie sin arrasar o para que un acondicionador funcione igual en Bilbao que en Valencia.</p>
+        <p>Antes de llegar a la cosmética pasó por el laboratorio clínico, la investigación en síntesis orgánica y fotoquímica, y la formulación de nanopartículas para terapia génica. Esa mezcla de química médica, control de calidad y desarrollo de producto es la que hay detrás de cada recomendación de Hebra: entender el mecanismo, medir y no prometer más de lo que la evidencia permite.</p>
+        <div class="stats"><div><b>8</b><span>años dedicada a la química</span></div><div><b>4</b><span>titulaciones universitarias y de posgrado</span></div><div><b>6</b><span>etapas de experiencia en laboratorio</span></div></div>
+        <div class="chips" style="margin-top:6px"><span class="tagp">Formulación cosmética</span><span class="tagp">Cuidado capilar</span><span class="tagp">I+D</span><span class="tagp">Estabilidad y compatibilidad</span><span class="tagp">Materias primas</span><span class="tagp">Buenas Prácticas de Fabricación</span><span class="tagp">Escalado industrial</span></div>
+        <p style="margin-top:18px"><a class="btn ghost" href="https://www.linkedin.com/in/paulaclementecarazo/" target="_blank" rel="noopener">Conecta con Paula en LinkedIn</a></p>
       </div>
     </div>
+    <div class="tl2">
+      <div><h4 class="tlh">Formación</h4><ol class="tl">
+        <li><span>2024 a 2025</span><b>Máster en Dermocosmética y Formulación</b>Universidad a Distancia de Madrid (UDIMA)</li>
+        <li><span>2024</span><b>Posgrado Experto en Cosmética y Dermofarmacia</b>ESNECA Business School</li>
+        <li><span>2022 a 2023</span><b>Máster en Química Aplicada y Farmacológica</b>Especialidad en Química Médica, Universitat Jaume I</li>
+        <li><span>2018 a 2022</span><b>Grado en Química</b>Universidad de Murcia</li>
+      </ol></div>
+      <div><h4 class="tlh">Experiencia</h4><ol class="tl">
+        <li><span>2025 a hoy</span><b>Desarrollo de fórmulas de cuidado capilar</b>Diseño de productos nuevos y reformulación de los existentes, estudios de estabilidad, coordinación de ensayos de seguridad, homologación de materias primas, compatibilidad con el envase y transferencia de las fórmulas a escala industrial.</li>
+        <li><span>2025</span><b>I+D en formulación cosmética</b>Desarrollo de fórmulas de distintos productos cosméticos, control de estabilidad y análisis de productos del mercado para detectar oportunidades de mejora.</li>
+        <li><span>2023 a 2024</span><b>Formulación, calidad y operaciones en laboratorio cosmético</b>Fabricación, acondicionamiento y etiquetado bajo Buenas Prácticas de Fabricación, sistemas de calidad y protocolos para fórmulas magistrales.</li>
+        <li><span>2023</span><b>I+D en nanomedicina</b>Formulación de polímeros terapéuticos y nanopartículas lipídicas para transportar material genético, con control de calidad y ensayos de transfección in vitro.</li>
+        <li><span>2023</span><b>Investigación universitaria</b>Trabajo de fin de máster en síntesis orgánica, caracterización espectroscópica y fotoquímica, y microbiología.</li>
+        <li><span>2021</span><b>Laboratorio clínico y biomédico</b>Análisis de muestras clínicas (bioquímica, hematología, serología), controles de calidad y estudios epidemiológicos, nutricionales y toxicológicos.</li>
+      </ol></div>
+    </div>
+    <p class="note" style="margin-top:20px">Hebra orienta, no diagnostica. Sin marcas ni enlaces patrocinados: solo ingredientes, mecanismos y la evidencia que hay detrás. Si tienes dermatitis, caída intensa o una reacción, consulta con dermatología.</p>
   </div>
 </div></div>
 </section>
