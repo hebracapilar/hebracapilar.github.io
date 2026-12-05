@@ -56,6 +56,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .seg button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--coral)}
 @media(max-width:760px){.cols2{columns:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vband{background:var(--lag);color:#eaf6f5}.vband h2{color:#fff}.vband p{color:#cfe5e3}.vband .kick{color:#ffd2c4}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.vbox{justify-self:center;width:100%;max-width:340px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#06262c;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.vbox video{width:100%;height:100%;display:block;object-fit:cover}
+.vact{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.vband .btn.ghost{color:#fff;border-color:#fff}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -192,7 +198,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <div class="facts"><div class="wrap band" style="padding-block:0">
   <div class="fact"><b>×3</b><p>más cobre absorbe un pelo dañado que uno sano. Por eso el rubio decolorado se vuelve verdoso en la piscina.</p></div>
   <div class="fact"><b>18 °C</b><p>de punto de rocío: a partir de aquí el aire está tan cargado de agua que la glicerina juega en tu contra.</p></div>
-  <div class="fact"><b>61 %</b><p>de los nadadores de élite japoneses estudiados tenía el pelo decolorado por la piscina, frente al 0 % del grupo control.</p></div>
+  <div class="fact"><b>61 %</b><p>de los nadadores de élite japoneses estudiados tenía el pelo decolorado por la piscina, frente al 0 % del grupo control.</p></div>
   <div class="fact"><b>0</b><p>filtros de ducha de carbón, KDF o vitamina C quitan la cal. Reducen el cloro; la dureza solo se elimina por intercambio iónico.</p></div>
 </div></div>
 <div class="band"><div class="wrap">
@@ -202,8 +208,17 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   <div class="tools3">
     <a class="tool" href="#mipelo"><div class="tex t1" aria-hidden="true"></div><span class="kick">Paso 1</span><h3>Mi pelo</h3><p>Forma, grosor, historial químico, calor, elasticidad y cuero cabelludo. Te devuelve tu ficha capilar y una rutina para casa.</p><span class="go-arrow">Empezar diagnóstico</span></a>
     <a class="tool" href="#viaje"><div class="tex t2" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="none"><g fill="none" stroke-linecap="round"><path d="M-10 230C60 160 90 100 170 90S300 40 410 -10" stroke="#c98a5a" stroke-width="5"/><path d="M-10 250C70 180 110 120 190 108S310 60 410 20" stroke="#e6ad7b" stroke-width="3"/><path d="M-10 270C80 200 130 140 210 126S320 80 410 50" stroke="#f2c79a" stroke-width="2"/></g></svg></div><span class="kick">Paso 2</span><h3>Viaje y agua</h3><p>Dureza del agua, punto de rocío, índice UV, viento y lluvia del destino en tus fechas, comparados con los de tu casa.</p><span class="go-arrow">Planificar un viaje</span></a>
-    <a class="tool" href="#etiquetas"><div class="tex t3" aria-hidden="true"><svg viewBox="0 0 400 250"><g font-family="IBM Plex Mono,monospace" font-size="15" fill="#0c4a55"><text x="28" y="56">Aqua</text><text x="28" y="86">Cetearyl Alcohol</text><text x="28" y="116">Behentrimonium Chloride</text><text x="28" y="146" fill="#e2553f">Glycerin</text><text x="28" y="176">Amodimethicone</text><text x="28" y="206" fill="#2f9e8a">Disodium EDTA</text></g></svg></div><span class="kick">Paso 3</span><h3>Etiquetas</h3><p>Pega la lista de ingredientes de cualquier producto y Hebra te explica qué hace cada uno con tu pelo y en tu destino.</p><span class="go-arrow">Leer una etiqueta</span></a>
+    <a class="tool" href="#etiquetas"><div class="tex t3" aria-hidden="true"><svg viewBox="0 0 400 250"><g font-family="IBM Plex Mono,monospace" font-size="15" fill="#0c4a55"><text x="28" y="56">Aqua</text><text x="28" y="86">Cetearyl Alcohol</text><text x="28" y="116">Behentrimonium Chloride</text><text x="28" y="146" fill="#e2553f">Glycerin</text><text x="28" y="176">Amodimethicone</text><text x="28" y="206" fill="#2f9e8a">Disodium EDTA</text></g></svg></div><span class="kick">Paso 3</span><h3>Rayos X de la etiqueta</h3><p>Escanea la lista de ingredientes con la cámara y descubre qué hace cada uno, dónde empieza el 1 % y si encaja con tu pelo y tu destino. También detecta dupes.</p><span class="go-arrow">Escanear una etiqueta</span></a>
   </div>
+</div></div>
+<div class="band vband"><div class="wrap vgrid">
+  <div>
+    <span class="kick">48 segundos de química</span>
+    <h2>¿Sabes qué lleva de verdad tu champú?</h2>
+    <p>La etiqueta ordena los ingredientes de más a menos cantidad, pero solo hasta el 1 %. A partir de ahí el orden es libre, y ahí es donde suelen ir los ingredientes que protagonizan el anuncio. Los Rayos X de Hebra te lo enseñan con la cámara del móvil, en segundos y sin salir de casa.</p>
+    <div class="vact"><a class="btn" href="#rayos">Escanear una etiqueta</a><a class="btn ghost" href="video.mp4" download="hebra-rayos-x.mp4">Descargar el vídeo</a></div>
+  </div>
+  <div class="vbox"><video src="video.mp4" poster="video-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Vídeo: qué lleva de verdad tu champú, con subtítulos"></video></div>
 </div></div>
 <div class="band" style="background:var(--lag2)"><div class="wrap install">
   <div>
@@ -372,35 +387,125 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 <!-- ===================== ETIQUETAS ===================== -->
 <section class="view" id="etiquetas" data-view="etiquetas" hidden>
 <style>
-.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
-.lab textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:3px;padding:14px;background:var(--card);font:400 14px/1.6 var(--mono);resize:vertical}
+.xhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:26px}
+.xhead h2{margin-bottom:.3em}
+.xhead .pr{font-size:15px;color:var(--mute);border-left:2px solid var(--coral);padding-left:16px;margin:0}
+.lab{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);align-items:start}
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.scan label{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;cursor:pointer;font:600 15px var(--head);border:1px solid var(--ink);text-align:center;padding:8px 14px}
+.scan label.pri{background:var(--ink);color:var(--bg)}
+.scan input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.scan svg{width:22px;height:22px;flex:none}
+.ocrp{height:6px;background:var(--lag2);border-radius:3px;overflow:hidden;margin:4px 0 10px;display:none}
+.ocrp i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+.ocrm{font-size:13.5px;color:var(--mute);min-height:20px;margin-bottom:8px}
+.lab textarea,.dupe textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:3px;padding:14px;background:var(--card);color:var(--ink);font:400 14px/1.6 var(--mono);resize:vertical}
+.xrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.xrow select{min-height:44px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);padding:0 12px;font:500 14px var(--body)}
 .ex{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.ex button{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
-.ing{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
-.ing span{font:400 12.5px/1.3 var(--mono);padding:6px 8px;border-radius:2px;border:1px solid transparent}
-.ing span i{font-style:normal;opacity:.6;margin-right:5px}
-.catlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:13.5px;margin-bottom:16px}
-.catlist div{display:flex;gap:8px;align-items:center}
-.catlist b{font:500 13px var(--mono);margin-left:auto}
-.sw{width:11px;height:11px;border-radius:2px;flex:none}
-.verd{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.verd li{padding:12px 14px;border-left:3px solid var(--line);background:var(--card);font-size:14.5px}
+.ex button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.xr{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:clamp(18px,3vw,32px)}
+.xr .empty{color:var(--mute);font-size:15px}
+.vhero{border-radius:3px;padding:20px 22px;color:#fff;margin:-4px 0 20px}
+.vhero.ok{background:#1f6f60}.vhero.mid{background:#a8641a}.vhero.no{background:#b33d29}.vhero.gen{background:var(--lag)}
+.vhero small{display:block;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin-bottom:6px}
+.vhero b{display:block;font:600 clamp(24px,3vw,32px)/1.1 var(--head);margin-bottom:6px}
+.vhero span{font-size:15px;opacity:.95}
+.three{list-style:none;margin:0 0 22px;padding:0;counter-reset:t}
+.three li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.three li::before{content:counter(t);width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font:600 14px var(--head)}
+.xwrap{position:relative;margin:34px 0 8px}.xbar{display:flex;height:46px;border-radius:3px;overflow:hidden;background:var(--lag2)}
+.xbar span{height:100%;border-right:1px solid rgba(255,255,255,.7);cursor:pointer;min-width:3px;transition:filter .15s}
+.xbar span:hover,.xbar span.on{filter:brightness(.88)}
+.xbar .low{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 4px,transparent 4px 8px)}
+.xline{position:absolute;top:-24px;bottom:-6px;border-left:2px dashed var(--coral);pointer-events:none}
+.xline em{position:absolute;top:0;left:6px;white-space:nowrap;font:500 11.5px var(--mono);color:var(--coral);font-style:normal}
+.xleg{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--mute);margin-bottom:20px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;border-top:1px solid var(--line);margin-bottom:20px}
+.role{padding:12px 0;border-bottom:1px solid var(--line)}
+.role h5{margin:0 0 6px;font:600 13px var(--head);display:flex;align-items:center;gap:8px}
+.role h5 i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chipx{display:flex;flex-wrap:wrap;gap:5px}
+.chipx button{font:400 12.5px/1.3 var(--mono);padding:5px 8px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.chipx button.lo{opacity:.62}
+.chipx button.fix{border-color:var(--mid)}
+.chipx button[aria-pressed=true]{background:var(--ink);color:var(--bg);opacity:1}
+.ifx{background:var(--lag2);border-radius:3px;padding:16px 18px;margin:0 0 20px;font-size:14.5px}
+.ifx h5{font:600 17px var(--head);margin:0 0 2px}
+.ifx .fn{font:500 12px var(--mono);color:var(--lagT);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ifx p{margin:0 0 .6em}
+.ifx a{font-weight:600}
+.verd{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.verd li{padding:12px 14px;border-left:3px solid var(--line);background:var(--bg);font-size:14.5px}
 .verd li b{display:block;font:600 14.5px var(--head);margin-bottom:2px}
-.verd li.good{border-color:var(--ok)}.verd li.warn{border-color:var(--mid)}.verd li.bad{border-color:var(--hi)}
-@media(max-width:900px){.lab{grid-template-columns:1fr}}
+.verd li.good{border-color:var(--ok)}.verd li.warn{border-color:var(--mid)}.verd li.bad{border-color:var(--hi)}.verd li.law{border-color:var(--lagT)}
+.xact{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.xr h4{margin:22px 0 10px}
+.dupe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.5vw,28px)}
+.dupe .scan{grid-template-columns:1fr}
+.dupe h4{display:flex;align-items:center;gap:10px}
+.dupe h4 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 14px var(--head);font-style:normal}
+.dpct{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-bottom:18px}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 40px var(--head)}
+.dcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.dcols>div{border-top:2px solid var(--line);padding-top:10px}
+.dcols h5{font:600 13px var(--head);margin:0 0 8px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.rule{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.rule .n{font:500 12px var(--mono);color:var(--coral)}
+.rule h3{font-size:19px;margin-top:6px}
+.rule p{font-size:15px;margin:0}
+@media(max-width:980px){.lab,.xhead{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.roles,.dupe,.dcols{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.dpct{grid-template-columns:1fr;justify-items:center;text-align:center}.scan{grid-template-columns:1fr}}
 </style>
 <div class="band" style="background:var(--sand);min-height:70vh"><div class="wrap">
-  <span class="kick">Lector de etiquetas INCI</span>
-  <h2>Pega la lista de ingredientes. Te decimos qué hace cada uno contigo</h2>
-  <div class="cols2" style="margin-bottom:24px"><p>Los ingredientes se declaran en nombre INCI y en orden decreciente de concentración hasta el 1 %; por debajo, el orden es libre. Lo que aparece en las primeras posiciones define el producto, y un activo «estrella» que sale después del perfume probablemente está en una dosis pequeña.</p><p>El lector reconoce más de 170 ingredientes frecuentes en cosmética capilar, los agrupa por función y los cruza con tu diagnóstico y con tu destino. No juzga marcas ni fórmulas completas: te ayuda a leer.</p></div>
+  <div class="xhead">
+    <div><span class="kick">Rayos X de la etiqueta</span>
+    <h2>Lo que lleva de verdad tu producto, explicado por una química</h2></div>
+    <p class="pr">Aquí no hay ingredientes buenos o malos ni semáforos de miedo. Hay ingredientes que encajan o no con tu pelo, tu agua y tu viaje. Las funciones siguen la nomenclatura INCI de CosIng (Comisión Europea) y COSMILE Europe.</p>
+  </div>
+  <div class="seg" role="tablist" data-seg="etiqSub"><button type="button" data-t="rayos" role="tab">Rayos X</button><button type="button" data-t="dupe" role="tab">¿Es un dupe?</button><button type="button" data-t="leer" role="tab">Cómo leer una etiqueta</button></div>
+
+  <div class="pane" data-pane="etiqSub:rayos">
   <div class="lab">
     <div>
+      <div class="scan">
+        <label class="pri"><input type="file" accept="image/*" capture="environment" data-ocr="inciIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>Escanear etiqueta</label>
+        <label><input type="file" accept="image/*" data-ocr="inciIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>Subir una foto</label>
+      </div>
+      <div class="ocrp" data-for="inciIn"><i></i></div>
+      <div class="ocrm" data-msg="inciIn">Fotografía solo la lista de ingredientes, con buena luz y el texto recto. También puedes pegarla.</div>
       <label for="inciIn" class="kick" style="margin-bottom:8px">Lista de ingredientes</label>
-      <textarea id="inciIn" placeholder="Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin"></textarea>
-      <div class="ex"><button type="button" data-ex="0">Ejemplo: champú</button><button type="button" data-ex="1">Ejemplo: mascarilla</button><button type="button" data-ex="2">Ejemplo: leave-in</button><button type="button" data-ex="3">Ejemplo: protector solar capilar</button></div>
-      <p class="note">Los ejemplos son fórmulas genéricas inventadas para ilustrar, no productos reales.</p>
+      <textarea id="inciIn" placeholder="Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin" spellcheck="false"></textarea>
+      <div class="xrow"><label for="xType" class="note" style="margin:0">Tipo de producto</label>
+        <select id="xType"><option value="auto">Detectar solo</option><option value="champu">Champú</option><option value="acond">Acondicionador o mascarilla</option><option value="sin">Sin aclarado (leave-in, crema, espuma)</option><option value="aceite">Aceite o sérum</option></select></div>
+      <div class="ex"><button type="button" data-ex="0">Champú</button><button type="button" data-ex="1">Mascarilla</button><button type="button" data-ex="2">Leave-in</button><button type="button" data-ex="3">Sérum</button><button type="button" data-ex="4">Anticaspa</button></div>
+      <p class="note">Los ejemplos son fórmulas genéricas para practicar, no productos reales. La foto se procesa en tu móvil: no se sube a ningún servidor.</p>
     </div>
-    <div class="box panel" id="inciOut"><p class="note">El análisis aparecerá aquí.</p></div>
+    <div class="xr" id="inciOut" aria-live="polite"></div>
+  </div>
+  </div>
+
+  <div class="pane" data-pane="etiqSub:dupe" hidden>
+    <p style="max-width:820px">Los dupes arrasan, pero que dos botes se parezcan por fuera no significa que se parezcan por dentro. Escanea o pega las dos listas y te decimos cuánto se parecen las fórmulas, qué comparten de verdad y en qué se diferencian.</p>
+    <div class="dupe">
+      <div><h4><i style="background:var(--lag)">A</i>El original</h4>
+        <div class="scan"><label class="pri"><input type="file" accept="image/*" capture="environment" data-ocr="dA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>Escanear A</label></div>
+        <div class="ocrp" data-for="dA"><i></i></div><div class="ocrm" data-msg="dA"></div>
+        <textarea id="dA" placeholder="Lista de ingredientes del producto A" spellcheck="false"></textarea></div>
+      <div><h4><i style="background:var(--coral)">B</i>El que te ha salido más barato</h4>
+        <div class="scan"><label class="pri"><input type="file" accept="image/*" capture="environment" data-ocr="dB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg>Escanear B</label></div>
+        <div class="ocrp" data-for="dB"><i></i></div><div class="ocrm" data-msg="dB"></div>
+        <textarea id="dB" placeholder="Lista de ingredientes del producto B" spellcheck="false"></textarea></div>
+    </div>
+    <div class="ex" style="margin-top:14px"><button type="button" data-dx="0">Probar con dos mascarillas</button><button type="button" data-dx="1">Probar con dos champús</button></div>
+    <div class="xr" id="dupeOut" style="margin-top:18px" aria-live="polite"></div>
+  </div>
+
+  <div class="pane" data-pane="etiqSub:leer" hidden>
+    <div class="rules" id="rules"></div>
   </div>
 </div></div>
 </section>
@@ -692,7 +797,7 @@ async function shareOrCopy(title,text){if(navigator.share&&window.self===window.
 
 /* ================= NAVEGACIÓN ================= */
 const VIEWS=["inicio","mipelo","viaje","etiquetas","aprende"];
-const ALIAS={agua:["viaje","viajeSub","agua"],mitos:["aprende","aprendeSub","mitos"],paula:["aprende","aprendeSub","paula"],rutina:["mipelo","peloSub","rutina"]};
+const ALIAS={dupe:["etiquetas","etiqSub","dupe"],rayos:["etiquetas","etiqSub","rayos"],agua:["viaje","viajeSub","agua"],mitos:["aprende","aprendeSub","mitos"],paula:["aprende","aprendeSub","paula"],rutina:["mipelo","peloSub","rutina"]};
 const SEG=store.get("seg",{peloSub:"preguntas",viajeSub:"parte",aprendeSub:"mitos"});
 function setSeg(name,t){SEG[name]=t;store.set("seg",SEG);document.querySelectorAll(`[data-seg="${name}"] button`).forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));document.querySelectorAll(`[data-pane^="${name}:"]`).forEach(p=>p.hidden=p.dataset.pane!==name+":"+t)}
 document.querySelectorAll("[data-seg]").forEach(s=>{s.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setSeg(s.dataset.seg,b.dataset.t)});setSeg(s.dataset.seg,SEG[s.dataset.seg]||s.querySelector("button").dataset.t)});
@@ -820,7 +925,7 @@ function homePlan(g){const R=[],add=(sec,t,d,inci)=>R.push({sec,t,d,inci});
  add("peinar","Por la noche, funda o coletero de satén","Reduce la fricción y la rotura mientras duermes. En rizos, recoge en «piña» alta y floja.");
  if(g.sc.has("caida"))add("cuero","Caída aumentada: consulta con dermatología","Si notas más caída durante semanas, calvas o un afinamiento visible, conviene descartar causas médicas (hierro, tiroides, efluvio, alopecias). La cosmética no la trata.");
  if(g.scalp==="seco")add("cuero","Sérum calmante en el cuero cabelludo","Un cuero seco y tirante agradece humectantes y calmantes ligeros aplicados en la raíz.","Niacinamide, Panthenol, Glycerin, Allantoin");
- if(goals.has("cuero")&&g.scalp==="graso")add("cuero","Exfoliación química suave cada dos semanas","Un sérum o champú con ácido salicílico ayuda a retirar sebo oxidado y escamas.","Salicylic Acid del 0,5 al 2 %");
+ if(goals.has("cuero")&&g.scalp==="graso")add("cuero","Exfoliación química suave cada dos semanas","Un sérum o champú con ácido salicílico ayuda a retirar sebo oxidado y escamas.","Salicylic Acid del 0,5 al 2 %");
  if(g.colored)add("color","Cuida el color","Lava con agua tibia, usa champú suave y añade un protector con filtros UV en verano. El cloro, el sol y el agua dura son los que más lo apagan.","Ethylhexyl Methoxycinnamate, Cinnamidopropyltrimonium Chloride, Tocopherol");
  if(g.light)add("color","Matizador cada dos o tres lavados","El pigmento violeta neutraliza el amarillo del rubio y las canas. No abuses: deja un tono gris en pelo muy poroso.","CI 60730 o Basic Violet 2 en champús matizadores");
  add("corte",g.dmg>=4.5?"Sanea cada 8 semanas":g.dmg>=2?"Sanea cada 10 a 12 semanas":"Corta cuando lo notes","Las puntas abiertas no se reparan: si no se cortan, la abertura sube por la fibra.");
@@ -914,7 +1019,7 @@ function plan(x,h,R,acts,home){const p=prof(),L={antes:[],dia:[],agua:[],piel:[]
  if(R.mi>.45||p.light)add("antes","Champú quelante una semana antes","Llega con la fibra limpia de minerales: sin cal ni restos que luego reaccionen con un agua distinta.","Disodium EDTA, Tetrasodium Glutamate Diacetate, Sodium Phytate");
  if(R.uv>.5&&p.color)add("antes","No retoques el color justo antes","Mejor de 10 a 14 días antes y no la víspera: el colorante recién depositado es el que más se pierde con sol y cloro.");
  if(p.deco&&R.sa>.3)add("antes","Reconstrucción la semana previa","Un decolorado poroso absorbe más sal, cloro y cobre. Rellenar la fibra antes reduce lo que capta.","Hydrolyzed Keratin, Hydrolyzed Wheat Protein, Bis-Aminopropyl Diglycol Dimaleate");
- if(acts.has("vuelo"))add("antes","Prepara el pelo para el avión","Trenza floja o moño bajo con coletero de seda: la cabina ronda el 10 a 20 % de humedad y el reposacabezas roza durante horas.");
+ if(acts.has("vuelo"))add("antes","Prepara el pelo para el avión","Trenza floja o moño bajo con coletero de seda: la cabina ronda el 10 a 20 % de humedad y el reposacabezas roza durante horas.");
  if(R.fr>.5)add("dia","Sella con un formador de película",`Con un punto de rocío medio de ${fmt(x.td)} °C el aire empuja agua dentro de la fibra. Necesitas una barrera ligera, no más hidratación.`,"Polyquaternium-11 o -69, VP/VA Copolymer, Amodimethicone, Dimethicone");
  if(R.fr>.5&&p.wavy)add("dia","Baja la glicerina del leave-in","Si la glicerina aparece entre los tres primeros ingredientes de tu crema de peinado, guárdala para casa.","Glycerin lejos del principio de la lista");
  if(x.td<2)add("dia","Humectantes sí, pero sellados",`Con ${fmt(x.td)} °C de punto de rocío el aire roba agua. Usa humectantes de alto peso molecular y cierra con un emoliente.`,"Sodium Hyaluronate, Hydrolyzed Proteins, Butyrospermum Parkii Butter, Squalane");
@@ -1059,73 +1164,279 @@ document.querySelector('[data-pane="viajeSub:agua"]').addEventListener("click",e
  const p=e.target.closest("[data-plan]");if(p){setDest(byId[p.dataset.plan]);setSeg("viajeSub","parte");window.scrollTo({top:0});return}
  const h=e.target.closest("[data-home]");if(h){P.home=h.dataset.home;saveP();renderWiz();renderFicha();update();renderAtlas();toast(`${byId[P.home].n} guardada como tu ciudad.`)}});
 
-/* ================= LECTOR INCI ================= */
-const CAT={sulf:["Tensioactivo fuerte","#f5a98f"],surf:["Tensioactivo suave","#f6d49a"],sil:["Silicona no soluble","#cfd8f5"],silw:["Silicona soluble o volátil","#dfe6fb"],cat:["Acondicionador catiónico","#bfe7e4"],film:["Formador de película","#c9e6d0"],fat:["Alcohol graso","#ece3d0"],alc:["Alcohol secante","#ffc9bb"],hum:["Humectante","#d6ecf7"],oilp:["Aceite que penetra","#f2d5b8"],oil:["Aceite o emoliente","#f6e4cf"],prot:["Proteína o aminoácido","#e5d5f0"],bond:["Reparador de enlaces","#d9c8ee"],chel:["Quelante","#c5ead9"],acid:["Ajuste de pH ácido","#e4f0c4"],uv:["Filtro UV","#ffe2a8"],anti:["Antioxidante","#f0e6b8"],dand:["Anticaspa o queratolítico","#d4e9c1"],pres:["Conservante","#e3e3e3"],irr:["Conservante sensibilizante","#ffb9a8"],frag:["Perfume o alérgeno","#f8d4e3"],thick:["Espesante o textura","#ececec"],act:["Activo calmante o de cuidado","#d2efe8"],col:["Colorante","#e8dff5"],base:["Base","#f1f1f1"]};
+/* ================= RAYOS X DE LA ETIQUETA ================= */
+const CAT={sulf:["Tensioactivo intenso","#f5a98f","limpia"],surf:["Tensioactivo suave","#f6d49a","limpia"],sil:["Silicona","#b9c7f2","acond"],silw:["Silicona ligera o volátil","#d3ddfa","acond"],cat:["Acondicionador catiónico","#9fd8d3","acond"],film:["Formador de película","#bfe2c8","protege"],fat:["Alcohol graso","#e6d9bd","textura"],emul:["Emulsionante","#e9e1d2","textura"],alc:["Alcohol secante","#ffb8a6","otros"],hum:["Humectante","#bfe0f2","hidrata"],oilp:["Aceite que penetra","#f0c79c","nutre"],oil:["Aceite o emoliente","#f5dcbd","nutre"],prot:["Proteína o aminoácido","#dcc6ee","repara"],bond:["Reparador de enlaces","#c9b2ea","repara"],chel:["Quelante","#b3e3cc","protege"],acid:["Ajuste de pH ácido","#dbeeb0","textura"],ph:["Ajuste de pH","#e8efd4","textura"],uv:["Filtro UV","#ffd98a","protege"],anti:["Antioxidante","#efe2a6","protege"],dand:["Anticaspa","#c6e6ad","cuero"],act:["Activo de cuidado","#bfe9de","cuero"],pres:["Conservante","#dedede","conserva"],irr:["Conservante sensibilizante","#ffad99","conserva"],frag:["Perfume o alérgeno","#f6c6da","perfuma"],thick:["Textura o espesante","#e7e7e7","textura"],col:["Colorante","#ddd0f2","otros"],base:["Base (agua)","#e9f3f6","base"]};
+const ROLE={limpia:"Limpia",acond:"Acondiciona y desenreda",hidrata:"Hidrata",nutre:"Nutre y sella",repara:"Repara y da estructura",protege:"Protege",cuero:"Cuida el cuero cabelludo",conserva:"Conserva",perfuma:"Perfuma",textura:"Textura y estabilidad",otros:"Otros",base:"Base"};
 const ING=[
- ["sulf","sodium lauryl sulfate","ammonium lauryl sulfate","tea-lauryl sulfate","sodium laureth sulfate","ammonium laureth sulfate","sodium c14-16 olefin sulfonate","sodium coco-sulfate","sodium myreth sulfate"],
- ["surf","cocamidopropyl betaine","sodium cocoyl isethionate","sodium lauroyl methyl isethionate","sodium methyl cocoyl taurate","disodium laureth sulfosuccinate","coco-glucoside","decyl glucoside","lauryl glucoside","sodium cocoamphoacetate","disodium cocoamphodiacetate","sodium lauroyl sarcosinate","sodium cocoyl glutamate","sodium lauroyl glutamate","sodium cocoyl glycinate","cocamide mea","cocamide dea","sodium lauroyl lactylate","lauramidopropyl betaine","coco-betaine","polyglyceryl-4 caprate","sodium lauryl sulfoacetate"],
- ["sil","dimethicone","amodimethicone","dimethiconol","phenyl trimethicone","trimethylsilylamodimethicone","bis-aminopropyl dimethicone","cetyl dimethicone","stearyl dimethicone","aminopropyl dimethicone"],
- ["silw","cyclopentasiloxane","cyclomethicone","cyclohexasiloxane","peg-12 dimethicone","peg-8 dimethicone","peg/ppg-18/18 dimethicone","bis-peg-18 methyl ether dimethyl silane","dimethicone copolyol","peg-7 amodimethicone","lauryl peg/ppg-18/18 methicone"],
- ["cat","behentrimonium chloride","behentrimonium methosulfate","cetrimonium chloride","cetrimonium bromide","steartrimonium chloride","stearamidopropyl dimethylamine","brassicamidopropyl dimethylamine","behenamidopropyl dimethylamine","polyquaternium-10","polyquaternium-7","polyquaternium-6","polyquaternium-37","polyquaternium-22","guar hydroxypropyltrimonium chloride","hydroxypropyl guar hydroxypropyltrimonium chloride","quaternium-80","dicetyldimonium chloride","distearoylethyl hydroxyethylmonium methosulfate","hydroxyethyl cetearamidopropyldimonium chloride"],
- ["film","polyquaternium-11","polyquaternium-69","polyquaternium-4","polyquaternium-55","polyquaternium-59","pvp","vp/va copolymer","pvp/va copolymer","acrylates copolymer","vp/dmapa acrylates copolymer","polyquaternium-46","polyquaternium-68","polyquaternium-28"],
- ["fat","cetearyl alcohol","cetyl alcohol","stearyl alcohol","behenyl alcohol","myristyl alcohol","lauryl alcohol","cetearyl glucoside"],
- ["alc","alcohol denat.","alcohol denat","alcohol","isopropyl alcohol","sd alcohol 40","ethanol"],
- ["hum","glycerin","propylene glycol","butylene glycol","propanediol","panthenol","dexpanthenol","sodium pca","sodium lactate","sorbitol","honey","mel","aloe barbadensis leaf juice","aloe barbadensis leaf extract","sodium hyaluronate","hyaluronic acid","urea","hydroxyethyl urea","glycereth-26","inositol","betaine","pentylene glycol","hexylene glycol","trehalose","polyglycerin-3","caprylyl glycol","glyceryl glucoside","agave tequilana leaf extract"],
- ["oilp","cocos nucifera oil","cocos nucifera (coconut) oil","orbignya oleifera seed oil","persea gratissima oil","babassu oil"],
- ["oil","argania spinosa kernel oil","simmondsia chinensis seed oil","prunus amygdalus dulcis oil","ricinus communis seed oil","helianthus annuus seed oil","olea europaea fruit oil","butyrospermum parkii butter","theobroma cacao seed butter","squalane","caprylic/capric triglyceride","isopropyl myristate","isopropyl palmitate","coco-caprylate/caprate","coco-caprylate","paraffinum liquidum","mineral oil","petrolatum","camellia oleifera seed oil","rosa canina fruit oil","macadamia ternifolia seed oil","vitis vinifera seed oil","moringa oleifera seed oil","c12-15 alkyl benzoate","dicaprylyl carbonate","hydrogenated castor oil","cera alba","beeswax","lanolin","isoamyl laurate","undecane","tridecane","hemisqualane","glyceryl stearate","peg-100 stearate","ceramide np","cholesterol","phytosphingosine","mangifera indica seed butter","astrocaryum murumuru seed butter"],
- ["prot","hydrolyzed keratin","hydrolyzed wheat protein","hydrolyzed silk","silk amino acids","hydrolyzed rice protein","hydrolyzed collagen","hydrolyzed soy protein","hydrolyzed quinoa","hydrolyzed oat protein","hydrolyzed pea protein","hydrolyzed vegetable protein","arginine","serine","glycine","alanine","cysteine","lysine","proline","glutamic acid","keratin","hydrolyzed corn protein","hydrolyzed sweet almond protein"],
+ ["sulf","sodium lauryl sulfate","ammonium lauryl sulfate","tea-lauryl sulfate","sodium laureth sulfate","ammonium laureth sulfate","magnesium laureth sulfate","mipa-laureth sulfate","sodium c14-16 olefin sulfonate","sodium coco-sulfate","sodium coco sulfate","sodium myreth sulfate","sodium trideceth sulfate","sodium lauryl sulfoacetate"],
+ ["surf","cocamidopropyl betaine","coco-betaine","lauramidopropyl betaine","cocamidopropyl hydroxysultaine","lauryl hydroxysultaine","sodium cocoyl isethionate","sodium lauroyl methyl isethionate","sodium methyl cocoyl taurate","sodium methyl lauroyl taurate","sodium methyl oleoyl taurate","disodium laureth sulfosuccinate","disodium lauryl sulfosuccinate","coco-glucoside","decyl glucoside","lauryl glucoside","caprylyl/capryl glucoside","sodium cocoamphoacetate","disodium cocoamphodiacetate","sodium lauroamphoacetate","sodium lauroyl sarcosinate","sodium cocoyl glutamate","disodium cocoyl glutamate","sodium lauroyl glutamate","sodium cocoyl glycinate","potassium cocoyl glycinate","sodium cocoyl alaninate","sodium lauroyl lactylate","sodium cocoyl hydrolyzed wheat protein","cocamide mea","cocamide dea","cocamide mipa","lauramide dea","peg-7 glyceryl cocoate","poloxamer 407","sodium laureth-5 carboxylate"],
+ ["sil","dimethicone","amodimethicone","dimethiconol","phenyl trimethicone","trimethylsilylamodimethicone","bis-aminopropyl dimethicone","aminopropyl dimethicone","bis-hydroxy/methoxy amodimethicone","cetyl dimethicone","stearyl dimethicone","dimethicone crosspolymer","dimethicone/vinyl dimethicone crosspolymer","divinyldimethicone/dimethicone copolymer","amodimethicone/morpholinomethyl silsesquioxane copolymer","cetearyl methicone"],
+ ["silw","cyclopentasiloxane","cyclomethicone","cyclohexasiloxane","cyclotetrasiloxane","peg-12 dimethicone","peg-8 dimethicone","peg-10 dimethicone","peg/ppg-18/18 dimethicone","peg/ppg-20/15 dimethicone","bis-peg-18 methyl ether dimethyl silane","dimethicone copolyol","peg-7 amodimethicone","lauryl peg/ppg-18/18 methicone","caprylyl methicone","trisiloxane"],
+ ["cat","behentrimonium chloride","behentrimonium methosulfate","cetrimonium chloride","cetrimonium bromide","cetrimonium methosulfate","steartrimonium chloride","stearalkonium chloride","dicetyldimonium chloride","stearamidopropyl dimethylamine","brassicamidopropyl dimethylamine","behenamidopropyl dimethylamine","distearoylethyl hydroxyethylmonium methosulfate","dipalmitoylethyl hydroxyethylmonium methosulfate","behenoyl pg-trimonium chloride","quaternium-80","quaternium-91","guar hydroxypropyltrimonium chloride","hydroxypropyl guar hydroxypropyltrimonium chloride","polyquaternium-10","polyquaternium-7","polyquaternium-6","polyquaternium-22","polyquaternium-37","polyquaternium-39","polyquaternium-47","polyquaternium-67","polyquaternium-70","polyquaternium-72","polyquaternium-80"],
+ ["film","polyquaternium-11","polyquaternium-69","polyquaternium-4","polyquaternium-55","polyquaternium-59","polyquaternium-46","polyquaternium-68","polyquaternium-28","pvp","vp/va copolymer","pvp/va copolymer","acrylates copolymer","vp/dmapa acrylates copolymer","octylacrylamide/acrylates/butylaminoethyl methacrylate copolymer","acrylates/octylacrylamide copolymer","polyimide-1","vinyl caprolactam/vp/dimethylaminoethyl methacrylate copolymer","trimethylsiloxysilicate"],
+ ["fat","cetearyl alcohol","cetyl alcohol","stearyl alcohol","behenyl alcohol","myristyl alcohol","lauryl alcohol","arachidyl alcohol","isostearyl alcohol"],
+ ["emul","glyceryl stearate","glyceryl stearate se","peg-100 stearate","ceteareth-20","ceteareth-25","steareth-2","steareth-20","steareth-21","polysorbate 20","polysorbate 60","polysorbate 80","peg-40 hydrogenated castor oil","peg-60 hydrogenated castor oil","ppg-26-buteth-26","cetearyl glucoside","sorbitan oleate","sorbitan stearate","sorbitan olivate","cetearyl olivate","polyglyceryl-4 caprate","polyglyceryl-10 laurate","laureth-4","laureth-23","trideceth-6","trideceth-12","oleth-10","isoceteth-20","lecithin","glyceryl oleate","arachidyl glucoside"],
+ ["alc","alcohol denat.","alcohol denat","alcohol","isopropyl alcohol","sd alcohol 40","sd alcohol 40-b","ethanol"],
+ ["hum","glycerin","propylene glycol","butylene glycol","propanediol","pentylene glycol","1,2-hexanediol","panthenol","dexpanthenol","sodium pca","pca","sodium lactate","sorbitol","honey","mel","aloe barbadensis leaf juice","aloe barbadensis leaf extract","sodium hyaluronate","hyaluronic acid","hydrolyzed hyaluronic acid","urea","hydroxyethyl urea","glycereth-26","glycereth-7","inositol","betaine","trehalose","glucose","fructose","sucrose","polyglycerin-3","diglycerin","erythritol","xylitol","dipropylene glycol","rosa damascena flower water"],
+ ["oilp","cocos nucifera oil","cocos nucifera (coconut) oil","orbignya oleifera seed oil","babassu oil","persea gratissima oil","persea gratissima (avocado) oil"],
+ ["oil","argania spinosa kernel oil","simmondsia chinensis seed oil","prunus amygdalus dulcis oil","ricinus communis seed oil","helianthus annuus seed oil","olea europaea fruit oil","butyrospermum parkii butter","theobroma cacao seed butter","mangifera indica seed butter","squalane","hemisqualane","caprylic/capric triglyceride","isopropyl myristate","isopropyl palmitate","coco-caprylate/caprate","coco-caprylate","c12-15 alkyl benzoate","isononyl isononanoate","isododecane","isohexadecane","hydrogenated polyisobutene","paraffinum liquidum","mineral oil","petrolatum","cera alba","beeswax","copernicia cerifera cera","lanolin","macadamia integrifolia seed oil","macadamia ternifolia seed oil","camellia oleifera seed oil","camellia japonica seed oil","vitis vinifera seed oil","rosa canina fruit oil","oryza sativa bran oil","linum usitatissimum seed oil","limnanthes alba seed oil","crambe abyssinica seed oil","moringa oleifera seed oil","carthamus tinctorius seed oil","sesamum indicum seed oil","cannabis sativa seed oil","punica granatum seed oil","opuntia ficus-indica seed oil","sclerocarya birrea seed oil","adansonia digitata seed oil","plukenetia volubilis seed oil","glycine soja oil","zea mays germ oil","olus oil","hydrogenated castor oil","hydrogenated olive oil","hydrogenated vegetable oil","ethylhexyl palmitate","ethylhexyl stearate","cetyl esters","cetearyl ethylhexanoate","cetearyl isononanoate","dicaprylyl carbonate","dicaprylyl ether","undecane","tridecane","c13-15 alkane","c15-19 alkane","octyldodecanol","isostearyl isostearate","myristyl myristate","shea butter ethyl esters","hydrolyzed jojoba esters","ppg-3 benzyl ether myristate"],
+ ["prot","hydrolyzed keratin","keratin","hydrolyzed wheat protein","hydrolyzed silk","silk amino acids","hydrolyzed rice protein","hydrolyzed collagen","hydrolyzed soy protein","hydrolyzed quinoa","hydrolyzed oat protein","hydrolyzed pea protein","hydrolyzed corn protein","hydrolyzed vegetable protein","hydrolyzed conchiolin protein","cocodimonium hydroxypropyl hydrolyzed keratin","hydroxypropyltrimonium hydrolyzed wheat protein","amino acids","serine","glycine","alanine","threonine","proline","lysine","cysteine","glutamic acid","aspartic acid","valine","leucine","isoleucine","histidine","phenylalanine","tyrosine"],
  ["bond","bis-aminopropyl diglycol dimaleate","maleic acid","succinic acid"],
- ["chel","disodium edta","tetrasodium edta","trisodium ethylenediamine disuccinate","tetrasodium glutamate diacetate","sodium phytate","phytic acid","etidronic acid","sodium gluconate","pentasodium pentetate","trisodium dicarboxymethyl alaninate","edta","tetrasodium etidronate"],
- ["acid","citric acid","lactic acid","gluconolactone","malic acid","glycolic acid","tartaric acid","acetic acid"],
- ["uv","ethylhexyl methoxycinnamate","benzophenone-4","benzophenone-3","butyl methoxydibenzoylmethane","octocrylene","cinnamidopropyltrimonium chloride","diethylamino hydroxybenzoyl hexyl benzoate","bis-ethylhexyloxyphenol methoxyphenyl triazine","ethylhexyl triazone","zinc oxide","titanium dioxide","ethylhexyl salicylate","homosalate","methylene bis-benzotriazolyl tetramethylbutylphenol"],
- ["anti","tocopherol","tocopheryl acetate","ascorbic acid","ascorbyl palmitate","ferulic acid","bht","rosmarinus officinalis leaf extract"],
+ ["chel","disodium edta","tetrasodium edta","calcium disodium edta","edta","trisodium ethylenediamine disuccinate","tetrasodium glutamate diacetate","sodium phytate","phytic acid","etidronic acid","tetrasodium etidronate","sodium gluconate","pentasodium pentetate","trisodium dicarboxymethyl alaninate"],
+ ["acid","citric acid","lactic acid","gluconolactone","malic acid","glycolic acid","tartaric acid","acetic acid","phosphoric acid"],
+ ["ph","sodium hydroxide","potassium hydroxide","triethanolamine","aminomethyl propanol","ethanolamine","ammonium hydroxide","sodium citrate","trisodium citrate","sodium bicarbonate","tromethamine","arginine"],
+ ["uv","ethylhexyl methoxycinnamate","benzophenone-4","benzophenone-3","butyl methoxydibenzoylmethane","octocrylene","cinnamidopropyltrimonium chloride","diethylamino hydroxybenzoyl hexyl benzoate","bis-ethylhexyloxyphenol methoxyphenyl triazine","ethylhexyl triazone","ethylhexyl salicylate","homosalate","polysilicone-15","methylene bis-benzotriazolyl tetramethylbutylphenol","drometrizole trisiloxane","zinc oxide","titanium dioxide"],
+ ["anti","tocopherol","tocopheryl acetate","ascorbic acid","ascorbyl palmitate","ferulic acid","bht"],
  ["dand","piroctone olamine","climbazole","salicylic acid","zinc pyrithione","ketoconazole","selenium sulfide","selenium disulfide","sulfur"],
- ["pres","phenoxyethanol","sodium benzoate","potassium sorbate","benzyl alcohol","ethylhexylglycerin","methylparaben","propylparaben","ethylparaben","butylparaben","benzoic acid","sorbic acid","dehydroacetic acid","sodium dehydroacetate","chlorphenesin","caprylhydroxamic acid","levulinic acid","sodium levulinate","p-anisic acid","sodium anisate"],
- ["irr","methylisothiazolinone","methylchloroisothiazolinone","dmdm hydantoin","imidazolidinyl urea","diazolidinyl urea","quaternium-15","formaldehyde","sodium hydroxymethylglycinate","iodopropynyl butylcarbamate"],
- ["frag","parfum","fragrance","aroma","linalool","limonene","citronellol","geraniol","hexyl cinnamal","coumarin","benzyl salicylate","citral","eugenol","benzyl benzoate","alpha-isomethyl ionone","butylphenyl methylpropional","amyl cinnamal","hydroxycitronellal","cinnamal","farnesol","benzyl cinnamate","isoeugenol"],
- ["thick","sodium chloride","xanthan gum","hydroxyethylcellulose","carbomer","guar gum","hydroxypropyl methylcellulose","sclerotium gum","sodium polyacrylate","acrylates/c10-30 alkyl acrylate crosspolymer","peg-150 distearate","peg-120 methyl glucose dioleate","glycol distearate","cellulose gum","polysorbate 20","polysorbate 80","peg-40 hydrogenated castor oil","ppg-26-buteth-26","laureth-4","sodium hydroxide","triethanolamine","aminomethyl propanol","silica","starch","hydroxypropyl starch phosphate","laureth-23","ceteareth-20","steareth-21","isostearyl alcohol"],
- ["act","niacinamide","allantoin","bisabolol","caffeine","biotin","menthol","centella asiatica extract","zinc pca","azelaic acid","camellia sinensis leaf extract","chamomilla recutita flower extract"],
- ["base","aqua","water","eau","aqua/water","aqua (water)"]];
+ ["act","niacinamide","allantoin","bisabolol","caffeine","biotin","menthol","zinc pca","azelaic acid","ceramide np","ceramide ap","ceramide eop","ceramide ng","cholesterol","phytosphingosine","dipotassium glycyrrhizate","adenosine","copper tripeptide-1","acetyl tetrapeptide-3","biotinoyl tripeptide-1","myristoyl pentapeptide-17","menthyl lactate"],
+ ["pres","phenoxyethanol","sodium benzoate","potassium sorbate","benzyl alcohol","ethylhexylglycerin","caprylyl glycol","glyceryl caprylate","methylparaben","propylparaben","ethylparaben","butylparaben","isopropylparaben","isobutylparaben","phenylparaben","benzylparaben","pentylparaben","benzoic acid","sorbic acid","dehydroacetic acid","sodium dehydroacetate","chlorphenesin","caprylhydroxamic acid","levulinic acid","sodium levulinate","sodium anisate","p-anisic acid","sodium salicylate","triclosan"],
+ ["irr","methylisothiazolinone","methylchloroisothiazolinone","dmdm hydantoin","imidazolidinyl urea","diazolidinyl urea","quaternium-15","formaldehyde","sodium hydroxymethylglycinate","iodopropynyl butylcarbamate","2-bromo-2-nitropropane-1,3-diol"],
+ ["frag","parfum","fragrance","aroma","amyl cinnamal","amylcinnamyl alcohol","anise alcohol","benzyl benzoate","benzyl cinnamate","benzyl salicylate","cinnamal","cinnamyl alcohol","citral","citronellol","coumarin","eugenol","farnesol","geraniol","hexyl cinnamal","hydroxycitronellal","isoeugenol","alpha-isomethyl ionone","limonene","linalool","methyl 2-octynoate","evernia prunastri extract","evernia furfuracea extract","benzaldehyde","camphor","carvone","eucalyptol","terpineol","alpha-terpineol","linalyl acetate","vanillin","methyl salicylate","geranyl acetate","pinene","alpha-pinene","beta-pinene","terpinolene","beta-caryophyllene","tetramethyl acetyloctahydronaphthalenes","butylphenyl methylpropional","hydroxyisohexyl 3-cyclohexene carboxaldehyde","lavandula angustifolia oil","citrus aurantium dulcis peel oil","citrus limon peel oil","mentha piperita oil","rosmarinus officinalis leaf oil","melaleuca alternifolia leaf oil","eucalyptus globulus leaf oil","cananga odorata flower oil","pogostemon cablin oil","citrus aurantium bergamia fruit oil"],
+ ["thick","sodium chloride","sodium sulfate","xanthan gum","hydroxyethylcellulose","carbomer","guar gum","hydroxypropyl guar","hydroxypropyl methylcellulose","cellulose gum","sclerotium gum","caesalpinia spinosa gum","gellan gum","algin","sodium polyacrylate","polyacrylate crosspolymer-6","acrylates/c10-30 alkyl acrylate crosspolymer","ammonium acryloyldimethyltaurate/vp copolymer","polyacrylamide","peg-150 distearate","peg-120 methyl glucose dioleate","glycol distearate","glycol stearate","styrene/acrylates copolymer","hydroxypropyl starch phosphate","tapioca starch","zea mays starch","silica","magnesium aluminum silicate","sodium magnesium silicate","c13-14 isoparaffin","laureth-7","peg-14m"],
+ ["col","caramel","mica"],
+ ["base","aqua","water","eau","aqua/water","aqua (water)","water/aqua/eau","aqua/water/eau"]];
 const ILK={};ING.forEach(([c,...n])=>n.forEach(x=>ILK[x]=c));
-const NOTE={sulf:"Limpian mucho. Bien para cuero graso o mucho producto; agresivos para tintes, rizos y cueros sensibles.",sil:"Reducen fricción y protegen del calor. Pueden acumularse si nunca usas un champú capaz de retirarlas.",alc:"En las primeras posiciones reseca; al final de la lista suele ser vehículo sin importancia.",hum:"Atraen agua. Funcionan con punto de rocío medio; en aire muy húmedo encrespan y en muy seco pueden resecar.",oilp:"Penetra en la fibra y reduce la pérdida de proteína en el lavado (aceite de coco, Rele y Mohile 2003).",chel:"Secuestran calcio, magnesio y metales: clave con agua dura, piscina y rubios.",irr:"Alérgeno de contacto frecuente: evítalo si tienes piel o cuero sensible.",frag:"Perfume o alérgeno declarado. Irrelevante para casi todos, a evitar en cueros sensibles.",bond:"Tecnología que actúa sobre los enlaces rotos en decoloraciones.",prot:"Aportan estructura. Útiles si el pelo se estira y no vuelve; en exceso, rigidez."};
-const EX=["Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Glycerin, Parfum, Polyquaternium-10, Citric Acid, Sodium Benzoate, Disodium EDTA, Limonene, Linalool","Aqua, Cetearyl Alcohol, Behentrimonium Chloride, Butyrospermum Parkii Butter, Glycerin, Hydrolyzed Keratin, Amodimethicone, Cocos Nucifera Oil, Panthenol, Phenoxyethanol, Parfum, Citric Acid, Tocopherol","Aqua, Glycerin, Cetearyl Alcohol, Behentrimonium Methosulfate, Polyquaternium-69, Aloe Barbadensis Leaf Juice, Propanediol, Hydrolyzed Wheat Protein, Phenoxyethanol, Methylisothiazolinone, Parfum","Aqua, Cyclopentasiloxane, Alcohol Denat., Dimethicone, Ethylhexyl Methoxycinnamate, Cinnamidopropyltrimonium Chloride, Tocopheryl Acetate, Polyquaternium-11, Parfum, Hexyl Cinnamal"];
-function parseInci(t){const out=[];let depth=0,cur="";for(const ch of t.replace(/\n/g,",")){if(ch==="(")depth++;if(ch===")")depth=Math.max(0,depth-1);if((ch===","||ch===";"||ch==="•"||ch==="·")&&depth===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);
- return out.map(s=>s.replace(/\*+/g,"").replace(/\s+/g," ").trim()).filter(Boolean)}
-function classify(name){const n=name.toLowerCase().replace(/\s+/g," ").trim();
- if(ILK[n])return ILK[n];const nb=n.replace(/\s*\(.*?\)\s*/g," ").trim();if(ILK[nb])return ILK[nb];
- if(/^ci \d+/.test(n)||/basic (violet|blue|brown|red)/.test(n)||/^(hc|acid) /.test(n))return"col";
- if(/hydrolyzed /.test(n))return"prot";if(/dimethicone|siloxane|methicone/.test(n))return n.includes("peg")?"silw":"sil";
- if(/polyquaternium-/.test(n))return"cat";if(/ seed oil| fruit oil| kernel oil| nut oil|\boil\b/.test(n))return"oil";if(/ butter/.test(n))return"oil";if(/ extract| juice/.test(n))return"act";if(/paraben/.test(n))return"pres";if(/ sulfate$/.test(n))return"sulf";if(/glucoside|betaine|isethionate|taurate|sarcosinate|glutamate|amphoacetate/.test(n))return"surf";
+const ALLNAMES=Object.keys(ILK);
+const FNAME={T:"Tensioactivo limpiador",E:"Espumante",AC:"Acondicionador del cabello",AE:"Antiestático",EM:"Emoliente",HU:"Humectante",FP:"Formador de película",FC:"Fijador del cabello",VI:"Regulador de viscosidad",OP:"Opacificante",EMU:"Emulsionante",SO:"Disolvente",SOL:"Solubilizante",CO:"Conservante",QU:"Quelante",PH:"Regulador de pH",AO:"Antioxidante",UV:"Filtro UV",AD:"Anticaspa",QT:"Queratolítico",PE:"Perfumante",CP:"Acondicionador de la piel",CA:"Calmante",RE:"Refrescante",COL:"Colorante",AF:"Antiespumante",AM:"Antimicrobiano",ES:"Estabilizador de emulsiones",PR:"Protector capilar"};
+const FDEF={sulf:"T,E",surf:"T,E",sil:"AC,EM,AF",silw:"AC,EM",cat:"AC,AE",film:"FP,FC,AE",fat:"EM,VI,OP,ES",emul:"EMU,ES",alc:"SO,VI",hum:"HU,CP",oilp:"EM,AC",oil:"EM,AC",prot:"AC,AE,FP",bond:"AC,PR",chel:"QU",acid:"PH",ph:"PH",uv:"UV",anti:"AO",dand:"AD",act:"CP",pres:"CO",irr:"CO",frag:"PE",thick:"VI",col:"COL",base:"SO"};
+const FX={"cocamidopropyl betaine":"T,E,AE,AC,VI","coco-betaine":"T,E,AE,AC","cocamide mea":"E,VI","cocamide dea":"E,VI","cocamide mipa":"E,VI","lauramide dea":"E,VI","peg-7 glyceryl cocoate":"EM,EMU","behentrimonium chloride":"AC,AE,EMU,CO","cetrimonium chloride":"AC,AE,EMU,CO","cetrimonium bromide":"AC,AE,EMU,CO,AM","stearamidopropyl dimethylamine":"AC,AE,EMU","guar hydroxypropyltrimonium chloride":"AC,AE,VI","polyquaternium-37":"AC,AE,VI","cyclopentasiloxane":"AC,EM,SO","cyclohexasiloxane":"AC,EM,SO","cyclomethicone":"AC,EM,SO","isododecane":"EM,SO","peg-40 hydrogenated castor oil":"EMU,SOL","polysorbate 20":"EMU,SOL","ppg-26-buteth-26":"SOL","glycerin":"HU,CP,VI,SO","propylene glycol":"HU,SO,VI","butylene glycol":"HU,SO,VI","propanediol":"HU,SO","pentylene glycol":"HU,SO,CO","1,2-hexanediol":"HU,SO","panthenol":"AC,HU,AE,CP","dexpanthenol":"AC,HU,AE,CP","sodium hyaluronate":"HU,CP","urea":"HU,AE,CP","lactic acid":"PH,HU","citric acid":"PH,QU","sodium citrate":"PH,QU","arginine":"PH,AC","sodium chloride":"VI","glycol distearate":"OP,VI","glycol stearate":"OP,EM","styrene/acrylates copolymer":"OP,FP","silica":"VI,AB","phenoxyethanol":"CO","ethylhexylglycerin":"CP,CO","caprylyl glycol":"EM,HU,CO","glyceryl caprylate":"EM,EMU,CO","benzyl alcohol":"CO,PE,SO","sodium benzoate":"CO","potassium sorbate":"CO","salicylic acid":"AD,QT,CO","piroctone olamine":"AD,CO","climbazole":"AD,CO","zinc pyrithione":"AD,CO","menthol":"RE,PE,CA","bisabolol":"CA,CP","allantoin":"CA,CP","niacinamide":"CP","caffeine":"CP","biotin":"AC,CP","tocopherol":"AO,CP","tocopheryl acetate":"AO,CP","hydrolyzed keratin":"AC,AE,FP","bis-aminopropyl diglycol dimaleate":"AC","maleic acid":"PH,AC","titanium dioxide":"UV,COL,OP","zinc oxide":"UV,COL","cinnamidopropyltrimonium chloride":"UV,AC,AE","benzophenone-4":"UV","mica":"COL,OP","limonene":"PE,SO","linalool":"PE","butyrospermum parkii butter":"EM,AC,CP","ricinus communis seed oil":"EM,AC","petrolatum":"EM,AC","paraffinum liquidum":"EM,AC,SO","lanolin":"EM,AC","squalane":"EM,AC,CP","sodium polyacrylate":"VI,FP,AB","carbomer":"VI,ES","xanthan gum":"VI,ES","alcohol denat.":"SO,AF,AM","alcohol":"SO,AF,AM","isopropyl alcohol":"SO,AF,VI","trimethylsiloxysilicate":"FP,EM","polysilicone-15":"UV","phytic acid":"QU,PH","sodium phytate":"QU","tetrasodium glutamate diacetate":"QU","succinic acid":"PH,AC"};
+/* activos que suelen protagonizar el envase */
+const CLAIM=/argan|cocos|coconut|simmondsia|jojoba|macadamia|persea|avocado|rosa canina|aloe|honey|\bmel\b|keratin|collagen|silk|biotin|caffeine|hyalur|ceramide|rice|quinoa|extract|camellia|moringa|ricinus|olea europaea|vitis vinifera|opuntia|cannabis|baobab|adansonia|peptide|tripeptide|pentapeptide|tetrapeptide/;
+const LOWOK=/panthenol|piroctone|climbazole|salicylic|menthol|zinc pca|ketoconazole|selenium|ceramide|peptide|bis-aminopropyl|cinnamidopropyl|niacinamide/;
+/* límites legales máximos (Reglamento 1223/2009, anexo V) que caen en o por debajo del 1 % */
+const LIM={"phenoxyethanol":["1 %","CO"],"benzyl alcohol":["1 %","CO"],"methylisothiazolinone":["0,0015 %","CO"],"methylchloroisothiazolinone":["0,0015 %","CO"],"potassium sorbate":["0,6 %","CO"],"sorbic acid":["0,6 %","CO"],"dehydroacetic acid":["0,6 %","CO"],"sodium dehydroacetate":["0,6 %","CO"],"chlorphenesin":["0,3 %","CO"],"methylparaben":["0,4 %","CO"],"ethylparaben":["0,4 %","CO"],"propylparaben":["0,14 %","CO"],"butylparaben":["0,14 %","CO"],"dmdm hydantoin":["0,6 %","CO"],"imidazolidinyl urea":["0,6 %","CO"],"diazolidinyl urea":["0,5 %","CO"],"sodium hydroxymethylglycinate":["0,5 %","CO"],"iodopropynyl butylcarbamate":["0,02 %","CO"],"piroctone olamine":["1 %","AD"],"climbazole":["0,5 %","AD"],"triclosan":["0,3 %","CO"]};
+const LIM_LEAVE={"sodium benzoate":"0,5 %","benzoic acid":"0,5 %"};
+const RELEASER=new Set(["dmdm hydantoin","imidazolidinyl urea","diazolidinyl urea","quaternium-15","sodium hydroxymethylglycinate","2-bromo-2-nitropropane-1,3-diol","formaldehyde"]);
+const BANNED={"zinc pyrithione":"Prohibido en cosméticos en la UE desde el 1 de marzo de 2022. Si lo ves en una etiqueta, el producto es antiguo o no está pensado para el mercado europeo.","butylphenyl methylpropional":"Este aroma (lilial) está prohibido en cosméticos en la UE desde el 1 de marzo de 2022.","hydroxyisohexyl 3-cyclohexene carboxaldehyde":"Este aroma (lyral) está prohibido en cosméticos en la UE desde agosto de 2021 por su potencial alérgico.","cyclotetrasiloxane":"La silicona D4 está prohibida en cosméticos en la UE.","isopropylparaben":"Parabeno prohibido en la UE desde 2014.","isobutylparaben":"Parabeno prohibido en la UE desde 2014.","phenylparaben":"Parabeno prohibido en la UE desde 2014.","benzylparaben":"Parabeno prohibido en la UE desde 2014.","pentylparaben":"Parabeno prohibido en la UE desde 2014.","formaldehyde":"El formaldehído como tal no está permitido en cosméticos en la UE."};
+const NOTE={sulf:"Limpia a fondo y hace mucha espuma. Va bien en cuero graso o para quitar acumulación; reseca tintes, rizos y cueros sensibles.",surf:"Limpia con suavidad. Es la base de los champús para uso diario, pelo teñido y cuero sensible.",sil:"Recubre la fibra: reduce la fricción, protege del calor y da brillo. Puede acumularse si siempre lavas con fórmulas muy suaves.",silw:"Da deslizamiento sin peso; las volátiles se evaporan tras aplicarse.",cat:"Tiene carga positiva y se pega donde la fibra está más dañada (carga negativa). Desenreda y quita el encrespamiento eléctrico.",film:"Deja una película fina que fija la forma y frena la humedad del aire.",fat:"No reseca: es un alcohol graso, de textura cerosa. Da cuerpo a la crema y suavidad al pelo.",emul:"Permite mezclar agua y aceite y mantiene la textura estable.",alc:"Se evapora rápido y ayuda a secar; en las primeras posiciones puede resecar la fibra porosa.",hum:"Atrae y retiene agua. Su efecto depende de la humedad del aire.",oilp:"Pequeño y lineal: entra en la fibra y reduce la pérdida de proteína al lavar.",oil:"Suaviza y sella desde fuera. Cuanto más arriba en la lista, más peso.",prot:"Fragmentos de proteína que rellenan huecos de la fibra dañada y le dan cuerpo.",bond:"Ayuda a reconectar la estructura interna de la fibra tras decoloración o química.",chel:"Atrapa calcio, magnesio y metales del agua para que no se fijen en el pelo.",acid:"Baja el pH: cierra la cutícula y aporta brillo.",ph:"Ajusta el pH de la fórmula.",uv:"Absorbe o refleja radiación para proteger el color y la proteína.",anti:"Protege la fórmula y la fibra de la oxidación.",dand:"Actúa sobre la levadura asociada a la caspa o despega escamas.",act:"Activo de cuidado, sobre todo para el cuero cabelludo.",pres:"Evita que crezcan bacterias y hongos. Sin conservante, un producto con agua se estropea en días.",irr:"Conservante eficaz pero con potencial sensibilizante conocido.",frag:"Da olor. Los alérgenos de fragancia se declaran por nombre cuando superan un umbral muy bajo.",thick:"Ajusta la textura, la viscosidad o el aspecto nacarado.",col:"Da color al producto o al pelo.",base:"Disolvente principal de la fórmula."};
+const EX=["Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Glycerin, Coco-Glucoside, Parfum, Polyquaternium-10, Argania Spinosa Kernel Oil, Citric Acid, Sodium Benzoate, Disodium EDTA, Limonene, Linalool, Hexyl Cinnamal",
+"Aqua, Cetearyl Alcohol, Behentrimonium Chloride, Butyrospermum Parkii Butter, Glycerin, Amodimethicone, Hydrolyzed Keratin, Cocos Nucifera Oil, Panthenol, Phenoxyethanol, Parfum, Citric Acid, Ethylhexylglycerin, Hydrolyzed Collagen, Aloe Barbadensis Leaf Juice, Linalool",
+"Aqua, Glycerin, Cetearyl Alcohol, Propanediol, Behentrimonium Methosulfate, Polyquaternium-11, Dimethicone, Panthenol, Cinnamidopropyltrimonium Chloride, Sodium Phytate, Phenoxyethanol, Parfum, Lactic Acid, Biotin, Coumarin",
+"Cyclopentasiloxane, Dimethiconol, Isododecane, Phenyl Trimethicone, Argania Spinosa Kernel Oil, Parfum, Tocopherol, Ethylhexyl Methoxycinnamate, Linalool, Limonene",
+"Aqua, Sodium Lauryl Sulfate, Cocamidopropyl Betaine, Glycol Distearate, Piroctone Olamine, Sodium Chloride, Salicylic Acid, Menthol, Guar Hydroxypropyltrimonium Chloride, Parfum, Sodium Benzoate, Citric Acid, Melaleuca Alternifolia Leaf Oil, Limonene"];
+const DX=[[EX[1],"Aqua, Cetearyl Alcohol, Behentrimonium Chloride, Glycerin, Butyrospermum Parkii Butter, Amodimethicone, Cocos Nucifera Oil, Hydrolyzed Wheat Protein, Phenoxyethanol, Parfum, Citric Acid, Ethylhexylglycerin, Linalool, Limonene"],[EX[0],"Aqua, Sodium Cocoyl Isethionate, Cocamidopropyl Betaine, Coco-Glucoside, Glycerin, Sodium Chloride, Guar Hydroxypropyltrimonium Chloride, Parfum, Citric Acid, Sodium Benzoate, Tetrasodium Glutamate Diacetate, Linalool"]];
+
+function parseInci(t){const out=[];let depth=0,cur="";for(const ch of t.replace(/\n/g,",")){if(ch==="("||ch==="[")depth++;if(ch===")"||ch==="]")depth=Math.max(0,depth-1);if((ch===","||ch===";"||ch==="•"||ch==="·")&&depth===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);
+ return out.map(s=>s.replace(/\*+/g,"").replace(/^[\s.:]+|[\s.]+$/g,"").replace(/\s+/g," ").trim()).filter(s=>s&&s.length<120)}
+const nkey=n=>n.toLowerCase().replace(/\s+/g," ").replace(/\s*\/\s*/g,"/").trim();
+function classify(name){const n=nkey(name);
+ if(ILK[n])return ILK[n];const nb=n.replace(/\s*[\(\[].*?[\)\]]\s*/g," ").replace(/\s+/g," ").trim();if(ILK[nb])return ILK[nb];
+ if(/^(\+\/-|may contain)/.test(n))return"col";
+ if(/^ci ?\d{5}/.test(n)||/basic (violet|blue|brown|red|yellow)|^(hc|acid) (blue|red|yellow|violet|orange|brown)/.test(n))return"col";
+ if(/hydrolyzed .*(protein|keratin|silk|collagen)|amino acids/.test(n))return"prot";
+ if(/cyclo.*siloxane/.test(n))return"silw";if(/peg.*(dimethicone|methicone)/.test(n))return"silw";if(/dimethicone|siloxane|methicone/.test(n))return"sil";
+ if(/trimonium|dimonium|quaternium/.test(n))return"cat";if(/polyquaternium-/.test(n))return"cat";
+ if(/ (leaf|peel|flower|fruit|seed|herb) oil$/.test(n)&&!/seed oil$/.test(n))return"frag";
+ if(/ seed oil| fruit oil| kernel oil| nut oil|\boil\b|butter$/.test(n))return"oil";
+ if(/ extract|juice| water$/.test(n))return"act";if(/paraben/.test(n))return"pres";if(/ sulfate$/.test(n))return"sulf";
+ if(/glucoside|betaine|isethionate|taurate|sarcosinate|glutamate|amphoacetate|sultaine|glycinate/.test(n))return"surf";
+ if(/^peg-|^ppg-|^polyglyceryl|ceteth|steareth|laureth-\d/.test(n))return"emul";
+ if(/ alcohol$/.test(n))return"fat";if(/ate$/.test(n)&&/(cetyl|stearyl|myristyl|isopropyl|ethylhexyl|caprylyl|isononyl|octyl)/.test(n))return"oil";
  return null}
+function funcs(n,c){const k=nkey(n);const s=FX[k]||FDEF[c]||"";return s?s.split(",").map(x=>FNAME[x]).filter(Boolean):[]}
+/* corrección de lecturas del escáner */
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+function fixName(n){const k=nkey(n);if(ILK[k]||classify(n))return null;if(k.length<4)return null;let best=null,bd=99;
+ for(const c of ALLNAMES){if(Math.abs(c.length-k.length)>4)continue;const d=lev(k,c);if(d<bd){bd=d;best=c}}
+ return best&&bd<=Math.max(1,Math.round(k.length*.18))?best:null}
+const tcase=s=>s.replace(/(^|[\s\-\/(])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bEdta\b/g,"EDTA").replace(/\bPca\b/g,"PCA").replace(/\bBht\b/g,"BHT").replace(/\bPvp\b/g,"PVP").replace(/\bVp\b/g,"VP").replace(/\bVa\b/g,"VA").replace(/\bSe\b/,"SE").replace(/\bMea\b/,"MEA").replace(/\bDea\b/,"DEA").replace(/\bMipa\b/,"MIPA").replace(/\bTea\b/,"TEA").replace(/\bDmdm\b/,"DMDM").replace(/\bPeg\b/g,"PEG").replace(/\bPpg\b/g,"PPG");
+function cleanOCR(t){t=t.replace(/\r/g,"");const m=t.match(/(ingr[ée]dient[ie]?s?|ingredientes|inci|composici[oó]n|composition|zutaten|ingredienti)\s*[:.]?/i);if(m)t=t.slice(m.index+m[0].length);
+ t=t.replace(/-\n\s*/g,"").replace(/\n+/g," ").replace(/\s{2,}/g," ");
+ const stop=t.search(/\b(made in|fabricado|hecho en|lote|lot\b|batch|www\.|http|pao\b|\d+\s?ml\b|net wt|e\s?\d+\s?ml|distribuido|distributed|avoid contact|evitar el contacto|modo de empleo|how to use)/i);if(stop>40)t=t.slice(0,stop);
+ if((t.match(/[A-Z]/g)||[]).length>(t.match(/[a-z]/g)||[]).length)t=tcase(t.toLowerCase());
+ return t.replace(/[|_~{}<>«»"“”]/g,"").replace(/\s*,\s*/g,", ").replace(/\.\s*$/,"").trim()}
+
+/* el motor */
+function analyse(text,typeSel){
+ const items=parseInci(text).map((n,i)=>{const fx=fixName(n);const name=fx?tcase(fx):n;return{n:name,orig:fx?n:null,i,c:classify(name),k:nkey(name)}});
+ const has=c=>items.filter(x=>x.c===c),top=(c,n=5)=>items.slice(0,n).some(x=>x.c===c),pos=k=>items.findIndex(x=>x.k===k||x.k.startsWith(k));
+ const waterFirst=items[0]&&items[0].c==="base";
+ let type=typeSel;
+ if(type==="auto"){if(top("sulf",4)||items.slice(0,4).filter(x=>x.c==="surf").length>=1&&items.slice(0,6).filter(x=>x.c==="surf"||x.c==="sulf").length>=2)type="champu";
+  else if(!waterFirst&&(items[0]&&["oil","oilp","sil","silw"].includes(items[0].c)))type="aceite";
+  else if((top("cat",6)||top("fat",4))&&!top("alc",4)&&!has("film").length&&!has("uv").length)type="acond";
+  else type="sin"}
+ const rinse=type==="champu"||type==="acond";
+ const TN={champu:"champú",acond:"acondicionador o mascarilla",sin:"producto sin aclarado",aceite:"aceite o sérum"}[type];
+ /* línea del 1 % */
+ let line=-1,lineBy=null,lineSure=false;
+ items.forEach((x,i)=>{if(line>-1)return;if(LIM[x.k]||(!rinse&&LIM_LEAVE[x.k])){line=i;lineBy=x;lineSure=true}});
+ const pf=items.findIndex(x=>/^(parfum|fragrance|aroma)$/.test(x.k));
+ if(pf>-1&&(line===-1||pf<line)){if(line===-1){line=pf;lineBy=items[pf];lineSure=false}}
+ if(line===-1){const a=items.findIndex((x,i)=>i>2&&["chel","pres","frag","anti"].includes(x.c));if(a>-1){line=a;lineBy=items[a];lineSure=false}}
+ items.forEach(x=>x.low=line>-1&&x.i>=line);
+ /* anchura orientativa */
+ const above=items.filter(x=>!x.low);let raw=above.map(x=>x.i===0&&x.c==="base"?1.5:1/Math.pow(x.i+1,1.15));const sa=raw.reduce((a,b)=>a+b,0)||1;
+ const lowN=items.length-above.length;const lowShare=lowN?Math.min(.18,.03+lowN*.008):0;
+ above.forEach((x,j)=>x.w=raw[j]/sa*(1-lowShare));items.filter(x=>x.low).forEach(x=>x.w=lowShare/lowN);
+ /* perfil y viaje */
+ const touched=store.get("touched",0);const g=diag();const V=[],v=(k,t,d)=>V.push({k,t,d});
+ const trip=last&&last.d?last:null;const td=trip?trip.x.td:null,uvT=trip?trip.x.uv:null,hv=trip?trip.hv:null;
+ const L=[];/* avisos legales */
+ items.forEach(x=>{if(BANNED[x.k])L.push({k:"bad",t:x.n,d:BANNED[x.k]})});
+ const cyc=items.find(x=>/^(cyclopentasiloxane|cyclomethicone|cyclohexasiloxane)$/.test(x.k));
+ if(cyc){if(rinse&&cyc.i<5)L.push({k:"warn",t:cyc.n+" en un producto que se aclara",d:"En productos con aclarado esta silicona cíclica está limitada al 0,1 % (D5 desde 2020, D6 desde junio de 2026). En las primeras posiciones no cuadra: la etiqueta es antigua o no es para la UE."});
+  else if(!rinse)L.push({k:"law",t:cyc.n+": reformulación a la vista",d:"Desde el 6 de junio de 2027 la UE limita esta silicona al 0,1 % también en productos sin aclarado. Es probable que esta fórmula cambie pronto."})}
+ const mit=items.find(x=>x.k==="methylisothiazolinone"||x.k==="methylchloroisothiazolinone");
+ if(mit)L.push(rinse?{k:"warn",t:mit.n,d:"Solo está permitido en productos que se aclaran y a un máximo del 0,0015 %. Es un sensibilizante conocido: evítalo si tienes la piel reactiva."}:{k:"bad",t:mit.n+" en un producto sin aclarado",d:"En la UE no está permitido en productos que se quedan puestos."});
+ const rel=items.filter(x=>RELEASER.has(x.k)&&!BANNED[x.k]);if(rel.length)L.push({k:"warn",t:rel[0].n+": libera formaldehído",d:"Es un conservante legal, pero desde 2024 la UE obliga a añadir el aviso «libera formaldehído» cuando supera el 0,001 %. Con piel sensible, mejor otra opción."});
+ const allerg=items.filter(x=>x.c==="frag"&&!/^(parfum|fragrance|aroma)$/.test(x.k)&&!BANNED[x.k]);
+ if(allerg.length>=3)L.push({k:"law",t:allerg.length+" alérgenos de fragancia declarados",d:"No significa que sea peor: desde el 31 de julio de 2026 la UE obliga a declarar por su nombre 81 alérgenos en lugar de 24, así que las listas se alargan. Solo importa si eres alérgica a alguno."});
+ /* veredicto según perfil */
+ const strongTop=has("sulf").length&&top("sulf",4);
+ if(strongTop&&type==="champu"){if(g.colored||g.light||g.curl>=3||g.sc.has("sensible"))v("bad","Limpieza intensa para tu pelo","Para "+[g.colored?"pelo teñido":"",g.light?"mechas o decoloración":"",g.curl>=3?"rizo":"",g.sc.has("sensible")?"cuero sensible":""].filter(Boolean).join(", ")+" te conviene un champú de tensioactivos suaves. Este úsalo solo para limpiezas a fondo, una vez a la semana como mucho.");
+  else if(g.scalp==="graso")v("good","Limpieza intensa, justo lo que pide tu cuero","Con cuero cabelludo graso, un sulfato bien acompañado (betaína, acondicionador catiónico) es una buena elección.");
+  else v("warn","Champú de limpieza intensa","Bien para retirar acumulación. Si notas sequedad o el color se va antes, alterna con uno suave.")}
+ if(type==="champu"&&!strongTop&&(g.scalp==="graso"||g.hard>180)&&has("surf").length)v("warn","Limpieza suave","Con cuero graso o agua dura puede quedarse corto. Añade un champú más intenso o quelante cada una o dos semanas.");
+ const hardNow=Math.max(g.hard||0,hv||0);
+ if(has("chel").length)v(hardNow>180?"good":"warn","Quelante: "+has("chel")[0].n,hardNow>180?"Muy útil con "+(hv>180?"el agua dura de "+trip.d.n:"tu agua dura de casa")+": impide que el calcio se fije en la fibra.":"Atrapa minerales del agua. En muchas fórmulas está en dosis baja como estabilizante.");
+ else if(type==="champu"&&hardNow>180)v("warn","Sin quelantes","Con tu agua dura, complementa con un champú quelante cada una o dos semanas.");
+ const gp=pos("glycerin");if(gp>-1&&gp<4&&!rinse){if(td!=null&&td>=18)v("bad","Glicerina arriba y destino húmedo",`En ${trip.d.n} el punto de rocío medio es de ${fmt(td)} °C: la glicerina atraerá humedad del aire y el pelo se encrespará. Para ese viaje, mejor un formador de película o una silicona ligera.`);else if(td!=null&&td<2)v("warn","Glicerina arriba y aire muy seco",`En ${trip.d.n} el aire es muy seco y la glicerina puede robar agua del pelo. Séllala siempre con una crema o un aceite.`);else v("good","Humectante en las primeras posiciones","Hidrata bien con un clima templado, ni muy húmedo ni muy seco.")}
+ if(has("prot").length||has("bond").length){if(touched&&g.prot<.3)v("warn","Lleva proteína","Tu pelo está rígido o se rompe por exceso de estructura. Alterna con productos sin proteína unas semanas.");else if(g.prot>.6)v("good","Lleva proteína","Tu fibra la necesita para recuperar cuerpo y resistencia.")}
+ if(has("sil").length){if(g.fine&&top("sil",5))v("warn","Silicona alta en la lista","En pelo fino puede apelmazar. Úsalo de medios a puntas y lava una vez a la semana con un champú capaz de retirarla.");else if(g.dmg>=3||g.light||(uvT!=null&&uvT>=7))v("good","Lleva silicona","Protege tu fibra sensibilizada del calor, la fricción y el cepillado.")}
+ if(has("oilp").length)v(g.porK==="baja"?"warn":"good","Aceite de coco o similar",g.porK==="baja"?"Con porosidad baja suele quedarse encima y apelmazar.":"Penetra en la fibra y reduce la pérdida de proteína al lavar.");
+ const heavy=items.slice(0,5).filter(x=>x.c==="oil"&&/butter|petrolatum|cera|lanolin|ricinus/.test(x.k));if(heavy.length&&g.fine)v("warn","Fórmula rica","Con pelo fino, aplícalo solo en puntas o en poca cantidad.");
+ if(top("alc",5))v(g.porK==="alta"||g.curl>=3?"bad":"warn","Alcohol secante en las primeras posiciones","Seca rápido y fija, pero reseca la fibra porosa y el rizo. Compénsalo con un leave-in hidratante.");
+ if(has("irr").length&&(g.sc.has("sensible")||P.skin==="sensible"))v("bad","Conservante sensibilizante","Con piel o cuero sensible, mejor una fórmula con otro sistema conservante.");
+ if(allerg.length>2&&(g.sc.has("sensible")||g.sc.has("picor")))v("warn","Perfume con varios alérgenos","Con cuero sensible o picor, prueba fórmulas sin perfume.");
+ if(has("uv").length&&!rinse)v(uvT!=null&&uvT>=6?"good":"warn","Lleva filtro UV",uvT!=null&&uvT>=6?`Muy útil con el UV ${fmt(uvT)} de ${trip.d.n}.`:"Útil en verano y en viajes con sol intenso.");
+ if(!has("uv").length&&!rinse&&uvT!=null&&uvT>=8&&(g.light||g.colored))v("warn","Sin filtro UV para un destino muy soleado",`En ${trip.d.n} el UV llega a ${fmt(uvT)}. Para tu pelo ${g.light?"aclarado":"teñido"}, añade un protector con filtro o usa sombrero.`);
+ if(has("film").length&&td!=null&&td>=18)v("good","Formador de película","Ayuda a frenar el encrespamiento con la humedad de "+trip.d.n+".");
+ if(has("dand").length&&(g.sc.has("caspa")))v("good","Anticaspa: "+has("dand")[0].n,"Encaja con tu cuero cabelludo. Déjalo actuar dos o tres minutos antes de aclarar.");
+ /* reclamos */
+ const claims=items.filter(x=>x.low&&CLAIM.test(x.k)&&!LOWOK.test(x.k)&&x.c!=="frag");
+ /* para quién es */
+ const who=[];if(strongTop)who.push("cuero graso o con acumulación");if(type==="champu"&&!strongTop&&has("surf").length)who.push("lavado frecuente y pelo teñido");if(top("cat",6)&&top("fat",6))who.push("pelo seco o dañado");if(has("prot").length&&items.slice(0,8).some(x=>x.c==="prot"))who.push("pelo decolorado o que se rompe");if(heavy.length||has("oilp").length&&has("oilp")[0].i<6)who.push("pelo grueso, seco o rizado");if(has("film").length||has("silw").length&&!heavy.length)who.push("controlar el encrespamiento sin peso");if(has("dand").length)who.push("caspa o descamación");if(has("chel").length&&type==="champu")who.push("zonas de agua dura");if(has("uv").length&&!rinse)who.push("sol y piscina");if(!who.length)who.push("uso general");
+ /* nivel */
+ const bad=V.filter(x=>x.k==="bad").length+L.filter(x=>x.k==="bad").length,warn=V.filter(x=>x.k==="warn").length,good=V.filter(x=>x.k==="good").length;
+ const level=!touched?"gen":bad?"no":warn>=2||warn>good?"mid":"ok";
+ return{items,type,TN,rinse,line,lineBy,lineSure,V,L,claims,who,level,touched,g,trip,has,top,allerg}}
+
+const ROLEC={limpia:"#f5a98f",acond:"#9fd8d3",hidrata:"#bfe0f2",nutre:"#f0c79c",repara:"#dcc6ee",protege:"#ffd98a",cuero:"#c6e6ad",conserva:"#dedede",perfuma:"#f6c6da",textura:"#e7e7e7",otros:"#ddd0f2",base:"#e9f3f6"};
+let XR=null,XSEL=-1;
+function headline(A){const it=A.items;const lead=it.filter(x=>!x.low&&x.c&&x.c!=="base").slice(0,1)[0];
+ const base=A.type==="champu"?(A.has("sulf").length&&A.top("sulf",4)?"Champú de limpieza intensa":"Champú de limpieza suave"):A.type==="acond"?(A.top("fat",4)&&A.items.filter(x=>!x.low&&(x.c==="oil"||x.c==="oilp")).length>=2?"Mascarilla nutritiva":"Acondicionador"):A.type==="aceite"?(A.has("sil").length||A.has("silw").length?"Sérum de siliconas":"Aceite capilar"):(A.has("uv").length?"Protector sin aclarado":A.has("film").length?"Leave-in de control":"Tratamiento sin aclarado");
+ return{base,lead}}
+function conclusions(A){const out=[];const{base,lead}=headline(A);
+ const work=A.items.filter(x=>!x.low&&x.c&&!["base","thick","ph","emul","pres","chel"].includes(x.c)).slice(0,3).map(x=>x.n);
+ out.push(`${base} con ${A.items.length} ingredientes. ${work.length?"El trabajo de verdad lo hacen "+work.join(", ").replace(/, ([^,]*)$/," y $1")+".":""}`);
+ if(A.line>-1)out.push(`A partir de ${A.lineBy.n} (posición ${A.line+1}) todo está ${A.lineSure?"por debajo del 1 %, lo marca el límite legal de ese ingrediente":"probablemente por debajo del 1 %"}. ${A.claims.length?(A.claims.length===1?"Ahí está "+A.claims[0].n+": si el envase presume de este ingrediente, que sepas que va en dosis pequeña.":"Ahí están "+A.claims.slice(0,3).map(x=>x.n).join(", ").replace(/, ([^,]*)$/," y $1")+": si el envase presume de ellos, que sepas que van en dosis pequeña."):"Lo que importa está antes de esa línea."}`);
+ else out.push("No hay ninguna pista clara de dónde empieza el 1 %, así que el orden de los ingredientes es la única guía.");
+ const key=A.L.find(x=>x.k==="bad")||A.V.find(x=>x.k==="bad")||A.V.find(x=>x.k==="warn")||A.V.find(x=>x.k==="good");
+ out.push(A.touched?(key?`${key.t}. ${key.d}`:"Ningún ingrediente choca con tu diagnóstico."):`Pensado para ${A.who.slice(0,2).join(" y ")}. Haz el diagnóstico de Mi pelo y te diremos si encaja contigo.`);
+ return out}
+function verdictBox(A){const g=A.g;const prof=A.touched?oneLine(g).split(".")[0].toLowerCase():"";
+ const T={ok:["Encaja con tu pelo","Puedes usarlo con tranquilidad"],mid:["Encaja, con matices","Funciona si lo usas como te contamos"],no:["Hoy no es para tu pelo","Hay alternativas que te van mejor"],gen:["Pensado para "+A.who[0],"Haz tu diagnóstico para un veredicto personal"]}[A.level];
+ return`<div class="vhero ${A.level}"><small>${esc(A.TN)}${A.trip?" para tu viaje a "+esc(A.trip.d.n):""}</small><b>${esc(T[0])}</b><span>${A.touched?esc("Para "+prof+(A.trip?", en "+A.trip.d.n:"")+". "+T[1]+"."):esc(T[1]+".")}</span></div>`}
 function renderInci(){const t=$("#inciIn").value.trim();const out=$("#inciOut");
- if(!t){out.innerHTML=`<p class="note">Pega una lista o prueba uno de los ejemplos. El análisis usa tu diagnóstico${last?` y tu viaje a ${esc(last.d.n)}`:""}.</p>`;return}
- const items=parseInci(t).map((n,i)=>({n,i,c:classify(n)}));
- const oneIdx=items.findIndex(x=>["pres","frag","irr"].includes(x.c));
- const counts={};items.forEach(x=>{const k=x.c||"?";counts[k]=(counts[k]||0)+1});
- const g=diag(),has=c=>items.filter(x=>x.c===c),top=(c,n=5)=>items.slice(0,n).some(x=>x.c===c),pos=n=>items.findIndex(x=>x.n.toLowerCase().startsWith(n));
- const V=[],v=(k,t,d)=>V.push({k,t,d});
- const type=has("sulf").length||has("surf").length>1?"limpiador":has("cat").length||has("fat").length?"acondicionador o tratamiento":has("film").length||has("uv").length?"leave-in o protector":"producto";
- if(has("sulf").length&&top("sulf",4)){if(g.colored||g.curl>=3||g.sc.has("sensible"))v("bad","Tensioactivo fuerte como base","Para tu perfil ("+[g.colored?"pelo teñido":"",g.curl>=3?"rizo":"",g.sc.has("sensible")?"cuero sensible":""].filter(Boolean).join(", ")+") es mejor un champú con tensioactivos suaves.");else v("warn","Champú de limpieza intensa","Bien para cuero graso o para retirar acumulación. Si notas sequedad, alterna con uno suave.")}
- if(has("chel").length){v(g.hard>180||g.light||(last&&last.hv>180)?"good":"warn","Lleva quelante ("+has("chel")[0].n+")",g.hard>180||(last&&last.hv>180)?"Muy útil con el agua dura de casa o del destino.":"Ayuda a que los minerales no se fijen; en muchas fórmulas está en dosis baja como estabilizante.")}
- else if(g.hard>180||(last&&last.hv>180))v("warn","Sin quelantes","Con agua dura, complementa con un champú quelante cada una o dos semanas.");
- const gp=pos("glycerin");if(gp>-1&&gp<4){if(last&&last.x.td>=18)v("bad","Glicerina en posición "+(gp+1),`En ${last.d.n} el punto de rocío medio es de ${fmt(last.x.td)} °C: la glicerina tirará de la humedad y favorecerá el encrespamiento.`);else if(last&&last.x.td<2)v("warn","Glicerina en posición "+(gp+1),`En ${last.d.n} el aire es muy seco: séllala con un aceite o crema.`);else v("good","Glicerina en las primeras posiciones","Humectante eficaz con punto de rocío entre 2 y 15 °C.")}
- if(has("prot").length||has("bond").length){if(g.prot<.3)v("warn","Contiene proteína","Tu pelo está rígido o se rompe: alterna con productos sin proteína unas semanas.");else if(g.prot>.6)v("good","Contiene proteína","Tu fibra la necesita para recuperar estructura.")}
- if(has("sil").length){if(g.fine&&top("sil",5))v("warn","Silicona no soluble alta en la lista","En pelo fino puede apelmazar. Úsala de medios a puntas y alterna con un champú que la retire.");else v("good","Silicona no soluble","Protege del calor y la fricción y aporta brillo. Solo cuidado con la acumulación si lavas siempre con fórmulas muy suaves.")}
- if(has("oilp").length)v(g.porK==="baja"?"warn":"good","Aceite de coco",g.porK==="baja"?"Con porosidad baja puede quedarse encima y apelmazar.":"Penetra en la fibra y reduce la pérdida de proteína al lavar.");
- if(top("alc",5))v(g.porK==="alta"||g.curl>=3?"bad":"warn","Alcohol secante en las primeras posiciones","Se evapora y ayuda a secar rápido, pero reseca la fibra porosa y el rizo.");
- if(has("irr").length)v(g.sc.has("sensible")||P.skin==="sensible"?"bad":"warn",has("irr")[0].n,"Conservante sensibilizante. Evítalo si tienes piel o cuero cabelludo sensible.");
- if(has("frag").length>2&&(g.sc.has("sensible")||g.sc.has("picor")))v("warn","Perfume con varios alérgenos declarados","Con cuero sensible o picor, mejor fórmulas sin perfume.");
- if(has("uv").length)v(last&&last.x.uv>=6?"good":"warn","Lleva filtro UV capilar",last&&last.x.uv>=6?`Muy útil con el UV ${fmt(last.x.uv)} de tu destino.`:"Útil en verano y en viajes con sol intenso.");
- if(has("film").length&&last&&last.x.td>=18)v("good","Formador de película","Ayuda a frenar el encrespamiento con humedad alta.");
- if(!V.length)v("good","Sin alertas para tu perfil","Ningún ingrediente choca con tu diagnóstico.");
- const unknown=items.filter(x=>!x.c).length;
- out.innerHTML=`<span class="kick">Parece un ${type}, con ${items.length} ingredientes</span>
- <div class="ing">${items.map((x,i)=>{const cc=CAT[x.c]||["Sin clasificar","transparent"];return`<span title="${esc(cc[0])}${NOTE[x.c]?": "+esc(NOTE[x.c]):""}" style="background:${cc[1]};color:#14262a;${x.c?"":"border-color:var(--line);background:transparent;color:var(--ink)"}"><i>${i+1}</i>${esc(x.n)}</span>`}).join("")}</div>
- <div class="catlist">${Object.entries(counts).filter(([k])=>k!=="?").map(([k,n])=>`<div><span class="sw" style="background:${CAT[k][1]}"></span>${CAT[k][0]}<b>${n}</b></div>`).join("")}${unknown?`<div><span class="sw" style="border:1px solid var(--line)"></span>Sin clasificar<b>${unknown}</b></div>`:""}</div>
- ${oneIdx>0?`<p class="note">A partir de «${esc(items[oneIdx].n)}» (posición ${oneIdx+1}) lo más probable es que todo esté por debajo del 1 %.</p>`:""}
- <h4 style="margin:18px 0 10px">Para ti${last?` y tu viaje a ${esc(last.d.n)}`:""}</h4><ul class="verd">${V.map(x=>`<li class="${x.k}"><b>${esc(x.t)}</b>${esc(x.d)}</li>`).join("")}</ul>`}
-$("#inciIn").addEventListener("input",()=>{clearTimeout(renderInci.t);renderInci.t=setTimeout(renderInci,250)});
-document.querySelector(".ex").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(!b)return;$("#inciIn").value=EX[+b.dataset.ex];renderInci()});
+ if(!t){out.innerHTML=`<div class="empty"><h3 style="font-size:22px">Escanea la etiqueta de un producto que tengas a mano</h3><p>En unos segundos verás qué hace cada ingrediente, dónde empieza la parte de la fórmula que va por debajo del 1 % y si encaja con ${store.get("touched",0)?"tu pelo":"tu pelo (si haces antes el diagnóstico)"}${last&&last.d?` y con tu viaje a ${esc(last.d.n)}`:""}.</p><p>¿Sin un bote cerca? Prueba uno de los ejemplos.</p></div>`;XR=null;return}
+ const A=analyse(t,$("#xType").value);XR=A;
+ if(!A.items.length){out.innerHTML='<p class="empty">No encontramos ingredientes. Revisa que estén separados por comas.</p>';return}
+ const groups={};A.items.forEach(x=>{const r=x.c?CAT[x.c][2]:"otros";(groups[r]=groups[r]||[]).push(x)});
+ const order=["limpia","acond","hidrata","nutre","repara","protege","cuero","perfuma","conserva","textura","otros","base"];
+ let acc=0;const lineLeft=A.line>-1?A.items.slice(0,A.line).reduce((a,x)=>a+x.w,0)*100:null;
+ const fixed=A.items.filter(x=>x.orig);
+ out.innerHTML=verdictBox(A)+
+ `<ol class="three">${conclusions(A).map(c=>`<li><span>${esc(c)}</span></li>`).join("")}</ol>
+ <span class="kick">Radiografía de la fórmula</span>
+ <div class="xwrap"><div class="xbar" id="xbar">${A.items.map((x,i)=>`<span class="${x.low?"low":""}" data-i="${i}" title="${esc(x.n)}" style="flex:0 0 ${(x.w*100).toFixed(2)}%;background:${x.c?ROLEC[CAT[x.c][2]]:"#e5e5e5"}"></span>`).join("")}</div>${lineLeft!=null?`<div class="xline" style="left:${lineLeft.toFixed(2)}%"><em${lineLeft>70?' style="left:auto;right:6px"':""}>línea del 1 %</em></div>`:""}</div>
+ <div class="xleg"><span>Más cantidad</span><span>Menos</span></div><p class="note" style="margin-top:-12px">Las anchuras son orientativas: la ley obliga a ordenar los ingredientes, no a dar porcentajes. Toca cualquier tramo o ingrediente para ver qué hace.</p>
+ <div id="ifx"></div>
+ ${fixed.length?`<p class="note">Corregimos ${fixed.length} lectura${fixed.length>1?"s":""} dudosa${fixed.length>1?"s":""} del escáner (${fixed.slice(0,3).map(x=>"«"+esc(x.orig)+"» por «"+esc(x.n)+"»").join("; ")}). Revísalo en la lista si algo no cuadra.</p>`:""}
+ <div class="roles">${order.filter(r=>groups[r]).map(r=>`<div class="role"><h5><i style="background:${ROLEC[r]}"></i>${ROLE[r]}</h5><div class="chipx">${groups[r].map(x=>`<button type="button" data-i="${x.i}" class="${x.low?"lo":""} ${x.orig?"fix":""}" aria-pressed="false">${esc(x.n)}</button>`).join("")}</div></div>`).join("")}</div>
+ ${A.L.length?`<h4>Lo que dice la normativa europea</h4><ul class="verd">${A.L.map(x=>`<li class="${x.k}"><b>${esc(x.t)}</b>${esc(x.d)}</li>`).join("")}</ul>`:""}
+ ${A.V.length&&A.touched?`<h4>Para ti${A.trip?" y tu viaje a "+esc(A.trip.d.n):""}</h4><ul class="verd">${A.V.map(x=>`<li class="${x.k}"><b>${esc(x.t)}</b>${esc(x.d)}</li>`).join("")}</ul>`:(A.touched?"":`<p class="note">Con tu diagnóstico de Mi pelo, aquí verías qué ingredientes encajan contigo y cuáles no. <a href="#mipelo">Hacerlo ahora</a>.</p>`)}
+ <div class="xact"><button class="btn" type="button" id="xShare">Compartir mis Rayos X</button><button class="btn ghost" type="button" id="xDupe">Compararlo con otro</button></div>`;
+ XSEL=-1}
+function showIng(i){const A=XR;if(!A)return;const x=A.items[i];XSEL=i;
+ document.querySelectorAll("#inciOut [data-i]").forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle("on",on);if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",on)});
+ const fs=funcs(x.n,x.c);const lim=LIM[x.k]?`Límite legal en la UE: ${LIM[x.k][0]}.`:(!A.rinse&&LIM_LEAVE[x.k]?`Límite legal sin aclarado: ${LIM_LEAVE[x.k]}.`:"");
+ const pos=x.low?`Posición ${i+1}: va en la parte de la fórmula por debajo del 1 %.`:`Posición ${i+1}: está entre lo que más cantidad tiene.`;
+ $("#ifx").innerHTML=`<div class="ifx"><h5>${esc(x.n)}</h5><div class="fn">${x.c?esc(fs.join(", ")||CAT[x.c][0]):"Sin clasificar"}</div><p>${esc(x.c?NOTE[x.c]:"No lo tenemos en nuestra base. Búscalo en COSMILE, la base europea de ingredientes.")}</p>${BANNED[x.k]?`<p><b>${esc(BANNED[x.k])}</b></p>`:""}<p>${esc(pos)} ${esc(lim)}</p><p><a href="https://cosmileeurope.eu/es/inci/" target="_blank" rel="noopener" data-copy="${esc(x.n)}">Ver la ficha en COSMILE Europe</a> <span class="note">(copiamos el nombre para que lo pegues en su buscador)</span></p></div>`}
+$("#inciOut").addEventListener("click",async e=>{const b=e.target.closest("[data-i]");if(b){showIng(+b.dataset.i);return}
+ const cp=e.target.closest("[data-copy]");if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy)}catch(_){}return}
+ if(e.target.id==="xShare"){shareXR();return}
+ if(e.target.id==="xDupe"){$("#dA").value=$("#inciIn").value;setSeg("etiqSub","dupe");$("#dB").focus();renderDupe()}});
+$("#inciIn").addEventListener("input",()=>{clearTimeout(renderInci.t);renderInci.t=setTimeout(renderInci,300)});
+$("#xType").addEventListener("change",renderInci);
+document.querySelector("#etiquetas .lab .ex").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(!b)return;$("#inciIn").value=EX[+b.dataset.ex];$("#xType").value="auto";renderInci();if(innerWidth<980)$("#inciOut").scrollIntoView({behavior:"smooth",block:"start"})});
+
+/* escáner: OCR en el propio dispositivo */
+let OCRW=null;
+function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function ocrWorker(prog){if(OCRW)return OCRW;if(!window.Tesseract)await loadScript("ocr/tesseract.min.js");
+ const base=new URL("ocr/",location.href).href;
+ OCRW=await Tesseract.createWorker("eng",1,{workerPath:base+"worker.min.js",corePath:base,langPath:base,logger:m=>prog(m)});
+ await OCRW.setParameters({tessedit_pageseg_mode:"6",preserve_interword_spaces:"1"});return OCRW}
+function prepImage(file){return new Promise((ok,ko)=>{const img=new Image();img.onload=()=>{const M=2000;let w=img.naturalWidth,h=img.naturalHeight;const s=Math.min(1,M/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+ const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.drawImage(img,0,0,w,h);
+ const d=g.getImageData(0,0,w,h),p=d.data;let sum=0;for(let i=0;i<p.length;i+=4){const y=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=p[i+1]=p[i+2]=y;sum+=y}
+ const mean=sum/(p.length/4);const inv=mean<110;for(let i=0;i<p.length;i+=4){let y=p[i];if(inv)y=255-y;y=Math.max(0,Math.min(255,(y-128)*1.35+128));p[i]=p[i+1]=p[i+2]=y}
+ g.putImageData(d,0,0);URL.revokeObjectURL(img.src);ok(c)};img.onerror=ko;img.src=URL.createObjectURL(file)})}
+document.addEventListener("change",async e=>{const inp=e.target.closest("input[data-ocr]");if(!inp||!inp.files||!inp.files[0])return;
+ const id=inp.dataset.ocr,bar=document.querySelector(`.ocrp[data-for="${id}"]`),msg=document.querySelector(`.ocrm[data-msg="${id}"]`);
+ bar.style.display="block";const fill=bar.firstElementChild;fill.style.width="4%";msg.textContent="Preparando el lector (solo la primera vez tarda unos segundos)";
+ try{const c=await prepImage(inp.files[0]);const w=await ocrWorker(m=>{if(m.status==="recognizing text"){fill.style.width=(10+m.progress*90).toFixed(0)+"%";msg.textContent="Leyendo la etiqueta"}else if(/load/.test(m.status||""))fill.style.width=Math.min(10,4+(m.progress||0)*6)+"%"});
+  const r=await w.recognize(c);const txt=cleanOCR(r.data.text||"");fill.style.width="100%";
+  if(parseInci(txt).length<3){msg.textContent="No conseguimos leer bien la lista. Prueba más cerca, con más luz y el texto recto, o pégala.";return}
+  $("#"+id).value=txt;msg.textContent="Listo. Revisa el texto por si alguna palabra salió mal.";
+  if(id==="inciIn"){$("#xType").value="auto";renderInci();$("#inciOut").scrollIntoView({behavior:"smooth",block:"start"})}else renderDupe()}
+ catch(err){msg.textContent="El escáner no ha podido arrancar en este navegador. Pega la lista a mano y funciona igual."}
+ finally{inp.value="";setTimeout(()=>bar.style.display="none",1200)}});
+
+/* tarjeta para Stories */
+function wrapText(g,t,x,y,maxW,lh,maxL){const words=t.split(" ");let line="",n=0;for(const w of words){const test=line?line+" "+w:w;if(g.measureText(test).width>maxW&&line){g.fillText(line,x,y);y+=lh;n++;line=w;if(maxL&&n>=maxL-1){let rest=words.slice(words.indexOf(w));while(rest.length>1&&g.measureText(rest.join(" ")).width>maxW)rest.pop();g.fillText(rest.join(" ").replace(/[,;]$/,"")+".",x,y);return y+lh}}else line=test}if(line){g.fillText(line,x,y);y+=lh}return y}
+function shareXR(){const A=XR;if(!A)return;const cv=document.createElement("canvas");cv.width=1080;cv.height=1920;const g=cv.getContext("2d");
+ g.fillStyle="#0c4a55";g.fillRect(0,0,1080,1920);g.fillStyle="#fff";g.font="700 60px Fraunces, Georgia";g.fillText("hebra",80,140);
+ g.fillStyle="#ffd2c4";g.font="500 30px 'IBM Plex Mono', monospace";g.fillText("RAYOS X DE MI "+(A.type==="champu"?"CHAMPÚ":A.type==="acond"?"MASCARILLA":A.type==="aceite"?"SÉRUM":"LEAVE-IN"),80,250);
+ const col={ok:"#7fe0c9",mid:"#ffc777",no:"#ff9a85",gen:"#ffffff"}[A.level];const T={ok:"Encaja con mi pelo",mid:"Encaja, con matices",no:"No es para mi pelo",gen:"Pensado para "+A.who[0]}[A.level];
+ g.fillStyle=col;g.font="600 84px Raleway, Arial";let y=wrapText(g,T,80,360,920,92,2);
+ /* barra */
+ y+=30;let x=80;const W=920;A.items.forEach(it=>{const w=it.w*W;g.fillStyle=it.c?ROLEC[CAT[it.c][2]]:"#e5e5e5";g.fillRect(x,y,Math.max(2,w-2),90);x+=w});
+ if(A.line>-1){const lx=80+A.items.slice(0,A.line).reduce((a,v)=>a+v.w,0)*W;g.strokeStyle="#ff6a4d";g.lineWidth=5;g.setLineDash([12,9]);g.beginPath();g.moveTo(lx,y-30);g.lineTo(lx,y+120);g.stroke();g.setLineDash([]);g.fillStyle="#ff6a4d";g.font="500 26px 'IBM Plex Mono', monospace";g.fillText("línea del 1 %",Math.min(lx+12,780),y-40)}
+ y+=170;g.fillStyle="#fff";g.font="400 38px Geologica, Arial";
+ conclusions(A).forEach((c,i)=>{g.fillStyle="#ff6a4d";g.beginPath();g.arc(100,y-12,24,0,7);g.fill();g.fillStyle="#fff";g.font="600 28px Raleway, Arial";g.fillText(String(i+1),91,y-2);g.font="400 36px Geologica, Arial";y=wrapText(g,c,150,y,850,50,5)+34});
+ g.fillStyle="#c5dedd";g.font="400 34px Geologica, Arial";g.fillText("Escanea tu etiqueta en",80,1790);g.fillStyle="#fff";g.font="600 40px Raleway, Arial";g.fillText("hebracapilar.github.io",80,1846);
+ cv.toBlob(async b=>{const file=new File([b],"hebra-rayos-x.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Mis Rayos X en Hebra"});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=file.name;a.click();toast("Imagen descargada. Súbela a tus Stories.")},"image/png")}
+
+/* ¿Es un dupe? */
+const SYN={"water":"aqua","eau":"aqua","aqua/water":"aqua","aqua (water)":"aqua","water/aqua/eau":"aqua","aqua/water/eau":"aqua","fragrance":"parfum","aroma":"parfum","cocos nucifera (coconut) oil":"cocos nucifera oil","sodium coco sulfate":"sodium coco-sulfate","alcohol denat":"alcohol denat.","dexpanthenol":"panthenol","mel":"honey"};
+const skey=n=>{const k=nkey(n).replace(/\s*[\(\[].*?[\)\]]\s*/g," ").replace(/\s+/g," ").trim();return SYN[k]||SYN[nkey(n)]||k};
+function vecOf(A){const m=new Map(),f=new Map();A.items.forEach(x=>{if(x.c==="base")return;const w=x.low?.15:1/Math.pow(x.i+1,.45);const k=skey(x.n);m.set(k,(m.get(k)||0)+w);if(x.c&&x.c!=="base")f.set(x.c,(f.get(x.c)||0)+w)});return{m,f}}
+function cos(a,b){let d=0,na=0,nb=0;a.forEach((v,k)=>{na+=v*v;if(b.has(k))d+=v*b.get(k)});b.forEach(v=>nb+=v*v);return na&&nb?d/Math.sqrt(na*nb):0}
+function renderDupe(){const ta=$("#dA").value.trim(),tb=$("#dB").value.trim(),out=$("#dupeOut");
+ if(!ta||!tb){out.innerHTML=`<p class="empty">Necesitamos las dos listas. Escanea o pega la de cada producto, o prueba con uno de los ejemplos.</p>`;return}
+ const A=analyse(ta,"auto"),B=analyse(tb,"auto");const va=vecOf(A),vb=vecOf(B);
+ const sIng=cos(va.m,vb.m),sFun=cos(va.f,vb.f);
+ const tA=A.items.filter(x=>!x.low).slice(0,6).map(x=>skey(x.n)),tB=B.items.filter(x=>!x.low).slice(0,6).map(x=>skey(x.n));const shared6=tA.filter(k=>tB.includes(k)).length/Math.max(1,Math.min(tA.length,tB.length));
+ let pct=Math.round(100*(.6*sIng*sIng+.15*sFun+.25*shared6));if(A.type!==B.type)pct=Math.min(pct,45);pct=Math.max(0,Math.min(99,pct));
+ const V=pct>=86?["Fórmulas gemelas","Comparten la base y el orden de lo importante. Es razonable esperar un resultado muy parecido."]:pct>=62?["Misma familia","Se parecen en la base, pero cambian ingredientes que se notan. Puede funcionarte, aunque no será idéntico."]:pct>=40?["Mismo estilo, distinta fórmula","Hacen cosas parecidas con ingredientes diferentes. No es un dupe: es otra opción del mismo tipo."]:["Fórmulas distintas","Por dentro no se parecen. Si te lo vendieron como dupe, la comparación es solo de marketing."];
+ const nameOf=(X,k)=>X.items.find(x=>skey(x.n)===k).n;
+ const setA=new Set(A.items.map(x=>skey(x.n))),setB=new Set(B.items.map(x=>skey(x.n)));
+ const both=A.items.filter(x=>!x.low&&setB.has(skey(x.n))&&x.c!=="base").slice(0,8).map(x=>x.n);
+ const onlyA=A.items.filter(x=>!x.low&&!setB.has(skey(x.n))).slice(0,6).map(x=>x.n),onlyB=B.items.filter(x=>!x.low&&!setA.has(skey(x.n))).slice(0,6).map(x=>x.n);
+ const diffs=[];const roleTxt={sil:"silicona",prot:"proteína",oilp:"aceite que penetra",chel:"quelante",uv:"filtro UV",film:"formador de película",sulf:"tensioactivo intenso",surf:"tensioactivo suave",cat:"acondicionador catiónico",bond:"reparador de enlaces",dand:"anticaspa",hum:"humectante"};
+ Object.keys(roleTxt).forEach(c=>{const a=A.has(c).filter(x=>!x.low).length,b=B.has(c).filter(x=>!x.low).length;if(a&&!b)diffs.push(`A lleva ${roleTxt[c]} en cantidad relevante y B no.`);if(b&&!a)diffs.push(`B lleva ${roleTxt[c]} en cantidad relevante y A no.`)});
+ const fitTxt=(A.touched&&B.touched)?(()=>{const r={ok:3,mid:2,gen:2,no:1};const a=r[A.level],b=r[B.level];return a===b?"Para tu pelo, los dos quedan al mismo nivel.":a>b?"Para tu pelo, encaja mejor A.":"Para tu pelo, encaja mejor B."})():"Haz el diagnóstico de Mi pelo y te diremos cuál de los dos encaja mejor contigo.";
+ const R=2*Math.PI*62;
+ out.innerHTML=`<div class="dpct"><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--lag2)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="${pct>=86?"#1f6f60":pct>=62?"#e8a33a":"#e2553f"}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(R*pct/100).toFixed(1)} ${R.toFixed(1)}"/></svg><b>${pct}%</b></div>
+ <div><span class="kick">Parecido de fórmula</span><h3 style="font-size:28px;margin:4px 0 6px">${V[0]}</h3><p style="margin:0">${V[1]} ${esc(fitTxt)}</p></div></div>
+ <div class="dcols"><div><h5>Comparten</h5><p class="mono" style="font-size:13px;text-align:left;margin:0">${both.length?both.map(esc).join(", "):"Casi nada por encima del 1 %."}</p></div><div><h5 style="color:var(--lagT)">Solo en A</h5><p class="mono" style="font-size:13px;text-align:left;margin:0">${onlyA.length?onlyA.map(esc).join(", "):"Nada relevante."}</p></div><div><h5 style="color:var(--coral)">Solo en B</h5><p class="mono" style="font-size:13px;text-align:left;margin:0">${onlyB.length?onlyB.map(esc).join(", "):"Nada relevante."}</p></div></div>
+ ${diffs.length?`<ul class="verd">${diffs.slice(0,5).map(d=>`<li class="warn">${esc(d)}</li>`).join("")}</ul>`:""}
+ <p class="note">${A.type===B.type?"Los dos son "+esc(A.TN.replace(/^producto/,"productos").replace(/^aceite o sérum/,"aceites o sérums").replace(/^champú/,"champús").replace(/^acondicionador o mascarilla/,"acondicionadores o mascarillas"))+".":esc(A.TN[0].toUpperCase()+A.TN.slice(1))+" frente a "+esc(B.TN)+": no son el mismo tipo de producto."} Una lista de ingredientes igual no garantiza un resultado igual: cambian los porcentajes, la calidad de las materias primas y el proceso de fabricación. Lo que sí te dice este análisis es si la idea de fórmula es la misma.</p>`}
+["#dA","#dB"].forEach(s=>$(s).addEventListener("input",()=>{clearTimeout(renderDupe.t);renderDupe.t=setTimeout(renderDupe,350)}));
+document.querySelector("#etiquetas [data-dx]").parentElement.addEventListener("click",e=>{const b=e.target.closest("[data-dx]");if(!b)return;const[a,c]=DX[+b.dataset.dx];$("#dA").value=a;$("#dB").value=c;renderDupe()});
+
+/* cómo leer una etiqueta */
+const RULES=[["Orden de más a menos, hasta el 1 %","Los ingredientes se declaran de mayor a menor cantidad. Por debajo del 1 %, el fabricante puede ordenarlos como quiera, así que el final de la lista no dice nada de cantidades."],
+["Los conservantes marcan la frontera","Muchos conservantes tienen un máximo legal del 1 % o menos (el fenoxietanol, por ejemplo). Todo lo que va detrás de ellos está, por fuerza, por debajo de esa cantidad."],
+["Los cinco primeros definen el producto","En un champú suelen ser agua y tensioactivos; en una mascarilla, agua, alcoholes grasos y acondicionadores catiónicos. Si el ingrediente estrella no aparece cerca de ellos, va en dosis pequeña."],
+["Las plantas van en latín","Argania spinosa es argán, Cocos nucifera es coco y Butyrospermum parkii es karité. Es la nomenclatura INCI, la misma en todo el mundo."],
+["81 alérgenos con nombre propio","Desde el 31 de julio de 2026 la UE obliga a declarar 81 alérgenos de fragancia en lugar de 24. Verás listas más largas sin que la fórmula haya cambiado."],
+["«Sin» no significa mejor","Un «sin parabenos» o «sin siliconas» no hace a un producto más seguro. Las guías europeas de alegaciones desaconsejan los «sin» que desprestigian ingredientes permitidos."]];
+$("#rules").innerHTML=RULES.map(([t,p],i)=>`<article class="rule"><span class="n">Regla ${i+1}</span><h3>${t}</h3><p>${p}</p></article>`).join("");
 
 /* ================= APRENDE ================= */
 const MYTHS=[
@@ -1144,8 +1455,8 @@ const SCI=[
  ['<circle cx="21" cy="21" r="20" fill="#ffe1d8"/><path d="M12 28c4-9 7-12 9-12s5 3 9 12" fill="none" stroke="#e2553f" stroke-width="2.6" stroke-linecap="round"/>',"Punto de rocío, no humedad relativa","La humedad relativa depende de la temperatura; el punto de rocío mide cuánta agua hay de verdad en el aire. Por encima de unos 18 °C el córtex absorbe agua, se hincha de forma desigual y la cutícula se levanta. Por debajo de 2 °C ocurre lo contrario y los humectantes pueden sacar agua de la fibra.","física del sorbato agua y queratina bien establecida (Robbins). Los umbrales concretos vienen de la práctica de formulación."],
  ['<circle cx="21" cy="21" r="20" fill="#e6efee"/><path d="M21 8c6 8 10 12 10 18a10 10 0 0 1-20 0c0-6 4-10 10-18Z" fill="#6cc3cc"/>',"Agua dura: calcio y magnesio","Los iones divalentes se fijan a los grupos aniónicos de la queratina, sobre todo en pelo decolorado, y forman jabones insolubles con los tensioactivos. Resultado: rigidez, menos brillo, peor peinado y tonos cobrizos en rubios. En la piel, más residuo de tensioactivo y más pérdida de agua.","mixta en resistencia (Srinivasan 2013; Luqman 2018), clara en depósito y rigidez (Evans 2011) y en barrera cutánea (Danby 2018). Los descalcificadores no mejoraron el eccema infantil en un ensayo clínico (Thomas 2011)."],
  ['<circle cx="21" cy="21" r="20" fill="#fff0d6"/><circle cx="21" cy="21" r="7" fill="#ff9a6b"/>',"Sol: proteína y color","La radiación UVB oxida la cistina de la cutícula; la UVA y la luz visible degradan la melanina y los colorantes. El pelo pierde proteína, se vuelve áspero y el color vira. El claro y el decolorado son los más afectados.","sólida (Nogueira y Joekes 2004; Ruetsch 2000; Daniels 2026)."],
- ['<circle cx="21" cy="21" r="20" fill="#d9efc2"/><path d="M7 24c4-4 8-4 12 0s8 4 12 0 5-3 7-1" fill="none" stroke="#0c4a55" stroke-width="2.6" stroke-linecap="round"/>',"Cloro, cobre y mar","El cloro oxida la cutícula y aumenta la fricción entre fibras; en nadadores de élite se ha observado pérdida completa de cutícula. El cobre de algicidas tiñe de verde el pelo claro. El mar deshidrata por ósmosis y deja cristales de sal.","Nanko 2000 (61 % de nadadores con decoloración frente a 0 % de controles); Fair y Gupta 1987; casos clínicos de cobre."],
- ['<circle cx="21" cy="21" r="20" fill="#cfe3f5"/><path d="M9 25 35 16l-4 5-13 4 4 7-5 1-4-6-4 1Z" fill="#0c4a55"/>',"Calor, avión y viento","El secador a máxima temperatura y muy cerca daña más que el secado al aire; a unos 15 cm y en movimiento es aceptable. La cabina de un avión ronda el 10 a 20 % de humedad. El viento añade fricción.","Lee 2011 sobre secado; datos de humedad de cabina de aviación civil."],
+ ['<circle cx="21" cy="21" r="20" fill="#d9efc2"/><path d="M7 24c4-4 8-4 12 0s8 4 12 0 5-3 7-1" fill="none" stroke="#0c4a55" stroke-width="2.6" stroke-linecap="round"/>',"Cloro, cobre y mar","El cloro oxida la cutícula y aumenta la fricción entre fibras; en nadadores de élite se ha observado pérdida completa de cutícula. El cobre de algicidas tiñe de verde el pelo claro. El mar deshidrata por ósmosis y deja cristales de sal.","Nanko 2000 (61 % de nadadores con decoloración frente a 0 % de controles); Fair y Gupta 1987; casos clínicos de cobre."],
+ ['<circle cx="21" cy="21" r="20" fill="#cfe3f5"/><path d="M9 25 35 16l-4 5-13 4 4 7-5 1-4-6-4 1Z" fill="#0c4a55"/>',"Calor, avión y viento","El secador a máxima temperatura y muy cerca daña más que el secado al aire; a unos 15 cm y en movimiento es aceptable. La cabina de un avión ronda el 10 a 20 % de humedad. El viento añade fricción.","Lee 2011 sobre secado; datos de humedad de cabina de aviación civil."],
  ['<circle cx="21" cy="21" r="20" fill="#f2e6d8"/><circle cx="21" cy="19" r="8" fill="none" stroke="#0c4a55" stroke-width="2.6"/><path d="M13 32c3-4 13-4 16 0" fill="none" stroke="#0c4a55" stroke-width="2.6"/>',"Cuero cabelludo: piel con pelo","La caspa se asocia a la levadura Malassezia y a un desequilibrio del microbioma. Calor y humedad disparan sudor y sebo; el frío seco descama. Tratar el cuero cabelludo como piel es la gran tendencia de 2026 y tiene base dermatológica.","Saxena 2018 sobre microbioma; Gavazzoni Dias 2015 sobre cosmética capilar."]];
 $("#sciGrid").innerHTML=SCI.map(([ic,t,p,ev])=>`<article class="sc"><svg class="ic" viewBox="0 0 42 42" aria-hidden="true">${ic}</svg><h3>${t}</h3><p>${p}</p><p class="ev">Evidencia: ${ev}</p></article>`).join("");
 
