@@ -1,0 +1,23 @@
+{
+  "name": "Hebra: tu pelo también hace la maleta",
+  "short_name": "Hebra",
+  "description": "Diagnóstico capilar, planificador de viaje según el agua y el clima, y lector de etiquetas INCI. Por Paula, química cosmética.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c4a55",
+  "theme_color": "#0c4a55",
+  "categories": ["beauty", "lifestyle", "travel"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Mi pelo", "url": "./#mipelo", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Planificar viaje", "url": "./#viaje", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Leer etiqueta", "url": "./#etiquetas", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
