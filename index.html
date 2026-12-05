@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebra · atlas capilar</title>
+<meta name="description" content="Diagnóstico capilar con química real, planificador de viaje según el agua, el clima y el sol del destino, y decodificador de etiquetas INCI. Por Paula, química cosmética.">
+<meta property="og:title" content="Hebra · Tu pelo también hace la maleta">
+<meta property="og:description" content="Diagnóstico capilar, agua y clima de 93 destinos y lectura de etiquetas. Ciencia cosmética explicada por una química.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c4a55">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230c4a55'/%3E%3Cpath d='M7 22c4-1 5-7 9-8s4 4 9-4' fill='none' stroke='%23ff6a4d' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='10' r='2.4' fill='%23ffd8c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,600&family=Raleway:wght@500;600;700&family=Geologica:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOZ: clínica y cercana, como una química que te explica el porqué. Tipografía de The Ordinary (Raleway + Geologica), datos en monoespaciada estilo laboratorio.
+   IDEA: ficha de laboratorio + tarjeta de embarque para tu pelo.
+   COLOR: laguna #0c4a55, arena, coral solar y blanco. Logo y eslogan intactos (Fraunces).
+   TEXTO: justificado con separación silábica, columnas que llenan el ancho, cajas de esquina casi recta y filetes finos. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0a1d21);--ink:light-dark(#14262a,#e9f1f0);--mute:light-dark(#566a6d,#a3b9b8);--lag:#0c4a55;--lagT:light-dark(#0c4a55,#8fd3d6);--lag2:light-dark(#e6efee,#12323a);--sand:light-dark(#f2e6d8,#27231e);--coral:#ff6a4d;--card:light-dark(#ffffff,#0f262c);--line:light-dark(#d3dddc,#2a464d);--ok:#2f9e8a;--mid:#e8a33a;--hi:#e2553f;--head:Raleway,"Helvetica Neue",Helvetica,Arial,sans-serif;--body:Geologica,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,monospace;--brand:Fraunces,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.68 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600;line-height:1.12;margin:0 0 .45em;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}h4{font-size:16px}
+p{margin:0 0 1em;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 14px;display:block}
+.lead{font-size:18px;color:var(--mute);font-weight:300}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:48px;padding:12px 24px;border-radius:999px;border:1.5px solid var(--coral);background:var(--coral);color:#25110b;font:600 15px/1 var(--head);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.dark{background:var(--lag);border-color:var(--lag);color:#fff}
+.scroll{overflow-x:auto}
+.mono{font-family:var(--mono)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.cols2{columns:2;column-gap:48px}.cols2 p{break-inside:avoid-column}
+@media(max-width:760px){.cols2{columns:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:#071f24;color:#cfe4e3;text-align:center;font:400 13px/1.4 var(--body);padding:9px 16px}
+.ann b{color:#ffd2c4;font-weight:500}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--brand);font-size:26px;font-weight:700;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.top nav{display:flex;gap:2px;margin:0 auto;overflow-x:auto}
+.top nav a{flex:none;text-decoration:none;padding:10px 12px;font:600 12.5px/1 var(--head);text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.top nav a:hover,.top nav a.on{color:var(--ink)}
+.top .btn{min-height:40px;padding:8px 18px;font-size:13px}
+@media(max-width:980px){.top nav{display:none}}
+@media(max-width:420px){.top .btn{display:none}}
+.tabs{display:none;overflow-x:auto;gap:6px;padding:8px max(5vw,16px) 10px;border-top:1px solid var(--line)}
+.tabs a{flex:none;text-decoration:none;font:600 12px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+@media(max-width:980px){.tabs{display:flex}}
+</style>
+<div class="ann">Nuevo en Hebra: <b>diagnóstico de fibra capilar</b> y <b>lector de etiquetas INCI</b>. Gratis y sin registro.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Hebra, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0c4a55"/><path d="M7 22c4-1 5-7 9-8s4 4 9-4" fill="none" stroke="#ff6a4d" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="10" r="2.4" fill="#ffd8c8"/></svg>hebra</a>
+    <nav aria-label="Secciones"><a href="#diagnostico">Diagnóstico</a><a href="#viaje">Viaje</a><a href="#etiquetas">Etiquetas</a><a href="#mitos">Mitos</a><a href="#atlas">Agua</a><a href="#ciencia">Ciencia</a><a href="#paula">Paula</a></nav>
+    <a class="btn" href="#diagnostico">Mi diagnóstico</a>
+  </div>
+  <div class="tabs" aria-label="Secciones"><a href="#diagnostico">Diagnóstico</a><a href="#viaje">Viaje</a><a href="#etiquetas">Etiquetas</a><a href="#mitos">Mitos</a><a href="#atlas">Agua</a><a href="#ciencia">Ciencia</a><a href="#paula">Paula</a></div>
+</header>
+
+<style>
+.hero{background:var(--lag);color:#eef7f6;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-family:var(--brand);font-weight:700;font-size:clamp(42px,6vw,74px);line-height:1.04;color:#fff;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;font-weight:600;color:#ffd2c4}
+.hero .lead{color:#c8e0df;font-size:19px}
+.hero .kick{color:#9cc7c6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.cta .btn.ghost{color:#fff}
+.quick{background:#fff;color:#14262a;border-radius:4px;padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:26px}
+.quick label{display:block;font:500 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#566a6d;margin:0 0 6px 2px}
+.quick input{width:100%;min-height:46px;border:1px solid #d3dddc;border-radius:3px;padding:8px 12px;background:#fff;color:#14262a}
+.quick .btn{min-height:46px}
+.sug{position:relative}
+.sug ul{position:absolute;z-index:30;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:#fff;color:#14262a;border:1px solid #d3dddc;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.18);max-height:280px;overflow:auto}
+.sug li{padding:9px 10px;border-radius:3px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sug li small{color:#566a6d}
+.sug li[aria-selected=true],.sug li:hover{background:#e6efee}
+.hint{font-size:14px;color:#c8e0df;margin-top:12px;text-align:left}
+.hint.err{color:#ffd2c4}
+.art{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.art svg{width:100%;height:100%;display:block}
+.route{stroke-dasharray:6 9;animation:fly 14s linear infinite}
+@keyframes fly{to{stroke-dashoffset:-300}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{max-width:360px;order:2}.quick{grid-template-columns:1fr 1fr}.quick .d,.quick .btn{grid-column:1/-1}}
+</style>
+<section class="hero band" id="inicio"><div class="wrap">
+  <div>
+    <span class="kick">Química capilar aplicada · por Paula</span>
+    <h1>Tu pelo también <em>hace la maleta</em>.</h1>
+    <p class="lead">Hebra analiza tu fibra capilar, el agua de tu ducha y el clima de tu destino, y lo traduce en una rutina concreta y en lo que tienes que buscar en cada etiqueta. Ciencia cosmética, sin marcas ni humo.</p>
+    <div class="cta"><a class="btn" href="#diagnostico">Hacer mi diagnóstico</a><a class="btn ghost" href="#viaje">Planificar un viaje</a></div>
+    <form class="quick" id="qf" autocomplete="off">
+      <div class="d sug"><label for="qDest">Destino</label><input id="qDest" placeholder="Cancún, Tokio, Palma…" role="combobox" aria-expanded="false" aria-controls="qList" aria-autocomplete="list"><ul id="qList" role="listbox" hidden></ul></div>
+      <div><label for="qFrom">Ida</label><input type="date" id="qFrom"></div>
+      <div><label for="qTo">Vuelta</label><input type="date" id="qTo"></div>
+      <button class="btn dark" type="submit">Ver parte</button>
+    </form>
+    <p class="hint" id="qHint">93 destinos con climatología real (ERA5, 2022 a 2024). En la web pública también puedes buscar cualquier ciudad del mundo.</p>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 500 500">
+      <defs>
+        <radialGradient id="gGlobe" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#2b8796"/><stop offset=".65" stop-color="#11606d"/><stop offset="1" stop-color="#083a43"/></radialGradient>
+        <radialGradient id="gSun" cx="40%" cy="38%" r="60%"><stop offset="0" stop-color="#ffe3b8"/><stop offset=".55" stop-color="#ff9a6b"/><stop offset="1" stop-color="#ff6a4d"/></radialGradient>
+        <linearGradient id="gDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f4f5"/><stop offset="1" stop-color="#6cc3cc"/></linearGradient>
+        <linearGradient id="gHair" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7a4a2e"/><stop offset=".5" stop-color="#c98a5a"/><stop offset="1" stop-color="#f2c79a"/></linearGradient>
+        <clipPath id="cG"><circle cx="250" cy="270" r="170"/></clipPath>
+      </defs>
+      <ellipse cx="250" cy="462" rx="150" ry="16" fill="#062e35" opacity=".55"/>
+      <circle cx="250" cy="270" r="170" fill="url(#gGlobe)"/>
+      <g clip-path="url(#cG)" fill="none" stroke="#7cc2c9" stroke-opacity=".28" stroke-width="1.2">
+        <ellipse cx="250" cy="270" rx="170" ry="40"/><ellipse cx="250" cy="270" rx="170" ry="95"/><ellipse cx="250" cy="270" rx="170" ry="145"/>
+        <ellipse cx="250" cy="270" rx="40" ry="170"/><ellipse cx="250" cy="270" rx="100" ry="170"/><ellipse cx="250" cy="270" rx="150" ry="170"/>
+        <path d="M120 210c30-20 60-10 80 5s50 10 60-10 40-30 70-10" stroke="#9fe0d6" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+        <path d="M150 330c25 10 45 30 80 20s45-25 85-5" stroke="#9fe0d6" stroke-opacity=".45" stroke-width="12" stroke-linecap="round"/>
+      </g>
+      <path d="M120 175a170 170 0 0 1 160-70" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+      <path class="route" d="M92 378C150 300 160 220 236 196S352 140 392 92" fill="none" stroke="#ffd2c4" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M96 382C160 312 170 236 240 210S356 150 398 98" fill="none" stroke="url(#gHair)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M104 384C168 318 180 244 246 220S362 160 404 108" fill="none" stroke="#e6ad7b" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <g transform="translate(398 92)"><circle r="58" fill="url(#gSun)"/><circle r="74" fill="none" stroke="#ffb08f" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 10"/><circle cx="-16" cy="-18" r="14" fill="#fff" opacity=".35"/></g>
+      <g transform="translate(86 382)"><path d="M0-62C22-30 36-12 36 10a36 36 0 0 1-72 0C-36-12-22-30 0-62Z" fill="url(#gDrop)"/><path d="M-14 6a16 16 0 0 0 12 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><text x="0" y="16" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="15" fill="#0c4a55">CaCO₃</text></g>
+      <g font-family="IBM Plex Mono,monospace" font-size="14" fill="#d9eeee"><text x="300" y="250">Td 24 °C</text><text x="150" y="300">UV 11</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.facts{background:var(--sand);padding-block:clamp(30px,4vw,56px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.fact{padding:4px 24px;border-left:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:600 clamp(30px,3.2vw,40px)/1.05 var(--head);color:var(--lagT);margin-bottom:8px}
+.fact p{font-size:14.5px;color:var(--mute);margin:0}
+@media(max-width:820px){.facts .wrap{grid-template-columns:1fr 1fr;gap:24px 0}.fact:nth-child(3){border-left:0;padding-left:0}}
+</style>
+<section class="facts" aria-label="Datos clave"><div class="wrap band" style="padding-block:0">
+  <div class="fact"><b>×3</b><p>más cobre absorbe un pelo dañado que uno sano. Por eso el rubio decolorado se vuelve verdoso en la piscina.</p></div>
+  <div class="fact"><b>18 °C</b><p>de punto de rocío: a partir de aquí el aire está tan cargado de agua que la glicerina juega en tu contra.</p></div>
+  <div class="fact"><b>61 %</b><p>de los nadadores de élite japoneses estudiados tenía el pelo decolorado por la piscina, frente al 0 % del grupo control.</p></div>
+  <div class="fact"><b>0</b><p>filtros de ducha de carbón, KDF o vitamina C quitan la cal. Reducen el cloro; la dureza solo se elimina por intercambio iónico.</p></div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.how article{border-top:1px solid var(--ink);padding-top:16px}
+.tex{aspect-ratio:4/3;border-radius:2px;margin-bottom:18px;position:relative;overflow:hidden}
+.tex svg{position:absolute;inset:0;width:100%;height:100%}
+.t1{background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.75) 0 3%,transparent 3.6%),radial-gradient(circle at 70% 62%,rgba(255,255,255,.6) 0 5%,transparent 5.8%),radial-gradient(circle at 48% 80%,rgba(255,255,255,.5) 0 2%,transparent 2.6%),radial-gradient(circle at 84% 22%,rgba(255,255,255,.55) 0 2.6%,transparent 3.2%),radial-gradient(circle at 35% 55%,rgba(255,255,255,.35) 0 8%,transparent 8.8%),linear-gradient(135deg,#f6dcc7,#e9b99a 55%,#d99573)}
+.t2{background:linear-gradient(160deg,#0f5a67,#0c4a55 50%,#08323a)}
+.t3{background:radial-gradient(circle at 30% 40%,#fff6e8 0 12%,transparent 40%),radial-gradient(ellipse at 70% 70%,#ffd2c4 0 10%,transparent 45%),linear-gradient(120deg,#cfe7e6,#e6efee 45%,#f2e6d8)}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+</style>
+<section class="band" id="como"><div class="wrap">
+  <span class="kick">Cómo funciona</span>
+  <h2>Tres capas: tu fibra, tu agua, tu destino</h2>
+  <div class="cols2"><p>La mayoría de los test capilares de internet te preguntan qué pelo quieres tener y te recomiendan un producto. Hebra hace lo contrario: primero entiende qué ha vivido tu fibra (decoloraciones, calor, sol, agua dura) y cómo se comporta, después mira el agua y el aire donde vas a estar, y al final te dice qué ingredientes funcionan en esas condiciones y cuáles no.</p><p>Todo se calcula en tu navegador. No pedimos correo ni guardamos tus respuestas en ningún servidor: se quedan en tu dispositivo para que no tengas que repetir el diagnóstico la próxima vez que planifiques un viaje.</p></div>
+  <div class="how">
+    <article><div class="tex t1" aria-hidden="true"></div><span class="kick">Paso 1</span><h3>Diagnóstico de la fibra</h3><p>Forma, grosor, historial químico, calor, elasticidad y cuero cabelludo. Estimamos porosidad e integridad a partir de tu historial y de cómo se comporta tu pelo, no con el test del vaso.</p></article>
+    <article><div class="tex t2" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="none"><g fill="none" stroke-linecap="round"><path d="M-10 250C60 180 90 120 170 110S300 60 410 10" stroke="#c98a5a" stroke-width="5"/><path d="M-10 270C70 200 110 140 190 128S310 80 410 40" stroke="#e6ad7b" stroke-width="3"/><path d="M-10 290C80 220 130 160 210 146S320 100 410 70" stroke="#f2c79a" stroke-width="2"/><path d="M-10 230C50 165 75 105 150 95S290 45 410 -10" stroke="#7a4a2e" stroke-width="4"/></g></svg></div><span class="kick">Paso 2</span><h3>Agua y clima</h3><p>Dureza del agua de tu ciudad y del destino, punto de rocío, índice UV, viento y lluvia mes a mes. Datos de reanálisis climático, no medias de folleto.</p></article>
+    <article><div class="tex t3" aria-hidden="true"><svg viewBox="0 0 400 300"><g font-family="IBM Plex Mono,monospace" font-size="15" fill="#0c4a55"><text x="28" y="60">Aqua</text><text x="28" y="90">Cetearyl Alcohol</text><text x="28" y="120">Behentrimonium Chloride</text><text x="28" y="150" fill="#e2553f">Glycerin</text><text x="28" y="180">Amodimethicone</text><text x="28" y="210" fill="#2f9e8a">Disodium EDTA</text></g></svg></div><span class="kick">Paso 3</span><h3>Rutina y etiqueta</h3><p>Una rutina para casa y otra para el viaje, con los ingredientes que tienes que buscar (en nombre INCI) y un lector que analiza cualquier lista de ingredientes contra tu perfil.</p></article>
+  </div>
+</div></section>
+
+<style>
+#diagnostico{background:var(--lag2)}
+.dg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:26px}
+.steps{display:flex;gap:4px;margin-bottom:18px}
+.steps button{flex:1;height:30px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.steps button::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:4px;background:var(--line);border-radius:2px}
+.steps button[aria-current=step]::after,.steps button.done::after{background:var(--lagT)}
+.steps button[aria-current=step]::after{background:var(--coral)}
+.wiz{padding:clamp(18px,3vw,32px)}
+.wiz h3{font-size:24px}
+.wiz .stepn{font:500 12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
+.q{margin:0 0 22px}
+.q h4{font:600 15.5px/1.35 var(--head);margin:0 0 4px}
+.q .sub{font-size:14px;color:var(--mute);margin:0 0 10px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:400 15px/1.2 var(--body);text-align:left}
+.chip small{display:block;font-size:12.5px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--lag);border-color:var(--lag);color:#fff}
+.chip[aria-pressed=true] small{color:#cfe4e3}
+.pat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pat .chip{border-radius:4px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;text-align:center}
+.pat svg{width:44px;height:52px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.homein{width:100%;min-height:46px;border:1px solid var(--line);border-radius:3px;padding:8px 12px;background:var(--card)}
+.ficha{position:sticky;top:120px;padding:clamp(18px,2.6vw,28px)}
+.ficha .tag{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.ficha .one{font:600 22px/1.25 var(--head);margin:6px 0 16px}
+.meter{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14.5px;margin:7px 0}
+.meter .bar{height:8px;background:var(--lag2);border-radius:4px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:4px}
+.meter span:last-child{text-align:right;font:500 13px var(--mono)}
+.why{font-size:13.5px;color:var(--mute);margin-top:12px;text-align:left}
+@media(max-width:980px){.dg{grid-template-columns:1fr}.ficha{position:static}}
+@media(max-width:560px){.pat{grid-template-columns:repeat(3,minmax(0,1fr))}.meter{grid-template-columns:118px minmax(0,1fr) 62px}}
+</style>
+<section class="band" id="diagnostico"><div class="wrap">
+  <span class="kick">Diagnóstico capilar</span>
+  <h2>Cuéntanos qué ha vivido tu pelo</h2>
+  <div class="cols2"><p>Diez pasos, unos cuatro minutos. Cuanto más contestes, más fino es el resultado: la ficha de la derecha se actualiza con cada respuesta. Lo que más pesa no es la forma del rizo, sino el historial químico y cómo se comporta la fibra al mojarse y secarse.</p><p>La porosidad la estimamos a partir de tu historial y de señales cotidianas. El famoso test del vaso de agua no es fiable: el sebo, los restos de producto y la tensión superficial deciden si el pelo flota, no el estado de la cutícula.</p></div>
+  <div class="dg">
+    <div class="box wiz" id="wiz"></div>
+    <aside class="box ficha" id="ficha" aria-live="polite"></aside>
+  </div>
+  <div id="rutina"></div>
+</div></section>
+
+<style>
+#viaje{background:var(--bg)}
+.res-empty{padding:40px;border:1px dashed var(--line);text-align:center;color:var(--mute)}
+.pass{background:var(--card);border:1px solid var(--line);border-radius:4px;display:grid;grid-template-columns:minmax(0,1fr) 220px;overflow:hidden}
+.pass .main{padding:clamp(18px,3vw,32px)}
+.pass .stub{background:var(--lag);color:#eaf6f5;padding:24px;border-left:2px dashed rgba(255,255,255,.35);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.stub b{display:block;font:600 58px/1 var(--head)}
+.stub small{color:#bfe0df;font-size:13.5px}
+.route-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.route-line .city{font:600 clamp(28px,4vw,42px)/1.05 var(--head)}
+.route-line .from{color:var(--mute);font-size:15px}
+.route-line svg{width:60px;height:20px;flex:none}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.badge{font:500 12.5px var(--mono);padding:5px 10px;border-radius:2px;background:var(--lag2)}
+.badge.live{background:#ffe1d8;color:#7a2a17}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.m{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px}
+.m .k{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.m .v{font:600 28px/1.2 var(--head);white-space:nowrap}
+.m .v small{font:400 14px var(--body);color:var(--mute)}
+.m .x{font-size:14px}
+.risks{display:grid;gap:9px;margin-top:22px}
+.risk{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.risk .bar{height:8px;border-radius:4px;background:var(--lag2);overflow:hidden}
+.risk .bar i{display:block;height:100%;border-radius:4px}
+.risk span:last-child{text-align:right;font:500 13px var(--mono)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.panel{padding:clamp(18px,2.6vw,28px)}
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0 8px}
+.cal div{border-radius:2px;padding:8px 2px;text-align:center;font:400 12px/1.3 var(--mono);color:#10272d}
+.cal div b{display:block;font:600 13px var(--head)}
+.cal div.sel{outline:2px solid var(--coral);outline-offset:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.cmp p{margin:.2em 0 .7em}
+.routine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.rc{padding:20px 22px}
+.rc h3{display:flex;align-items:center;gap:10px;font-size:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.rc h3 svg{width:26px;height:26px;flex:none}
+.rc ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.rc li b{display:block;font:600 15px/1.35 var(--head)}
+.rc li p{margin:.25em 0 0;font-size:14.5px;color:var(--mute)}
+.inci{display:block;margin-top:7px;font:400 12.5px/1.5 var(--mono);padding:7px 9px;background:var(--lag2);color:var(--ink);border-left:2px solid var(--lagT)}
+.inci::before{content:"INCI · ";font-weight:500;color:var(--mute)}
+.kit label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+.kit input{width:20px;height:20px;margin-top:3px;accent-color:var(--lag);flex:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.note{font-size:13.5px;color:var(--mute);text-align:left}
+.actsq{margin:4px 0 22px}
+@media(max-width:1000px){.routine{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.35);flex-direction:row;flex-wrap:wrap}.metrics{grid-template-columns:1fr 1fr}.grid2,.routine{grid-template-columns:1fr}.cal{grid-template-columns:repeat(6,minmax(0,1fr))}.risk{grid-template-columns:118px minmax(0,1fr) 56px}}
+</style>
+<section class="band" id="viaje"><div class="wrap">
+  <span class="kick">Planificador de viaje</span>
+  <h2>Tu parte capilar de viaje</h2>
+  <p class="lead" id="resLead">Elige destino y fechas arriba. El parte usa tu diagnóstico y se recalcula al instante.</p>
+  <div class="q actsq"><h4>¿Qué vas a hacer allí?</h4><div class="chips" id="acts"></div></div>
+  <div id="result"><div class="res-empty">Elige un destino para generar tu parte.</div></div>
+</div></section>
+
+<style>
+#etiquetas{background:var(--sand)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+.lab textarea{width:100%;min-height:230px;border:1px solid var(--line);border-radius:3px;padding:14px;background:var(--card);font:400 14px/1.6 var(--mono);resize:vertical}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ex button{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.ing{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ing span{font:400 12.5px/1.3 var(--mono);padding:6px 8px;border-radius:2px;border:1px solid transparent}
+.ing span i{font-style:normal;opacity:.6;margin-right:5px}
+.catlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;font-size:13.5px;margin-bottom:16px}
+.catlist div{display:flex;gap:8px;align-items:center}
+.catlist b{font:500 13px var(--mono);margin-left:auto}
+.sw{width:11px;height:11px;border-radius:2px;flex:none}
+.verd{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.verd li{padding:12px 14px;border-left:3px solid var(--line);background:var(--card);font-size:14.5px}
+.verd li b{display:block;font:600 14.5px var(--head);margin-bottom:2px}
+.verd li.good{border-color:var(--ok)}.verd li.warn{border-color:var(--mid)}.verd li.bad{border-color:var(--hi)}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="etiquetas"><div class="wrap">
+  <span class="kick">Lector de etiquetas INCI</span>
+  <h2>Pega la lista de ingredientes. Te decimos qué hace cada uno contigo</h2>
+  <div class="cols2"><p>Los ingredientes de un cosmético se declaran en nombre INCI y en orden decreciente de concentración hasta el 1 %; por debajo, el orden es libre. Por eso lo que aparece en las primeras posiciones define el producto, y un activo «estrella» que sale después del perfume probablemente está en una dosis pequeña.</p><p>El lector reconoce más de 170 ingredientes frecuentes en cosmética capilar, los agrupa por función y los cruza con tu diagnóstico y con el destino que hayas elegido. No juzga marcas ni fórmulas completas: te ayuda a leer.</p></div>
+  <div class="lab">
+    <div>
+      <label for="inciIn" class="kick" style="margin-bottom:8px">Lista de ingredientes</label>
+      <textarea id="inciIn" placeholder="Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, …"></textarea>
+      <div class="ex"><button type="button" data-ex="0">Ejemplo: champú</button><button type="button" data-ex="1">Ejemplo: mascarilla</button><button type="button" data-ex="2">Ejemplo: leave-in</button><button type="button" data-ex="3">Ejemplo: protector solar capilar</button></div>
+      <p class="note">Los ejemplos son fórmulas genéricas inventadas para ilustrar, no productos reales.</p>
+    </div>
+    <div class="box panel" id="inciOut"><p class="note">El análisis aparecerá aquí.</p></div>
+  </div>
+</div></section>
+
+<style>
+.myths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.myth{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.myth:nth-child(even){padding-left:24px;padding-right:0;border-left:1px solid var(--line)}
+.myth .v{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.07em;padding:4px 8px;border-radius:2px;display:inline-block;margin-bottom:10px}
+.v.no{background:#ffe1d8;color:#8a2e17}.v.mat{background:#f6e4bd;color:#6b4a0c}.v.si{background:#d5eee6;color:#1d5f50}
+.myth h3{font-size:19px}
+.myth p{font-size:15px;margin:0}
+@media(max-width:800px){.myths{grid-template-columns:1fr}.myth:nth-child(even){padding-left:0;border-left:0}}
+</style>
+<section class="band" id="mitos"><div class="wrap">
+  <span class="kick">Mitos y ciencia</span>
+  <h2>Lo que circula por redes, contrastado</h2>
+  <div class="myths" id="mythList"></div>
+</div></section>
+
+<style>
+#atlas{background:var(--lag2)}
+.atl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px)}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;margin:18px 0;font-size:13px;border-radius:2px}
+.scale div{padding:10px;color:#14262a}
+.scale b{display:block;font:600 14px var(--head)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:3px;padding:8px 12px;background:var(--card)}
+.tools input{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);cursor:pointer;white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-size:13.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tbl{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.tbl thead th{position:sticky;top:0;background:var(--card)}
+td .nt{display:block;font-size:13px;color:var(--mute)}
+.go{min-height:34px;padding:4px 12px;margin-top:6px;border:1px solid var(--line);background:none;border-radius:999px;cursor:pointer;font-size:13px}
+@media(max-width:860px){.atl{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.tbl{max-height:none}}
+</style>
+<section class="band" id="atlas"><div class="wrap atl">
+  <div>
+    <span class="kick">Atlas del agua</span>
+    <h2>¿Qué agua sale por la ducha?</h2>
+    <p>La dureza es la suma de calcio y magnesio disueltos, expresada en mg/L de carbonato cálcico. Los valores son orientativos de la red municipal y cambian por barrio, por época y cuando se mezcla agua desalada. Si tienes el pelo rubio, decolorado o con canas, lleva unas tiras reactivas de dureza en el neceser: cuestan poco y salen de dudas en diez segundos.</p>
+    <div class="scale" aria-label="Escala de dureza">
+      <div style="background:#bfe7e4"><b>Blanda</b>&lt; 60</div><div style="background:#e5ecb8"><b>Moderada</b>60 a 120</div><div style="background:#f6d49a"><b>Dura</b>120 a 180</div><div style="background:#f5a98f"><b>Muy dura</b>&gt; 180</div>
+    </div>
+    <p class="note">1 °f (grado francés) = 10 mg/L · 1 °dH (alemán) = 17,8 mg/L. Clasificación del USGS.</p>
+  </div>
+  <div>
+    <div class="tools"><input id="aq" placeholder="Filtra por ciudad o país" aria-label="Filtrar ciudades"><select id="ar" aria-label="Filtrar por región"><option value="">Todas las regiones</option><option>España</option><option>Europa</option><option>América</option><option>Asia y Oriente Medio</option><option>África</option><option>Oceanía</option></select></div>
+    <div class="tbl"><table class="stack"><thead><tr><th data-s="n">Destino</th><th data-s="h">Dureza mg/L</th><th data-s="td">Rocío jul / ene</th><th>Nota</th></tr></thead><tbody id="atb"></tbody></table></div>
+  </div>
+</div></section>
+
+<style>
+.sci{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sc{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc .ic{width:42px;height:42px;margin-bottom:12px}
+.sc p{font-size:15px}
+.sc .ev{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin:0;text-align:left}
+.dz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;margin:26px 0 8px;font-size:13.5px;border-radius:2px}
+.dz div{padding:12px 10px;color:#14262a}
+.dz b{display:block;font:600 14px var(--mono)}
+.fiber{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:40px}
+.fiber svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.sci{grid-template-columns:1fr 1fr}.fiber{grid-template-columns:1fr}}
+@media(max-width:600px){.sci{grid-template-columns:1fr}.dz{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ciencia"><div class="wrap">
+  <span class="kick">La ciencia</span>
+  <h2>La química detrás de cada consejo</h2>
+  <div class="cols2"><p>El pelo es una fibra de queratina que intercambia agua, iones y luz con el entorno. Su capa externa, la cutícula, son entre cinco y diez capas de células planas superpuestas como tejas, recubiertas de una fina capa lipídica que la hace hidrófoba. Debajo está el córtex, que da la resistencia, guarda la melanina y es donde actúan los tintes y las decoloraciones.</p><p>Cada agresión química, térmica o solar va levantando y erosionando esa cutícula. La fibra no se regenera: el daño se puede disimular, rellenar y proteger, pero solo desaparece cortando. Por eso entender qué ha vivido tu pelo es más útil que saber si es liso o rizado.</p></div>
+  <div class="fiber">
+    <svg viewBox="0 0 520 360" role="img" aria-label="Corte de una fibra capilar con cutícula, córtex y médula">
+      <defs><radialGradient id="gC" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#e9b99a"/><stop offset="1" stop-color="#c98a5a"/></radialGradient></defs>
+      <ellipse cx="200" cy="185" rx="150" ry="140" fill="#f2e6d8" stroke="#0c4a55" stroke-width="2"/>
+      <g fill="none" stroke="#0c4a55" stroke-opacity=".5"><ellipse cx="200" cy="185" rx="140" ry="130"/><ellipse cx="200" cy="185" rx="131" ry="121"/><ellipse cx="200" cy="185" rx="123" ry="113"/></g>
+      <ellipse cx="200" cy="185" rx="115" ry="106" fill="url(#gC)"/>
+      <g fill="#7a4a2e" opacity=".75"><ellipse cx="150" cy="150" rx="6" ry="3"/><ellipse cx="250" cy="160" rx="5" ry="2.5"/><ellipse cx="170" cy="230" rx="6" ry="3"/><ellipse cx="240" cy="230" rx="5" ry="3"/><ellipse cx="210" cy="120" rx="4" ry="2"/><ellipse cx="130" cy="200" rx="5" ry="2.5"/><ellipse cx="275" cy="200" rx="5" ry="2.5"/></g>
+      <ellipse cx="200" cy="185" rx="26" ry="22" fill="#fbfaf7" stroke="#0c4a55" stroke-dasharray="3 3"/>
+      <g font-family="IBM Plex Mono,monospace" font-size="13" fill="currentColor"><line x1="338" y1="120" x2="400" y2="80" stroke="#0c4a55"/><text x="405" y="84">Cutícula</text><line x1="300" y1="190" x2="400" y2="185" stroke="#0c4a55"/><text x="405" y="189">Córtex</text><line x1="222" y1="190" x2="400" y2="290" stroke="#0c4a55"/><text x="405" y="294">Médula</text><line x1="250" y1="160" x2="400" y2="238" stroke="#0c4a55"/><text x="405" y="242">Melanina</text></g>
+    </svg>
+    <div>
+      <h3>Lo que pasa dentro de la fibra</h3>
+      <p><b>Cutícula.</b> Barrera física. Se levanta con pH alcalino, calor, fricción y oxidantes. Cuando está íntegra, el pelo brilla y se desenreda; cuando no, la fibra se vuelve porosa y entra y sale agua sin control.</p>
+      <p><b>Córtex.</b> Haces de queratina unidos por puentes disulfuro, iónicos y de hidrógeno. La decoloración y los alisados rompen los disulfuro; el agua rompe y rehace los de hidrógeno, por eso la humedad cambia la forma del rizo.</p>
+      <p><b>Melanina.</b> Pigmento que filtra parte de la luz. El pelo oscuro se defiende algo mejor del sol que el rubio o el decolorado, que acumulan más daño.</p>
+    </div>
+  </div>
+  <div class="dz" aria-label="Zonas de punto de rocío">
+    <div style="background:#cfe3f5"><b>&lt; 2 °C</b>Aire muy seco: la fibra cede agua. Humectantes solo si se sellan.</div>
+    <div style="background:#bfe7e4"><b>2 a 10 °C</b>Seco templado: humectantes ligeros y emolientes.</div>
+    <div style="background:#d9efc2"><b>10 a 15 °C</b>Zona ideal: casi cualquier rutina funciona.</div>
+    <div style="background:#f6d49a"><b>15 a 18 °C</b>Húmedo: empieza el encrespamiento en pelo poroso.</div>
+    <div style="background:#f5a98f"><b>&gt; 18 °C</b>Tropical: formadores de película y menos glicerina.</div>
+  </div>
+  <div class="sci" id="sciGrid"></div>
+</div></section>
+
+<style>
+#paula{background:var(--sand)}
+.paula{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.monogram{aspect-ratio:4/5;border-radius:2px;background:var(--lag);overflow:hidden;max-width:420px}
+.monogram svg{width:100%;height:100%;display:block}
+.ph{font-size:13px;color:var(--mute);margin-top:8px}
+.bib{margin-top:56px;border-top:1px solid var(--ink);padding-top:22px}
+.bib ol{padding-left:22px;font-size:13.5px;color:var(--mute);columns:2;column-gap:44px;margin:12px 0 0}
+.bib li{margin-bottom:9px;break-inside:avoid;text-align:left}
+.bib h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin:22px 0 4px;column-span:all}
+@media(max-width:800px){.paula{grid-template-columns:1fr}.bib ol{columns:1}}
+</style>
+<section class="band" id="paula"><div class="wrap">
+  <div class="paula">
+    <div><div class="monogram"><svg viewBox="0 0 400 500" aria-hidden="true"><defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2c4"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient></defs><circle cx="300" cy="110" r="70" fill="url(#gP)" opacity=".9"/><path d="M40 430C110 330 120 230 200 200S320 140 360 60" fill="none" stroke="#e6ad7b" stroke-width="6" stroke-linecap="round"/><path d="M52 440C122 344 134 244 210 214S330 156 372 76" fill="none" stroke="#f2c79a" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><text x="200" y="330" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="180" font-weight="700" fill="#eaf6f5">P</text></svg></div><p class="ph">Espacio para su retrato.</p></div>
+    <div>
+      <span class="kick">Quién está detrás</span>
+      <h2>Hecho por Paula, química cosmética</h2>
+      <p class="lead">Paula formula productos capilares. Su trabajo es decidir qué molécula va en qué porcentaje para que un champú limpie sin arrasar o para que un acondicionador funcione igual en Bilbao que en Valencia.</p>
+      <p>Hebra nace de una pregunta que le hacen todo el tiempo: ¿por qué mi pelo está perfecto en casa y fatal en vacaciones? La respuesta casi nunca es el producto. Es el agua, el aire, el sol y lo que la fibra arrastra de antes. Aquí lo traduce a decisiones concretas y a lo que tienes que buscar en la etiqueta.</p>
+      <p>Sin marcas ni enlaces patrocinados: solo ingredientes, mecanismos y la evidencia que hay detrás, con sus límites. Hebra orienta, no diagnostica. Si tienes dermatitis, caída intensa o una reacción, consulta con dermatología.</p>
+    </div>
+  </div>
+  <div class="bib">
+    <span class="kick">Bibliografía y fuentes</span>
+    <ol>
+      <h4>Agua dura</h4>
+      <li>Srinivasan G, Srinivas CR, Mathew AC, Duraiswami D. Effects of hard water on hair. Int J Trichology. 2013;5(3):137-139.</li>
+      <li>Luqman MW, Ramzan MH, Javaid U, et al. To evaluate and compare changes in baseline strength of hairs after treating them with deionized water and hard water and its role in hair breakage. Int J Trichology. 2018;10(3):113-117.</li>
+      <li>Luqman MW. Effect of topical application of hard water in weakening of hair in men. J Pak Med Assoc. 2016;66(9):1132.</li>
+      <li>Evans AO, Marsh JM, Wickett RR. The structural implications of water hardness metal uptake by human hair. Int J Cosmet Sci. 2011;33(5):477-482.</li>
+      <li>Danby SG, Brown K, Wigley AM, et al. The effect of water hardness on surfactant deposition after washing and subsequent skin irritation in atopic dermatitis patients and healthy control subjects. J Invest Dermatol. 2018;138(1):68-77.</li>
+      <li>Thomas KS, Dean T, O'Leary C, et al. A randomised controlled trial of ion-exchange water softeners for the treatment of eczema in children. PLoS Med. 2011;8(2):e1000395.</li>
+      <h4>Sol, cloro y mar</h4>
+      <li>Nogueira ACS, Joekes I. Hair color changes and protein damage caused by ultraviolet radiation. J Photochem Photobiol B. 2004;74(2-3):109-117.</li>
+      <li>Nogueira ACS, et al. Hair melanin content and photodamage. J Cosmet Sci. 2007;58(4):385-391.</li>
+      <li>Ruetsch SB, Kamath Y, Weigmann HD. Photodegradation of human hair: an SEM study. J Cosmet Sci. 2000;51:103-125.</li>
+      <li>Daniels G, Pedriani S, Searing C, Westgate GE. Measuring oxidative damage to human hair from solar radiation. J Photochem Photobiol. 2026.</li>
+      <li>Nanko H, et al. Hair-discoloration of Japanese elite swimmers. J Dermatol. 2000;27(10):625-634.</li>
+      <li>Fair NB, Gupta BS. The chlorine-hair interaction. II. Effect of chlorination at varied pH levels on hair properties. J Soc Cosmet Chem. 1987;38:371-384.</li>
+      <li>Green hair. Cutis. 1995;56(1):37-40; y Pseudo green hair. Int J Trichology. 2022;14(2):65-67.</li>
+      <h4>Fibra, cuidado y cuero cabelludo</h4>
+      <li>Robbins CR. Chemical and Physical Behavior of Human Hair. 5.ª ed. Springer; 2012.</li>
+      <li>Gavazzoni Dias MFR. Hair cosmetics: an overview. Int J Trichology. 2015;7(1):2-15.</li>
+      <li>Gavazzoni Dias MFR, de Almeida AM, Cecato PMR, et al. The shampoo pH can affect the hair: myth or reality? Int J Trichology. 2014;6(3):95-99.</li>
+      <li>Rele AS, Mohile RB. Effect of mineral oil, sunflower oil, and coconut oil on prevention of hair damage. J Cosmet Sci. 2003;54(2):175-192.</li>
+      <li>Lee Y, Kim YD, Hyun HJ, et al. Hair shaft damage from heat and drying time of hair dryer. Ann Dermatol. 2011;23(4):455-462.</li>
+      <li>Saxena R, Mittal P, Clavaud C, et al. Comparison of healthy and dandruff scalp microbiome reveals the role of commensals in scalp health. Front Cell Infect Microbiol. 2018;8:346.</li>
+      <h4>Datos y mercado</h4>
+      <li>Clima: Open-Meteo Historical Weather API, reanálisis ERA5 de Copernicus (C3S), medias mensuales 2022 a 2024. Licencia CC BY 4.0.</li>
+      <li>Dureza: OCU, Drinking Water Inspectorate (Reino Unido), Berliner Wasserbetriebe, Wiener Wasser e informes municipales; escala USGS. Valores orientativos.</li>
+      <li>Índice UV: estimación de cielo despejado a partir de la altura solar y la altitud; sustituido por la previsión real si el viaje es en menos de 16 días.</li>
+      <li>Stanpa. Radiografía de la industria cosmética y del perfume en España 2025. Spate. Hair Care and Styling Report 2026. NielsenIQ. Presente y futuro de la belleza en España 2026.</li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font:600 17px/1.35 var(--head);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:400 22px/1 var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:10px 0 0}
+</style>
+<section class="band" id="faq"><div class="wrap faq">
+  <span class="kick">Preguntas frecuentes</span>
+  <h2>Antes de que lo preguntes</h2>
+  <details><summary>¿Hebra vende productos o cobra comisiones?</summary><p>No. Hebra no recomienda marcas ni lleva enlaces de afiliado. Te dice qué ingredientes buscar para que elijas tú, en la tienda que quieras y al precio que quieras.</p></details>
+  <details><summary>¿Dónde se guardan mis respuestas?</summary><p>Solo en tu navegador. No hay registro, ni correo, ni base de datos. Si borras los datos de navegación, el diagnóstico desaparece.</p></details>
+  <details><summary>¿Qué fiabilidad tienen los datos del agua?</summary><p>Son valores orientativos de la red municipal de cada ciudad, recopilados de compañías de agua y organizaciones de consumidores. La dureza puede variar mucho entre barrios y épocas, y en hoteles con descalcificador o pozo propio. Cuando no hay un dato fiable lo decimos y te sugerimos medirlo con tiras reactivas.</p></details>
+  <details><summary>¿Por qué habláis de punto de rocío y no de humedad?</summary><p>Porque la humedad relativa cambia con la temperatura a lo largo del día, mientras que el punto de rocío mide la cantidad real de vapor de agua en el aire, que es lo que determina si tu pelo gana o pierde agua.</p></details>
+  <details><summary>¿Esto sustituye a un dermatólogo o tricólogo?</summary><p>No. Hebra orienta en cuidado cosmético. Si notas una caída mayor de lo habitual durante semanas, calvas, picor intenso, heridas o descamación persistente, consulta con dermatología.</p></details>
+</div></section>
+
+<style>
+footer{background:#071f24;color:#b9d2d1;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:30px}
+footer .logo{color:#fff;font-size:24px;margin-bottom:10px}
+footer h4{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#7fa9a8;margin:4px 0 10px}
+footer a{display:block;text-decoration:none;padding:3px 0;color:#d5e7e6}
+footer p{text-align:left;font-size:13.5px}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="band"><div class="wrap">
+  <div><a class="logo" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true" style="width:26px;height:26px"><circle cx="16" cy="16" r="15" fill="#0f5a67"/><path d="M7 22c4-1 5-7 9-8s4 4 9-4" fill="none" stroke="#ff6a4d" stroke-width="2.6" stroke-linecap="round"/></svg>hebra</a><p>Tu pelo también hace la maleta. Química capilar aplicada, por Paula.</p><p>© <span id="yr"></span> Hebra</p></div>
+  <div><h4>Herramientas</h4><a href="#diagnostico">Diagnóstico capilar</a><a href="#viaje">Planificador de viaje</a><a href="#etiquetas">Lector de etiquetas</a><a href="#atlas">Atlas del agua</a></div>
+  <div><h4>Aprender</h4><a href="#mitos">Mitos y ciencia</a><a href="#ciencia">La fibra capilar</a><a href="#faq">Preguntas frecuentes</a><a href="#paula">Sobre Paula</a></div>
+  <div><h4>Datos</h4><p>Meteorología de Open-Meteo.com (CC BY 4.0). Recomendaciones orientativas, no sustituyen el consejo médico.</p></div>
+</div></footer>
+
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14262a;color:#fff;padding:12px 18px;border-radius:4px;font-weight:500;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw"></div>
+
+<script>
+{
+const CLIM={"mad":{"e":667,"t":[5.7,8,10.6,14.3,18.5,23.1,28.6,28,20.2,16.8,10.9,6.9],"tx":[11.2,14.5,16.2,21,25.1,29.6,35.6,34.8,26.2,22.3,15.6,11.4],"tn":[1.4,2.3,5.5,7.5,11.7,16.4,20.6,20.5,14.5,12,7,3.2],"td":[1.6,1.2,3.9,2.8,5.5,9.1,7.1,8,9.6,9.9,7.5,4.1],"rh":[77,66,67,52,48,46,30,32,55,68,81,83],"p":[38,15,89,31,28,38,2,10,82,89,31,58],"w":[15,17,20,19,20,19,20,19,17,18,16,13]},"bcn":{"e":29,"t":[8.6,10.3,12.6,14.3,17.9,22.7,25.5,26.1,21.8,19.4,14.5,10.3],"tx":[14.2,15.7,16.7,18.7,21.7,26.3,29.2,30,25.8,23.4,19,15.9],"tn":[4.3,5.7,8.7,9.7,13.6,18.9,21.5,21.9,17.7,15.7,10.4,6],"td":[3.7,5.5,8.1,9,13.3,17.3,19.2,19.9,16.7,15.6,9.8,5.6],"rh":[74,75,76,73,76,73,70,71,75,80,76,75],"p":[18,29,58,74,61,49,35,47,78,78,52,25],"w":[15,18,22,21,18,20,20,19,18,18,17,14]},"vlc":{"e":20,"t":[11.1,11.7,14.2,15.9,19.3,23.7,26.7,27.4,23.4,20.4,16.5,12.7],"tx":[16.5,17.2,19.1,21,23.7,28,30.7,31.9,27.8,25.1,21.4,17.9],"tn":[6.9,7.2,9.9,10.9,14.6,19.2,22.4,22.9,19.2,16.3,12.6,8.5],"td":[3.7,4.3,6.8,7.9,11.8,16.4,19.7,19.2,16.4,14.1,9.4,5.7],"rh":[64,64,65,63,65,66,68,63,68,70,66,65],"p":[14,20,99,31,42,18,22,18,82,87,52,20],"w":[18,17,23,21,19,19,19,20,19,18,20,16]},"svq":{"e":16,"t":[11.2,13.3,15,18.4,22.2,25.6,29.9,29.4,24,21.1,15.8,11.8],"tx":[16.8,19.5,20.7,25.2,29.4,32.8,38.5,37.7,30.8,26.9,21,16.6],"tn":[7,8.4,10.1,12.2,15.7,19.2,22.2,22.2,18.6,16.5,11.9,8],"td":[6.8,6.7,8.6,8,9.8,12.8,12.6,14.2,14.5,14.1,11.6,8.6],"rh":[77,68,70,57,51,51,41,45,60,69,78,82],"p":[29,37,116,21,20,21,0,4,36,148,45,81],"w":[14,16,17,17,18,18,18,18,17,17,14,13]},"agp":{"e":20,"t":[13.1,14.1,15.7,17.8,20.8,24.8,27.5,27.8,24.2,21,17.5,14],"tx":[17.3,18,20,22.3,25.1,29.1,31.8,31.9,28.5,25.2,21.9,18.4],"tn":[9.5,10.5,11.5,13.2,16.4,20.2,22.9,23.4,20.1,17.5,13.8,10.3],"td":[7,7.4,8.4,9.2,11.4,13.8,17,17.7,15.5,14.5,11.1,8.3],"rh":[68,67,65,60,58,53,56,58,61,69,68,70],"p":[21,34,121,19,23,22,2,3,34,77,36,45],"w":[17,19,20,18,16,17,15,15,17,15,17,15]},"bio":{"e":32,"t":[8.7,9.5,12.2,12.8,15.7,19.3,21.1,21.6,19.1,18.3,13.4,10.6],"tx":[12.8,14.5,17.1,17.9,20.5,24.1,26.2,26.9,24.6,23.6,17.6,14.2],"tn":[5.2,5.1,7.6,8,11.1,15.1,16.1,17,14.5,14.1,9.8,7.3],"td":[5.2,5.9,7.4,8.6,11.9,15.5,16.5,17.2,14.6,13.2,9.9,7.4],"rh":[81,80,75,77,80,81,77,78,78,75,81,82],"p":[148,90,94,90,73,63,25,54,105,117,156,125],"w":[16,16,18,16,16,15,15,16,16,17,18,17]},"eas":{"e":16,"t":[8.9,10,12.5,12.8,15.6,19.2,20.8,21.4,19.3,18.8,13.8,11.1],"tx":[12.5,14.1,16.7,16.8,19.6,22.8,24.6,25.2,23.4,23.1,17.4,14.4],"tn":[5.8,6.2,8.6,8.9,11.9,15.7,17.1,17.7,15.4,15,10.6,8.2],"td":[5,5.9,7.5,8.9,12.4,16.2,17.2,18,15.3,13.8,10.1,7.4],"rh":[79,77,74,79,83,84,81,83,80,75,80,80],"p":[173,120,139,154,115,106,50,136,147,132,200,187],"w":[19,18,21,17,15,14,14,14,16,19,20,20]},"pmi":{"e":28,"t":[11.1,11.7,14,15.9,19.6,24.2,27.9,27.4,23.5,21.2,16.7,13],"tx":[15.2,16.2,18.1,20.5,24.4,28.9,33.2,32.3,27.8,25.5,20.2,16.9],"tn":[7.6,7.6,10.4,11.5,15.2,19.6,23,23,19.8,17.6,13.5,9.6],"td":[6.9,7.1,9.2,9.1,12.9,17.2,18.8,19.6,18.2,16.6,12.6,9.4],"rh":[77,75,75,67,68,68,61,66,74,77,78,80],"p":[35,54,52,53,54,42,4,37,66,35,58,28],"w":[16,17,20,17,16,15,15,15,16,16,18,17]},"ibz":{"e":11,"t":[12.8,13,14.7,16.2,19.6,23.9,27.3,27.6,24.6,22,18.1,14.5],"tx":[15.6,16.2,17.6,19.6,23.2,27.7,31.1,31.3,27.9,25.2,20.8,17.3],"tn":[10,10,12.1,13.1,16.2,20.5,23.7,24.3,21.7,19.1,15.6,12.1],"td":[7.7,8.1,10.1,10.2,14,18.1,21,21,18.6,17.1,13,10],"rh":[73,74,75,70,72,72,71,69,71,75,74,76],"p":[14,20,60,50,32,9,4,21,52,21,42,27],"w":[22,21,26,23,19,18,17,18,19,20,23,21]},"alc":{"e":69,"t":[12.4,13.1,15.2,16.6,19.9,24.2,27.3,27.7,24.3,21.6,17.7,13.8],"tx":[16.8,17.1,19.2,20.3,23.3,27.4,30.5,30.8,27.7,25.4,22.2,18.4],"tn":[8.2,9,11.1,12.6,16.1,20.9,24.2,24.4,20.7,17.6,13.8,9.7],"td":[4,4.9,7.4,8.4,12,16,19.7,19.3,17.2,14.2,9.2,5.9],"rh":[59,60,63,61,63,62,65,62,66,65,60,61],"p":[9,11,70,32,47,14,3,15,45,42,4,11],"w":[23,23,27,23,23,22,22,22,22,21,22,18]},"grx":{"e":694,"t":[8.5,9.9,11.9,15.1,19,23.6,29,28.4,22,18.9,13.5,9.7],"tx":[14.1,16.2,17.7,21.8,25.4,30.3,36.4,35.8,28.6,25,19.1,15.1],"tn":[3.6,4.6,6.5,8.6,12.3,16.7,21.5,21.2,16,13.5,8.6,4.9],"td":[1.1,1.5,4,4,6.3,9.3,8.3,8.4,10.2,7.4,5.2,2],"rh":[63,59,63,52,48,45,31,32,51,52,60,62],"p":[54,56,135,43,43,21,1,2,30,44,36,67],"w":[10,12,14,14,14,15,16,15,14,15,10,10]},"lpa":{"e":28,"t":[18.3,18,18.2,19.4,20,21.5,23.3,24.1,22.9,23.3,21.6,19.3],"tx":[21.2,21.1,20.8,22.2,22.6,24,26.2,27,25.5,26.3,24.6,22.3],"tn":[15.3,15,15.5,16.6,17.6,19.4,21.2,21.9,20.9,20.3,18.7,16.4],"td":[10.4,11,13,13.2,14.9,17,17.5,18.6,18.8,16.7,15,12.6],"rh":[65,68,74,70,74,77,72,73,78,71,70,68],"p":[58,52,53,26,20,23,11,13,63,42,33,73],"w":[18,19,19,19,19,20,20,19,17,15,15,17]},"tfn":{"e":6,"t":[18.4,17.9,18.2,19.4,20.3,21.6,22.6,23.4,23.1,23.3,21.6,19.4],"tx":[21.7,21.7,21.8,23.3,23.8,25,26.2,26.9,26.2,27.2,25.4,22.9],"tn":[15.4,14.9,15.3,16.2,17.5,19.1,20.2,21,20.7,20.1,18.5,16.4],"td":[12.3,12.5,13.4,13.6,14.9,17.1,18.4,19.4,18.9,17.3,16,14],"rh":[71,73,75,72,73,77,79,80,79,73,74,74],"p":[31,28,36,23,20,29,15,17,68,30,22,33],"w":[17,17,18,16,17,18,19,18,16,14,14,16]},"scq":{"e":263,"t":[8.6,9.3,10.4,12.5,15.2,17.6,20.3,21,17.6,16.2,12.7,9.4],"tx":[12.8,14.4,14.5,17.7,20.3,22.3,26,26.8,22.6,20.1,16.1,13.2],"tn":[4.9,5.1,6.6,7.7,10.5,13.2,15,16.2,13.3,12.8,9.5,6.2],"td":[6.1,6.2,7.5,8.5,10.9,13.9,14.9,15.6,13.7,13.4,10.2,7.4],"rh":[85,82,83,79,77,80,74,73,79,85,86,88],"p":[156,86,179,90,101,105,35,18,113,350,207,255],"w":[19,19,22,20,20,18,20,19,19,22,20,18]},"zaz":{"e":224,"t":[6.7,9.3,12.6,15.2,19.7,24.5,27.4,27.4,21.4,18.7,12.8,8.4],"tx":[11.5,14.7,18.3,21.8,26.6,31.5,35.5,34.9,27.5,24.2,17.4,12.4],"tn":[2.9,4.7,7.6,9.4,13.3,18,19.9,20.8,16.3,14.2,8.9,4.9],"td":[2.1,2.8,4.6,4.5,7.1,11.2,12.6,13.1,12.1,12,8,4.8],"rh":[74,66,62,53,49,48,45,46,59,68,74,79],"p":[23,23,48,28,23,41,12,17,46,74,26,29],"w":[21,22,22,25,23,23,24,23,20,18,20,18]},"cdz":{"e":0,"t":[12.6,14,15.1,17.5,20.2,23,25.7,25.6,22.5,21.1,17,13.5],"tx":[17.1,18.4,19.1,22.2,24.7,27.2,30.5,30.4,26.7,25.3,21.2,18],"tn":[8.8,10.2,11.4,13,15.9,19.2,21.3,21.3,18.9,17.8,13.4,10],"td":[7.9,8.4,9.9,9.9,12.5,15.2,17.4,18.3,16.7,15.4,12.8,9.9],"rh":[75,71,73,64,64,65,64,67,72,73,78,80],"p":[34,50,142,19,22,22,1,1,40,127,53,90],"w":[20,22,23,22,20,21,19,19,19,22,18,18]},"mjv":{"e":50,"t":[10.9,12.1,14.6,16.8,20.1,24.7,28.6,28.4,23.8,20.7,16.4,12.4],"tx":[17.3,18.5,21,23.9,26.7,31.5,35.7,35.4,30.1,27.4,22.5,18.6],"tn":[6.4,7.1,9.5,11,14.4,18.8,22.4,22.5,19.1,15.6,11.9,8.2],"td":[3.6,4.2,6.4,6.9,10.5,14.2,17.7,17.8,16.3,13.6,9.1,5.7],"rh":[65,64,63,58,59,58,57,58,67,68,66,67],"p":[10,10,76,40,49,28,1,9,56,53,10,12],"w":[15,16,19,18,17,16,17,17,16,15,15,14]},"mah":{"e":35,"t":[12,12.3,13.9,15.2,18.8,23.4,26.5,26.8,23.8,21.7,17.4,14.1],"tx":[14.5,14.9,16.5,18,21.6,26.4,29.7,29.9,26.5,24.3,19.7,16.6],"tn":[9.6,9.6,11.6,12.5,16.1,20.5,23.4,23.7,21.2,19.3,15.1,11.5],"td":[7.5,7.8,9.6,9.9,13.8,17.7,19.7,20.3,18.1,17.4,12.7,9.7],"rh":[75,75,76,72,74,72,68,69,72,77,75,76],"p":[34,43,38,48,39,14,2,35,58,33,50,19],"w":[28,28,28,27,24,22,21,22,23,23,27,26]},"lis":{"e":64,"t":[12,12.7,13.8,16.2,18.7,20.5,22.9,22.8,20.7,19.4,15.8,13],"tx":[15.6,17,17.6,21.1,23.9,25.4,29.4,29.1,25.7,23.5,19.1,16],"tn":[9.1,9.4,10.4,12.2,14.6,16.6,18,18.5,17.1,16.1,12.9,10.4],"td":[8.6,8.1,9.8,10.1,11.7,14.7,15.2,15.7,14.9,15,12.8,10.1],"rh":[80,75,78,70,67,72,65,68,73,78,83,83],"p":[60,41,77,30,10,31,5,0,56,119,71,111],"w":[18,19,21,21,22,21,21,22,20,20,18,19]},"opo":{"e":89,"t":[10.7,11.5,12.4,14.3,16.7,18.5,20.4,20.3,18.9,17.6,14.6,11.5],"tx":[14.4,15.9,16,18.5,20.6,22,24.6,24.6,22.9,21,17.6,14.7],"tn":[7.7,8,9.1,10.4,12.9,15.2,16.2,16.5,15.5,14.8,12.1,8.8],"td":[6.5,6.7,8.7,9.7,12,15.2,15.9,16.2,14.5,14.5,11.5,8.2],"rh":[77,74,79,76,76,82,78,79,78,83,83,81],"p":[170,82,190,88,67,72,18,5,124,300,214,204],"w":[22,22,24,22,22,20,21,20,21,23,21,21]},"lon":{"e":29,"t":[4.8,7.3,8,9.5,13.5,16.6,18.4,18.7,16.1,13,8.6,6.5],"tx":[8,10.7,11.7,13.9,18,21.5,22.8,23.5,20.6,16.7,11.4,8.9],"tn":[1.5,3.8,4.4,5.1,8.8,11.1,13.5,13.8,12,9.4,5.6,4.2],"td":[2.5,4.5,4.6,4.8,9,10.5,12,12.8,11.9,10.2,6.3,4.5],"rh":[86,83,81,74,76,69,69,71,78,84,86,87],"p":[48,60,76,52,66,42,63,38,93,85,97,58],"w":[23,26,24,23,20,20,21,21,20,21,21,22]},"edi":{"e":73,"t":[4.9,6,5.9,7.6,11.7,13.7,15.1,15.2,13.1,10.7,7.1,5.2],"tx":[7.1,8.4,9.1,10.7,14.8,17.1,18.4,18.4,16.1,13.1,9.4,7.1],"tn":[2.7,3.4,2.7,4.1,8.4,10,11.7,11.9,9.9,8.2,4.8,3],"td":[2.1,2.8,2.6,3.9,8.3,9.1,10.6,10.9,9.7,7.6,4.7,2.8],"rh":[82,80,80,78,81,75,76,77,81,82,85,85],"p":[60,78,83,83,93,55,100,74,90,127,80,118],"w":[30,31,23,22,20,21,22,23,22,26,23,27]},"dub":{"e":11,"t":[6.3,8,7.8,9.2,12.8,14.8,16,16.3,14.3,12.5,9.1,7.3],"tx":[8.6,10.4,10.6,12.1,15.8,17.7,19.1,19.7,17.1,15,11.3,9.3],"tn":[3.8,5.2,4.9,6,9.7,11.4,12.7,12.9,11.3,9.8,6.9,5.2],"td":[3.3,4.7,4.5,5.7,9.2,10.4,11.8,11.9,11.1,9.3,6.4,4.5],"rh":[82,80,80,79,80,76,77,76,81,81,83,83],"p":[48,62,111,81,58,72,92,83,113,116,81,78],"w":[27,29,27,25,21,22,22,23,24,27,26,28]},"par":{"e":50,"t":[4.6,7.1,8.7,10.4,15,18.7,20.5,20.7,17.1,14.3,8.8,6],"tx":[7.4,10.7,13.2,15.1,19.8,23.8,25.7,25.8,21.9,18.6,11.7,8.4],"tn":[1.6,3.3,4.5,5.7,10,13.1,14.8,15.4,12.4,10.3,5.9,3.7],"td":[2.2,4,4.5,5.5,9.8,12.2,12.6,13.8,12.3,11,6.4,3.9],"rh":[85,82,77,73,73,69,64,68,76,82,85,87],"p":[61,46,85,72,77,85,65,102,92,103,76,75],"w":[21,22,21,21,18,17,18,17,18,19,21,19]},"nce":{"e":15,"t":[8.6,9.7,11.9,14.3,18.3,22.5,25.9,26,21.5,18.5,12.9,9.5],"tx":[13.2,14.1,15.9,18.2,21.6,25.9,29.4,29.8,25.7,22.3,17.4,14],"tn":[5,6,8,9.9,14.4,18.5,21.5,21.6,17.5,15.1,9.3,6],"td":[2.8,4.3,5.1,7.2,13.3,17.1,18.6,17.6,13.8,13.8,6.5,4],"rh":[69,70,66,65,74,73,66,62,63,75,67,70],"p":[41,88,99,46,60,59,7,29,79,138,67,67],"w":[14,15,19,18,14,15,13,13,16,14,15,14]},"bru":{"e":27,"t":[4,6.5,7.8,9.6,14.2,17.6,18.6,19.6,16.4,13.4,8,5.2],"tx":[6.4,9.5,11.9,13.6,18.8,22.1,22.9,24.1,20.7,17,10.5,7.4],"tn":[1.5,3.3,3.8,5.3,9.3,12.3,13.7,14.8,12.2,10,5.5,3],"td":[1.8,3.7,3.7,4.8,9.5,11.4,12.7,13.6,12.2,10.3,5.8,3.3],"rh":[86,83,77,74,76,70,71,71,78,83,87,88],"p":[65,67,78,68,72,73,71,48,93,80,88,81],"w":[24,26,21,23,19,18,19,18,19,21,23,23]},"ams":{"e":11,"t":[5,6.7,7.3,9.2,13.7,16.6,17.7,18.6,16.1,12.9,7.9,5.6],"tx":[7.3,9.4,11.1,12.8,17.9,20.6,21.2,22.6,20.2,16.1,10.4,7.7],"tn":[2.6,3.9,3.7,5.3,9.3,12.2,13.7,14.4,12.2,9.9,5.2,3.4],"td":[2.5,4.1,3.7,4.9,9.9,11.8,13.3,14.3,12.5,10.4,5.7,3.7],"rh":[84,84,79,76,79,75,77,78,80,86,87,88],"p":[94,97,64,85,97,68,98,61,90,101,116,94],"w":[26,27,22,24,19,20,21,20,19,22,23,23]},"ber":{"e":30,"t":[2.8,4.7,5.8,8.9,15.4,19.1,20.2,20.9,16.7,12.1,5.5,3],"tx":[5.2,7.9,10.6,13.4,20.4,24.1,25.2,25.8,21.7,15.9,8.2,4.9],"tn":[0.2,1.5,1.4,4.1,9.8,13.3,14.6,15.8,11.9,8.5,2.7,0.8],"td":[0.3,1.8,1.4,3.7,7.6,11.1,11.7,13.7,10.6,9.1,3.2,1.2],"rh":[85,82,75,72,63,63,61,67,70,83,86,89],"p":[51,67,41,43,53,61,65,56,36,57,53,73],"w":[23,25,19,21,20,19,21,17,19,20,19,19]},"muc":{"e":524,"t":[1.4,4.3,6,8.1,13.9,18.4,19.9,19.7,14.8,12.3,5.1,2],"tx":[5,8.4,11.7,13,18.8,23.5,25.1,25,19.8,17.4,8.9,5.3],"tn":[-2.1,0.6,1,3.2,8.7,12.9,14.4,14.5,10.3,8,1.8,-1.2],"td":[-2.1,-0.2,0.6,3,9,12.3,13.2,14.3,11,9,2.5,-0.9],"rh":[79,74,71,73,75,70,68,74,80,82,84,83],"p":[59,65,58,94,118,146,89,150,127,73,105,91],"w":[20,21,18,18,16,15,16,15,15,15,17,17]},"vie":{"e":194,"t":[2.4,5.7,7.2,10,16,20.3,23,22.6,17.2,13,5.9,2.6],"tx":[5.4,9.5,12.4,14.7,20.7,25.1,28.1,27.8,22.1,17.4,9.5,5.3],"tn":[-0.6,1.9,2.4,5.5,10.9,15.2,17.6,17.7,12.5,9,2.7,0],"td":[-1.5,0.5,0,3.6,9.6,13.8,13.6,14.9,11.4,9.2,3,-0.1],"rh":[77,71,63,67,68,68,58,64,71,79,82,83],"p":[44,35,34,79,67,95,46,59,126,44,41,54],"w":[25,26,23,23,20,19,21,19,20,20,20,21]},"zrh":{"e":422,"t":[1.7,4.1,6.5,8.6,14.3,19,20.5,20.5,15.8,12.8,6,2.3],"tx":[5,8.6,11.9,13.5,19.2,24.2,25.5,25.7,20.3,17.2,9.2,5.2],"tn":[-1.4,0,1.6,3.6,9.5,13.5,15.4,15.4,11.5,8.8,3.1,-0.5],"td":[-0.8,0.7,1.9,4,9.8,13.2,14.7,15.2,12.2,10.4,4,0.5],"rh":[84,80,75,75,77,72,72,74,81,87,88,89],"p":[72,59,87,129,145,112,140,113,122,108,144,131],"w":[14,14,13,15,13,13,12,12,11,11,14,12]},"rom":{"e":58,"t":[8.1,9.3,11.4,13.9,18.8,24,28.1,26.9,22,19,13.1,10],"tx":[13,15,16.9,19.6,24.4,30.4,34.7,33.3,27.8,24.4,17.9,14.3],"tn":[4.1,4.7,6.5,8.4,13.5,18.2,21.8,21.3,17.1,14.7,8.8,6.2],"td":[4.7,5,6.1,7.6,12.8,15.2,17.6,18.1,15.7,15,9.4,7],"rh":[80,77,73,69,72,63,58,63,70,79,79,83],"p":[62,58,82,54,92,45,11,49,113,85,130,116],"w":[16,15,18,18,16,17,19,17,17,15,16,15]},"mil":{"e":138,"t":[3.6,6.9,9.8,13,17.9,22.9,25.8,25.5,19.7,16.2,8.2,4.6],"tx":[8.1,12.3,15,18.5,22.8,27.9,30.9,30.7,24.6,20.5,12.7,8.3],"tn":[0.1,2.5,4.9,7.5,13.4,17.8,20.6,20.4,15.4,12.7,4.7,1.8],"td":[0.6,2.7,3.5,5.8,12.6,15.8,17.7,17.3,13.9,13.3,5.2,2.4],"rh":[83,78,69,65,74,68,64,63,72,84,83,87],"p":[44,87,84,76,216,107,104,106,157,186,71,61],"w":[13,15,15,16,15,15,15,14,14,12,12,11]},"flr":{"e":64,"t":[6.6,8.1,10.2,12.8,17.9,22.8,27,26.3,20.6,17.9,11.2,8.1],"tx":[11.2,13.5,15.9,18.8,23.7,29.1,34,33.2,26.6,23.5,16,12.3],"tn":[2.4,3.5,4.8,7,12.2,16.4,19.6,19.5,15.2,13.1,6.5,4.2],"td":[3.3,4.3,5.3,7.1,12.5,15.7,16.7,16.4,14.5,14.1,7.8,5.7],"rh":[81,79,74,71,73,68,58,59,71,81,81,86],"p":[82,74,82,79,112,59,10,43,141,137,133,112],"w":[14,14,15,16,15,14,15,15,15,12,15,13]},"ath":{"e":99,"t":[9,9.9,11.4,16.2,19.8,26.3,29.5,28.2,23.8,19.6,15.2,12.1],"tx":[12.7,13.8,15.5,20.8,24.5,31.4,34.8,33.3,28.6,24.6,19.3,15.4],"tn":[5.3,6.1,7.3,11.5,15.1,21.1,23.8,23.2,19.2,15,11,8.6],"td":[4.6,5.2,5.3,7.3,10.1,13.3,13.1,14.9,14,11.4,9.4,8.3],"rh":[75,74,68,58,56,48,39,47,57,62,70,78],"p":[63,46,42,29,45,27,12,26,25,6,73,73],"w":[17,16,16,17,16,17,18,18,16,15,16,13]},"ist":{"e":36,"t":[7.1,7.4,7.9,13.3,16.1,22.3,25.2,25.4,21.6,16.9,13.1,9.8],"tx":[9.9,10.9,11.7,17.8,20.7,26.8,30.1,30,26.2,21,16.6,12.7],"tn":[4,4.1,4.4,9.3,11.8,18,20.2,21.3,17.6,13.3,9.7,7],"td":[3.3,3.8,4.3,8.8,11.6,16.8,18,19.3,15.8,12.3,8.6,6.7],"rh":[78,79,80,76,77,74,67,72,72,75,76,82],"p":[73,78,82,78,58,37,30,28,61,27,125,91],"w":[24,23,21,21,21,22,24,24,22,21,24,20]},"prg":{"e":251,"t":[2.1,4.5,6.1,9,15.5,19.7,21.4,21.1,16.4,12.1,4.9,2.2],"tx":[5,8.2,11.5,14,20.8,25.1,26.9,26.2,21.6,16.8,8.3,4.7],"tn":[-0.7,1,1,3.6,9.6,13.8,15.4,15.8,11.4,7.9,1.8,-0.3],"td":[-1.1,0.6,0.1,2.6,7.7,11.5,11.8,14.1,10.7,8.4,2.4,-0.2],"rh":[80,77,68,67,63,63,58,68,72,80,84,85],"p":[43,44,31,58,63,82,56,102,79,46,55,65],"w":[23,24,19,20,18,18,18,16,17,17,18,18]},"bud":{"e":114,"t":[2.1,5.3,7.3,10.8,17.2,21.5,24.4,23.9,17.9,12.8,5.5,2],"tx":[5.8,9.9,12.9,16,22.4,26.6,29.8,29.6,23.1,17.9,9.2,5.1],"tn":[-1.2,1.2,2.1,5.6,11.9,15.9,18.3,18.3,13.2,8.3,2.3,-0.6],"td":[-1.3,0.5,0.2,4.2,10.1,13.9,13.8,15.4,11.8,8.9,3.1,0.1],"rh":[80,73,64,67,66,65,56,62,70,79,86,88],"p":[49,24,36,62,84,77,43,68,84,55,64,71],"w":[19,20,18,18,17,15,18,15,16,15,15,14]},"cph":{"e":17,"t":[2.8,3.7,4.1,6.8,12.5,16,17.2,17.9,15.7,11.6,6.7,3.5],"tx":[4.6,5.8,7,10,15.8,19.1,20,20.6,18.2,13.5,8.1,4.9],"tn":[1,1.5,1.3,3.3,8.9,12.4,14,14.8,13.2,9.3,5.1,2.1],"td":[0.6,1.4,0.9,2.7,7.6,11.3,12.3,13.9,11.7,8.5,4,1.6],"rh":[86,85,80,76,74,75,74,78,78,82,83,87],"p":[70,72,37,49,38,42,74,73,49,69,63,61],"w":[33,31,25,25,24,22,25,21,24,29,27,28]},"sto":{"e":18,"t":[-1.3,-0.3,1.2,4.3,11.5,16.7,17.3,17.5,13.3,8.2,3.1,-1.4],"tx":[0.9,2.4,5.6,9,16.8,21.7,21.3,21.8,17.1,11.1,5.1,0.9],"tn":[-3.9,-3.2,-3,-0.4,5.6,11.2,13.2,13.5,9.6,5.3,1,-4],"td":[-3.4,-2.9,-2.6,-0.8,4.1,9.8,12.1,13.2,10.1,5.5,1.3,-2.8],"rh":[86,84,78,72,64,67,73,78,82,84,89,90],"p":[58,50,36,38,39,65,95,81,52,65,50,45],"w":[20,19,17,17,16,16,17,17,15,18,17,17]},"osl":{"e":9,"t":[-2.9,-0.5,1.1,5.7,13.1,17.1,16.9,16.7,13.4,7.7,2.6,-2.6],"tx":[-0.1,2.5,5.2,10.2,18.1,21.6,20.5,20.4,16.8,10.3,4.4,-0.3],"tn":[-6.3,-4.2,-2.9,1.3,7.4,12.1,12.9,13.1,9.9,4.9,0.4,-5.2],"td":[-5.2,-3.1,-2.7,-0.4,4.8,9.7,12,12.7,10.1,5.2,0.3,-4.7],"rh":[85,83,78,68,61,66,75,79,82,85,86,86],"p":[75,68,54,68,58,100,143,129,96,59,67,59],"w":[16,18,14,15,16,16,16,16,15,17,16,14]},"hel":{"e":7,"t":[-3.8,-2.4,-0.9,3.3,10.2,16.1,17.5,17.9,13.6,7.5,2.5,-1.8],"tx":[-1.4,-0.3,2,6.7,14,19.5,20.5,20.9,16.4,9.8,4.1,0.3],"tn":[-7.1,-5.5,-4.4,-0.6,5.4,11.4,13.8,14.2,10.4,4.7,0.5,-4.2],"td":[-5.6,-4.3,-3.2,-0.6,3.9,10.1,13.3,14.2,10.2,4.6,0.5,-3.5],"rh":[87,87,85,77,67,70,78,80,81,83,87,88],"p":[78,78,43,49,34,39,78,86,76,78,79,82],"w":[27,26,21,22,21,21,21,21,21,26,24,23]},"rkv":{"e":0,"t":[-0.7,-0.5,0.4,3.8,6.7,8.9,10.7,10.4,7.9,4.1,2.7,-2.2],"tx":[1.8,1.8,2.8,6.3,8.9,10.9,12.9,12.8,10.3,6.2,4.6,0.1],"tn":[-3.3,-3.3,-2,1.1,4.4,6.6,8.3,7.8,5.4,1.6,0.5,-4.9],"td":[-4.2,-3.8,-4.3,0.4,3.5,5.8,7.9,7.3,5,1.3,-0.7,-6.1],"rh":[78,79,73,79,81,82,83,82,82,83,79,75],"p":[171,180,154,136,149,118,98,127,114,153,121,126],"w":[28,28,23,20,22,21,18,20,21,22,26,25]},"rak":{"e":458,"t":[13.4,15,16.3,20,23,25.6,30.7,30.6,24.9,22.8,19,14.4],"tx":[21.8,22.7,23.9,28.2,31.3,33.6,40,39.5,32.4,30.5,27.2,22],"tn":[6.4,8.1,9.5,12.4,15.2,18.3,21.8,22.1,18.2,15.7,11.7,8.4],"td":[0.7,3,6.3,6.2,8.3,11.9,11.3,11.8,13.2,8.8,4.6,3.6],"rh":[49,51,60,49,46,48,37,38,53,49,44,54],"p":[13,42,54,20,14,2,1,0,7,30,4,26],"w":[12,14,15,16,17,17,16,16,14,14,12,11]},"nyc":{"e":27,"t":[1.4,2.3,6.1,11.1,16.4,21.5,25.4,23.8,19.9,14.1,8.6,3],"tx":[5.5,7.7,11.2,16.6,22.1,27.2,30.8,28.9,24.9,19.5,13.3,7.3],"tn":[-2.1,-2,1.6,6.5,11.7,16.7,20.8,19.5,15.7,9.7,4.5,-0.6],"td":[-3.8,-3.7,-0.4,4.3,10.2,14.4,19.1,17.7,14.3,8.3,2.3,-1.5],"rh":[71,67,66,66,70,67,71,71,73,71,68,74],"p":[134,69,146,132,88,89,127,133,117,144,77,141],"w":[22,24,25,25,21,23,21,20,19,20,21,18]},"mia":{"e":1,"t":[20.7,21.7,23.6,24.3,26.2,26.7,28.4,28.4,27.5,25.6,24.5,21.6],"tx":[24.3,25.3,27,27.5,29.9,29.7,31.4,31.5,30.7,28.6,27.4,24.8],"tn":[17.6,18.6,20.7,21.3,22.9,23.9,25.6,25.6,24.7,22.9,21.9,19],"td":[15.9,16.3,17.8,18.3,20.8,23.1,23.8,23.8,23.5,20.8,19.5,16.3],"rh":[75,73,71,71,73,82,77,77,80,76,75,73],"p":[79,77,120,112,117,350,115,170,229,141,140,172],"w":[22,22,24,23,21,18,18,19,18,21,21,22]},"lax":{"e":87,"t":[12,12.5,13.8,16,17.2,20.2,22.7,23.6,23.1,20.2,15.4,13.6],"tx":[18.2,19.5,20.2,23.5,23.8,27.5,31.3,31.8,30.6,28.4,23,20],"tn":[7.5,7.3,9.2,10.8,12.7,15.2,16.9,17.9,18.1,15,9.8,9],"td":[5.6,3.2,6.8,8.1,10.7,13.4,15.1,15.9,15.5,11.1,2.3,4.8],"rh":[68,60,69,66,69,69,66,67,67,63,49,62],"p":[120,155,112,10,10,14,0,29,28,2,27,85],"w":[15,17,20,20,19,19,20,20,19,17,15,11]},"sfo":{"e":14,"t":[10.6,10.4,11.1,12,13.6,15.1,15.6,16.6,16.7,16.3,12.4,10.7],"tx":[14.2,14.7,14.2,15.9,17.5,19.2,19.4,20.8,20.8,21.5,16.3,14.1],"tn":[8,7.4,8.7,9.3,10.9,12.4,13.2,14.1,14.2,12.9,9.4,8.3],"td":[7.5,6.5,7.3,8.1,9.1,10.6,12,13.2,13.1,10.7,7.5,8.2],"rh":[82,78,79,78,76,76,80,81,80,74,74,85],"p":[132,96,131,32,19,3,0,1,5,6,89,202],"w":[25,26,31,31,32,33,30,29,27,24,21,20]},"las":{"e":615,"t":[8.7,10.5,14.4,20.5,25.8,31.5,36,32.7,29.3,23.2,12.4,9.9],"tx":[14.3,17.1,21.1,28.2,33,38.6,42.9,39.3,36.4,30,18.5,15.8],"tn":[3.7,5.1,8.6,13.6,18.4,24.1,28.3,26.1,22.5,16.7,6.8,4.4],"td":[-3.9,-5.3,-4.3,-6.3,-4,-0.5,3.6,9,4.5,-1.3,-6.4,-4.8],"rh":[46,38,32,19,16,15,17,29,25,22,30,38],"p":[20,21,16,2,0,6,6,34,21,1,9,4],"w":[18,22,27,27,29,27,26,23,20,18,17,12]},"chi":{"e":265,"t":[-3.5,-0.1,3.7,9.2,15.4,21.2,22.7,22.5,19.7,13.1,6.3,0.6],"tx":[0.2,5.2,8.9,14.6,20.7,27.1,27.2,26.9,24.1,17.7,10.5,4],"tn":[-6.8,-4.4,0.1,5,11.2,16.8,18.9,18.7,16,9.2,3.1,-2.1],"td":[-7,-4.9,-1.1,3.8,10.2,14,17.9,17.6,14.3,6.8,1.6,-3.4],"rh":[78,72,73,71,74,67,76,76,73,68,73,76],"p":[68,63,108,102,98,69,201,109,107,89,56,60],"w":[26,28,28,29,26,26,22,22,22,26,25,24]},"yyz":{"e":87,"t":[-3.4,-2,1.6,7.2,13.9,18.8,21.7,20.8,18,11.6,5.5,0.9],"tx":[0,2.8,5.9,11.9,18.8,23.4,26.3,25.1,22.1,15.8,8.7,3.5],"tn":[-6.8,-6.4,-2.1,3,9.3,14.5,17,16.8,14.4,8,2.4,-1.7],"td":[-7.3,-6.7,-3.5,1.8,8.2,12.7,16.2,15.7,13.4,6.6,0.9,-2.8],"rh":[75,72,71,71,70,70,73,74,76,73,73,78],"p":[84,63,77,113,63,104,96,84,48,62,55,87],"w":[23,25,24,24,20,20,18,19,18,21,23,22]},"yul":{"e":83,"t":[-8.2,-6.4,-0.4,6.5,14.7,19.1,22.2,20.4,17.1,11.2,3.7,-2.7],"tx":[-3.8,-1,4.4,12.5,20.6,24.1,26.6,24.8,21.8,15.6,7.4,0.4],"tn":[-12.6,-11.2,-4.4,1.6,9.3,14.8,18.2,16.6,13.3,7.6,0.6,-5.7],"td":[-11.3,-10.1,-5.2,0.2,7.1,13.2,17,16,12.9,6.6,-1,-5.9],"rh":[79,76,72,67,64,71,74,77,77,75,73,79],"p":[77,66,76,134,84,151,134,179,80,89,71,108],"w":[19,22,22,23,20,19,18,17,17,19,20,18]},"yvr":{"e":37,"t":[3.7,3.9,5.7,7.4,12,15,18.9,19.1,15.7,11.4,5.5,4.2],"tx":[6.2,6.8,9.3,11.3,16.1,19.2,23.4,23.6,19.6,14.7,8.1,6.5],"tn":[1.6,1.7,2.9,4.5,8.8,11.7,14.9,15.4,12.5,8.8,3.3,2.3],"td":[1.3,0.9,2.5,3.6,8.3,10.6,13.3,14.2,12,8.8,3,2.2],"rh":[85,82,81,78,79,76,72,75,80,85,84,87],"p":[247,122,155,151,85,81,30,40,64,220,241,272],"w":[18,18,17,21,18,18,16,17,17,16,18,18]},"hnl":{"e":13,"t":[22.2,22.3,22.8,23.1,23.7,24.8,25.3,25.8,25.9,25.3,24.2,23],"tx":[25.7,25.4,26,26.3,26.9,28.2,28.9,29.6,29.8,29.2,27.6,26.5],"tn":[19.5,20,20.5,20.9,21.5,22.4,22.8,23.3,23.3,22.6,21.8,20.4],"td":[18,16.7,17.4,18,18.4,18.7,19.2,19.4,19.6,19.7,18.5,18],"rh":[79,72,73,74,73,70,70,69,70,72,72,75],"p":[79,40,42,64,82,18,17,27,19,29,34,39],"w":[19,24,23,25,23,24,26,24,22,20,24,22]},"mex":{"e":2238,"t":[14.4,15.8,18.4,19.7,20.9,20,17.3,16.9,17,16.1,16.5,14.1],"tx":[23.1,25.1,27.7,28.1,29.3,27.6,23.5,23.2,23.3,22.8,24.6,21.7],"tn":[7.1,7.5,9.7,11.9,13.3,13.7,12.8,12.5,12.4,11,9.6,7.7],"td":[3.2,2.1,1.4,4.8,6.5,8.6,12.4,12.3,11.9,10.2,6.7,4.9],"rh":[53,48,39,44,46,56,75,77,75,72,59,60],"p":[4,7,11,25,46,114,261,242,209,82,12,14],"w":[19,21,24,23,23,22,16,16,17,18,18,15]},"cun":{"e":12,"t":[24,24.1,25.8,26.5,27.8,27.5,28.4,28.2,27.6,26.8,25.8,24.4],"tx":[26.7,27.1,28.7,29.6,31.1,30.5,31.4,31.6,31.1,29.9,28.9,27.2],"tn":[21.8,21.7,23.6,24,24.9,25,25.9,25.3,25,24.1,23.3,22.2],"td":[19.7,19.2,20.6,21,22.5,24,24.4,24.4,24.2,22.4,21.9,19.8],"rh":[77,75,74,73,74,82,79,81,82,78,80,76],"p":[76,59,38,37,63,248,129,151,211,120,112,111],"w":[19,20,22,21,20,18,16,15,15,17,16,18]},"bog":{"e":2558,"t":[13.1,13.7,13.8,13.8,13.8,13.2,13,13,13.4,13.6,13.4,13.7],"tx":[20.7,20.8,20.3,20.1,19.7,18.9,18.8,19.8,20.5,20.6,19.9,20.6],"tn":[7.1,8.3,8.9,8.7,9,8.6,8,7.2,7.5,8.1,8.5,8.2],"td":[8.5,9.4,10.3,10.2,10.5,9.9,9.4,8.5,8.7,9.7,10.3,9.6],"rh":[78,79,82,82,82,82,81,77,77,81,84,80],"p":[54,81,160,153,135,108,62,40,54,115,169,72],"w":[13,13,12,13,13,14,14,16,15,13,12,12]},"mde":{"e":1480,"t":[19.7,20,20.2,20.2,20.4,19.9,20.5,20.6,20.7,19.9,19.7,20.1],"tx":[26,26.5,26.5,26,26.3,25.6,27,27.1,27.4,25.7,25.3,26.1],"tn":[15.5,15.9,16.2,16.5,16.6,16,15.8,16,16.2,16.1,16.1,16.3],"td":[16.2,16.9,17.1,17.7,18.2,17.6,17,16.9,17.1,17.6,17.5,17.1],"rh":[83,85,85,88,89,88,83,82,83,88,89,85],"p":[84,127,199,250,291,236,130,168,175,269,240,112],"w":[9,9,8,8,8,8,10,10,10,8,7,8]},"lim":{"e":148,"t":[21.7,22.8,22.5,21.3,18.4,16.9,16.5,16.2,16.4,16.9,18.4,20.3],"tx":[24.1,25.1,24.9,23.7,20.8,19.4,19.1,18.8,18.8,19.5,20.9,22.6],"tn":[19.6,20.7,20.3,19.2,16.4,14.9,14.4,14.2,14.3,14.8,16.3,18.2],"td":[18.2,19.3,19.1,17.7,15.4,13.8,13.4,13.2,13.4,14.1,14.9,16.8],"rh":[81,81,82,81,83,83,83,83,83,84,81,81],"p":[8,13,14,1,1,0,1,1,2,1,1,14],"w":[22,21,20,23,21,22,22,22,22,23,22,20]},"cuz":{"e":3347,"t":[11.9,11.8,11.6,11.6,11.5,10.7,11.3,11.5,12.2,12.9,12.7,12.3],"tx":[17.1,16.6,16.7,17.4,17.5,17.8,19,19.2,19.7,19.6,19,18.1],"tn":[7.9,8.3,7.7,6.8,6.3,4.5,4.8,5.6,6.6,7.5,8.1,7.9],"td":[7.6,8,7.8,6.9,5.1,1.6,1.2,2.8,4.5,5.5,6.7,7.4],"rh":[77,79,79,76,69,60,57,62,65,66,71,75],"p":[215,185,163,71,42,6,4,20,47,73,177,186],"w":[11,11,10,9,9,10,12,13,13,13,12,11]},"lpb":{"e":3767,"t":[10.3,9.4,9.4,9.4,8.5,7.5,8.2,8.3,9.6,10.7,11,10.3],"tx":[16.2,14.9,15.1,16.3,15.9,15.4,16.6,16.8,18.1,18.8,18.2,16.5],"tn":[4.9,4.7,4.3,2.8,1.4,-0.8,0,0.5,2.2,3.4,4.5,4.7],"td":[2.9,3.9,3.5,-0.4,-4.4,-10.5,-8.9,-8.4,-2.9,-1.8,0.3,2.9],"rh":[64,71,70,56,46,33,36,38,49,50,55,65],"p":[92,120,119,54,36,3,3,6,17,44,77,99],"w":[14,13,13,13,14,14,16,17,17,17,16,14]},"bue":{"e":23,"t":[25.1,23.9,22.3,17.5,13.2,11.5,10.7,11.9,14.5,17.6,21,22.7],"tx":[29.1,28.1,25.9,21,16.7,15,14.4,15.8,18.7,22,25.4,27.1],"tn":[21.6,20.2,19.2,14.3,10,8.3,7.4,8.6,10.8,13.5,17,18.7],"td":[17.7,17.2,17,13.1,9.3,7.8,7.1,7.3,9.4,11.2,14,14.9],"rh":[66,68,73,76,78,79,80,75,73,69,67,64],"p":[64,88,183,97,49,28,45,74,37,63,101,82],"w":[26,24,24,22,20,20,21,23,24,25,25,23]},"scl":{"e":540,"t":[21.4,22.2,20.8,16.7,12.5,11.4,10.7,11.3,12.5,15.3,18,20.9],"tx":[30.1,30.9,29.2,23.7,17.8,15.6,15.1,16.4,18.1,22.4,25.6,29.2],"tn":[14.6,15.7,14.7,12,8.7,8,6.8,7.5,8.5,10.2,12,14.1],"td":[9.3,9.6,8.1,6.5,5,4.4,2.6,5,6.7,7.8,7.9,8.2],"rh":[51,49,49,56,63,66,62,69,71,65,56,48],"p":[0,4,1,25,46,117,53,99,37,21,12,3],"w":[19,19,17,15,10,10,9,11,12,16,16,17]},"rio":{"e":5,"t":[26,26.4,26.3,24.2,22.9,21.7,21.4,21.5,22.8,23.5,24.2,25.3],"tx":[29.1,29.7,29.7,27.4,26.3,25.6,25.4,25.6,27,27,27.6,28.8],"tn":[23.5,23.9,23.5,21.6,20.3,18.9,18.5,18.4,19.8,21,21.5,22.6],"td":[22.9,23.3,22.8,20.8,19,17.3,17.2,16.9,18.2,20.2,20.4,21.8],"rh":[84,84,82,82,80,78,79,77,76,83,80,82],"p":[196,109,123,103,48,40,42,82,57,85,106,149],"w":[16,15,17,16,16,15,16,18,19,19,18,18]},"sao":{"e":737,"t":[21.6,21.8,21.9,19.7,18.1,16.6,16.6,17.1,19.7,20,20.5,21.7],"tx":[26.5,27,27.2,25.2,23.7,22.4,22.9,23.8,26.7,25.7,26.1,27.3],"tn":[18.2,18.3,18.3,16,13.9,12.2,12,12.2,14.5,16.2,16.4,17.9],"td":[18.5,18.7,18.7,16.3,13.1,11.8,11.5,11.3,13.3,16.6,16,17.8],"rh":[84,84,84,83,76,77,75,73,72,83,79,80],"p":[230,176,165,76,38,29,22,44,63,146,156,194],"w":[20,20,18,18,19,17,18,20,21,22,20,19]},"hav":{"e":14,"t":[22.8,23.1,25,25.7,27.2,27.3,28.7,28.4,27.7,26.3,25.4,23.3],"tx":[27.2,28.1,30.1,30.7,32,31.7,33.4,32.8,31.8,30,29.2,27],"tn":[19.6,19.4,21.1,21.7,23.1,24,25,25.1,24.6,23.5,22.6,20.7],"td":[17.6,17.2,18.6,18.7,21.1,22.7,23.2,23.5,23.4,21.5,20.7,18.3],"rh":[74,71,70,67,71,77,74,76,79,76,76,75],"p":[29,26,36,24,63,164,88,152,150,70,75,54],"w":[21,23,23,24,20,18,19,19,17,21,22,21]},"puj":{"e":29,"t":[25.1,24.8,25.2,25.5,26.7,27.7,27.7,27.8,27.9,27.6,26.4,25.5],"tx":[27.2,26.9,27.5,27.8,29.1,30,29.7,30,30.3,30.1,28.6,27.4],"tn":[23.3,23,23.2,23.4,24.6,25.6,25.8,25.8,25.6,25.3,24.4,23.7],"td":[20.2,19.5,20.1,20.8,23,23.6,23.8,24.1,24.1,23.8,22.8,21],"rh":[75,73,74,76,81,79,80,80,81,80,81,76],"p":[74,74,55,106,156,140,153,168,165,153,226,92],"w":[19,20,19,18,17,18,20,19,17,16,18,19]},"tyo":{"e":38,"t":[4.2,5.3,10.1,15.2,18.3,22.5,27.9,28.3,25.3,18,12.9,6.8],"tx":[9.3,10.5,15.2,19.9,23,26.8,32.6,32.8,29.5,22.5,17.8,12],"tn":[-0.1,1,5.5,11.1,14.3,19.1,24.2,24.9,22.1,14.2,8.9,2.4],"td":[-2.9,-1.4,3.7,9.9,13.5,18.5,22.7,23.4,21.3,13.3,8,0.3],"rh":[63,65,68,73,75,80,75,77,80,76,74,66],"p":[31,69,155,151,194,233,110,152,193,127,100,36],"w":[28,30,31,29,29,25,25,27,24,24,23,20]},"kyo":{"e":45,"t":[3,4.2,8.5,14.5,17.5,22.1,26.7,28,25.3,17.4,12,5.2],"tx":[8.2,9.1,13.9,20,22.9,26.7,31.3,32.9,30.1,22.5,17.2,10.4],"tn":[-1.2,0.1,3.9,9.9,12.8,18.1,22.9,24.3,21.6,13.3,7.8,1],"td":[-0.9,-0.2,3.5,9.2,12.2,17.9,22.7,23.1,20.9,13,8,0.9],"rh":[77,75,73,73,74,79,81,77,78,78,78,76],"p":[48,71,136,168,196,271,224,179,130,115,109,32],"w":[16,17,16,16,15,15,14,15,13,14,13,15]},"sel":{"e":37,"t":[-3.1,-0.2,5.7,12.6,17,22.1,25.4,25.6,21.9,13.5,6.5,-2],"tx":[1.9,5.2,12.1,18.9,22.8,27.3,29,29.3,26.3,18.5,11.6,2.4],"tn":[-7.3,-4.2,0.5,7.7,12,17.9,22.5,22.5,18.3,9.2,2.1,-5.9],"td":[-10.4,-6.6,-1,5.2,10.2,16.7,22.6,22.6,17.9,9.1,1.4,-8.9],"rh":[60,66,66,65,68,74,86,84,79,77,72,62],"p":[20,24,50,58,104,221,391,315,201,100,67,32],"w":[16,17,18,19,19,18,18,15,14,14,15,15]},"pek":{"e":52,"t":[-2.9,-0.5,7.8,15.5,21.4,27,27.4,25.6,21.3,13.3,5.4,-2.6],"tx":[2.4,5.4,15.1,22.1,28,33.5,32.5,30.1,26.7,19.2,10.6,1.9],"tn":[-7.1,-5.2,0.9,8.8,14.8,20.8,22.9,21.7,16.4,8.2,0.9,-6.7],"td":[-15.6,-12.8,-6.2,0.3,7.1,13.1,20.3,20.9,14.2,5.2,-3.9,-16.6],"rh":[42,43,43,42,45,48,69,77,67,62,56,37],"p":[2,5,8,24,34,85,237,185,42,15,16,5],"w":[17,17,20,23,22,21,17,16,16,16,17,17]},"sha":{"e":3,"t":[5.2,5.9,11.5,16,20.1,24.7,29.3,29.8,25.3,19.1,14.3,6.1],"tx":[9.6,9.6,16.8,20.8,24.9,28.8,33.5,34.5,28.8,23,18.5,10.2],"tn":[1.1,2.9,7.7,12.3,16.2,21.5,26.3,26.3,22.6,16,10.9,2.3],"td":[1.2,2.2,6.9,11.5,14.8,20.9,25.2,24.2,21.4,14.5,9.9,1],"rh":[77,78,76,77,75,81,80,74,80,76,76,72],"p":[64,86,92,128,88,268,185,88,200,79,75,30],"w":[18,19,20,20,19,19,19,18,20,19,19,16]},"hkg":{"e":25,"t":[15.7,16.2,19.6,22.7,24.2,26.8,28,27.4,26.9,24.4,21.4,15.8],"tx":[18.8,19.3,22.3,25.1,26.1,28.5,30.2,29.8,29.6,27.5,24.4,19.6],"tn":[12.8,13.3,17.3,20.7,22.7,25.2,26.2,25.5,24.7,21.7,18.7,12.1],"td":[11,12.7,16.8,20.5,22.1,25,25.3,25.1,24,19,17.1,8.9],"rh":[75,81,84,88,89,90,85,88,85,74,78,65],"p":[19,73,102,250,360,342,291,328,334,112,206,13],"w":[20,20,19,19,18,19,18,16,17,20,19,19]},"bkk":{"e":7,"t":[27,27.7,29,30.5,29.5,28.9,28.1,28.1,27.5,27.2,27.5,27],"tx":[32,32.3,33.1,34.9,33.5,32.7,31.6,31.9,31.2,31.1,31.8,31.7],"tn":[21.9,23.6,25.5,27.1,26.3,25.9,25.6,25.4,25,24.2,23.6,22.3],"td":[18.8,21.6,23.6,24.1,24.6,24.4,24.3,24.4,24.4,23.7,21.8,18.6],"rh":[64,72,74,71,77,78,81,81,84,82,73,62],"p":[20,61,66,62,211,181,262,239,361,228,86,18],"w":[13,15,16,18,17,17,17,16,15,13,13,12]},"hkt":{"e":4,"t":[26.8,27.5,28,28.6,28.1,27.5,27.1,26.9,26.5,26.2,26.3,26.4],"tx":[30.3,31.5,32.2,32.5,31,30.1,29.7,29.5,29.1,29.2,29.2,29.3],"tn":[24.2,24.7,25,25.6,25.5,25.1,24.8,24.6,24.4,24,24.3,24.3],"td":[22.4,22.5,23,24,24.7,24.1,24.1,23.9,23.8,24,23.9,23.1],"rh":[78,76,76,78,82,82,84,84,86,88,87,83],"p":[46,65,98,95,224,213,221,238,289,314,292,154],"w":[15,16,14,13,14,14,15,14,16,12,13,16]},"dps":{"e":36,"t":[26.5,26.2,26.6,26.5,26.5,25.9,25.1,24.9,25.5,26.3,26.8,26.4],"tx":[29.4,29.3,29.7,29.2,29.1,28.4,27.3,27.8,28.6,29.7,30.2,29.5],"tn":[24.2,23.9,24,24,24.1,23.5,22.9,22.2,22.5,23.1,23.9,23.9],"td":[23.4,23.8,23.9,23.9,23.3,22.6,21.5,21.5,22.1,22.9,23.7,23.4],"rh":[84,87,86,86,83,83,81,82,83,83,84,84],"p":[214,301,205,187,106,97,102,47,66,112,182,292],"w":[17,15,13,14,18,18,21,21,19,16,13,15]},"sin":{"e":39,"t":[25.7,26.1,26.7,27.1,27.7,26.9,27.1,26.7,26.9,26.7,26.1,25.9],"tx":[29.2,29.9,30.5,30.7,30.7,29.8,30,29.7,29.9,30.4,30.1,29.9],"tn":[23.1,23.4,23.7,24.2,25.1,24.4,24.8,24,24.1,23.7,23.4,23.4],"td":[23.2,23.3,23.8,24.6,24.9,24.4,24.2,24,24,24.2,24.1,23.7],"rh":[87,85,85,87,86,87,85,86,85,87,89,88],"p":[322,188,220,239,277,334,198,336,252,308,430,321],"w":[16,16,14,11,13,12,15,15,14,13,12,14]},"kul":{"e":62,"t":[26.3,26.9,27.3,27.2,27.8,27.4,27.7,26.9,27,26.8,26.4,26.2],"tx":[30.4,31.4,31.9,31.6,31.7,31.4,31.7,30.9,30.9,30.7,30.3,30.1],"tn":[23.3,23.5,23.8,24.1,24.7,24.1,24.2,23.6,23.7,23.9,23.7,23.7],"td":[22.9,22.8,23.3,24,24.3,23.6,23.2,23.3,23.5,23.6,23.8,23.6],"rh":[83,79,80,84,83,81,78,82,82,84,86,86],"p":[254,180,213,296,297,216,161,356,275,304,356,430],"w":[11,12,12,12,12,12,12,12,12,12,11,10]},"han":{"e":24,"t":[17.4,18.1,22.3,25.7,27.1,29.3,29.3,28.4,27.3,25.2,23.5,17.7],"tx":[21.2,21.9,26.4,30.2,31,33.1,33.2,32,30.8,29.2,27.9,21.4],"tn":[14.1,14.8,18.8,22.1,24.1,26.3,26.3,25.6,24.7,21.7,19.7,13.9],"td":[12.8,14.1,18.5,21.7,23.5,25.5,25.6,25.6,24.5,20,18.6,11.3],"rh":[76,79,80,80,82,81,82,86,86,74,76,68],"p":[59,73,84,48,257,343,337,416,452,92,41,13],"w":[15,16,17,17,16,15,15,13,15,15,14,15]},"sgn":{"e":7,"t":[27.1,28.3,28.8,29.5,28.7,27.7,27,27.3,26.7,26.6,27,26.8],"tx":[32.3,34.5,35.2,34.9,33.2,32.2,31,31.6,30.8,30.8,31.3,31.5],"tn":[22.8,23.7,24.4,25.7,25.9,25,24.6,24.6,24.3,23.9,23.7,22.7],"td":[20.3,20.3,21.1,23.3,24.7,24.7,24.4,24.5,24.3,24,23.4,21.4],"rh":[69,65,66,72,81,84,87,85,87,87,82,75],"p":[36,16,32,103,287,285,374,314,416,342,127,59],"w":[15,19,20,18,16,16,18,17,17,14,13,13]},"del":{"e":217,"t":[11.7,16.7,22.8,29.5,32.3,33.1,29.6,29.2,28.3,25.2,20.7,15.1],"tx":[17.8,23.5,30,36.9,39.4,38.8,33.8,33.1,32.8,31.4,27.1,21.7],"tn":[6.8,10.4,16,21.6,25.3,27.4,26.1,25.9,24.4,19.5,14.9,9.5],"td":[8.3,9.3,11.6,6.9,13,17.9,25.4,24.2,23.1,17.2,13,9],"rh":[82,65,54,28,37,47,79,76,76,64,64,70],"p":[40,19,28,2,26,98,289,135,205,36,7,13],"w":[13,16,17,19,21,20,15,17,16,13,12,11]},"bom":{"e":9,"t":[23.2,24.9,27.3,29.1,30,28.4,26.4,26.7,26.4,27.2,26.9,25.7],"tx":[29,31.4,33.2,33.9,33.4,30.8,27.9,28.4,28.5,31.2,32.9,31.6],"tn":[18.1,19.2,22.1,24.6,27.1,26.4,25.2,25.2,24.7,23.6,21.7,20.7],"td":[15.3,14.7,17.5,22,24.3,24.6,24.3,24,24.1,22.9,17.5,17.1],"rh":[64,56,59,68,73,81,88,86,87,79,59,61],"p":[2,0,5,0,11,421,1045,366,462,93,2,1],"w":[18,20,21,22,21,22,23,22,17,15,16,15]},"mle":{"e":0,"t":[27.4,27.7,28.1,28.6,28.4,28.5,28.1,27.8,27.5,27.6,27.2,27.5],"tx":[28.1,28.4,28.9,29.5,29.3,29.2,28.9,28.6,28.4,28.5,28.2,28.4],"tn":[26.5,26.7,26.9,27.2,27,27.3,26.9,26.6,26.3,26.4,25.9,26.4],"td":[22.5,22.9,23.2,23.8,24.4,23.8,23.7,23.3,23.3,23.2,23.1,23],"rh":[75,75,75,75,79,76,77,77,78,77,78,77],"p":[92,36,66,159,312,110,212,247,258,225,287,287],"w":[25,25,19,18,30,26,25,26,24,26,20,24]},"dxb":{"e":0,"t":[20.1,20.8,23.4,26,30.1,33.5,35.3,35.3,33.2,30.2,26.8,22.5],"tx":[24.2,25,28.5,31.2,35.7,39.4,40.5,41.2,39.1,35.4,31.4,26.8],"tn":[15.7,16.3,18.5,20.6,24.5,27.9,30.9,30.3,28.2,25.2,21.9,17.6],"td":[13.2,13.6,15.3,16.5,19.3,22.2,24.8,23.1,23.1,21.5,18,13.9],"rh":[66,67,65,60,56,55,58,54,60,63,61,60],"p":[27,26,16,40,5,0,9,0,0,3,8,12],"w":[23,24,24,24,25,24,25,25,23,22,19,18]},"tlv":{"e":12,"t":[13.5,13.3,15.2,19,21.7,25.2,27.3,27.9,26.7,23.9,19.6,16.1],"tx":[17.8,17.5,19.6,24,26.5,29.6,31.3,31.5,30.8,28.4,24.1,20.8],"tn":[9.8,9.3,10.7,13.9,16.9,20.6,22.9,23.9,22.4,19.3,15.5,11.8],"td":[9.1,8.9,9.8,13.4,15.5,19.9,22.2,22.3,20.4,16.6,14.1,10.6],"rh":[76,77,72,74,71,75,75,73,70,67,72,72],"p":[159,88,74,42,5,3,1,2,3,10,66,87],"w":[18,19,20,18,20,18,18,18,19,18,17,15]},"cai":{"e":29,"t":[14.1,14.5,18,23.4,26.2,30.6,31.9,31.4,29.7,25.1,20.7,17],"tx":[20.1,20.8,24.9,31.6,33.9,38.4,39.7,38.9,36.9,31.7,26.9,23.1],"tn":[8.6,8.6,11.2,15.4,18.1,22.2,23.4,23.8,22.5,19,15,11.7],"td":[5.6,5.6,5,6.8,8.8,13.1,14.6,16.2,15.7,14.3,10.9,8.9],"rh":[61,60,48,42,40,40,41,46,48,55,57,62],"p":[5,11,5,2,0,0,0,0,0,4,1,6],"w":[15,16,18,20,20,20,20,19,19,17,15,14]},"cpt":{"e":24,"t":[21.2,20.9,19.4,16.9,15,14.3,12.4,12.9,13.6,17.4,18.5,19.8],"tx":[26.1,25.8,24,21.3,19.1,18.1,15.9,16.6,17.4,22.5,23.3,24.1],"tn":[16.8,16.9,15.8,13.6,11.6,10.9,9.1,9.2,10,13.3,14.2,16],"td":[15.1,15,14.6,12,11.3,10,8.8,8.7,9.2,11.7,12.5,13.8],"rh":[71,72,76,76,81,78,80,78,76,71,71,70],"p":[11,16,46,46,53,154,148,98,61,15,17,38],"w":[25,24,24,22,19,23,21,22,22,24,23,24]},"nbo":{"e":1668,"t":[19.4,20.9,20.9,19.4,19,18,17.2,17.6,18.8,20.1,18.7,19.3],"tx":[26.1,28.3,28.1,25.6,24.9,24.3,23.2,23.8,25.7,27.3,24.5,25.5],"tn":[13.9,14.5,15,15.3,14.5,12.6,12,12.3,13,14.3,15.1,14.9],"td":[11.8,10.7,11.8,14.6,13.9,11.7,11.2,10.8,11.5,11.5,14.3,13.4],"rh":[66,57,60,76,75,69,70,68,66,62,78,72],"p":[39,15,39,145,65,23,24,19,24,37,147,54],"w":[16,17,17,14,11,11,12,12,12,15,15,16]},"znz":{"e":0,"t":[28.3,29,28.4,26.6,26.7,25.8,24.9,25.1,25.7,26.5,27,27.8],"tx":[31.9,33,31.9,28.7,28.7,28,27.1,27.7,28.8,29.8,29.8,30.9],"tn":[25.7,26.2,25.8,24.8,25,24,23.1,22.9,23.2,23.5,24.4,25.2],"td":[23,22.9,23,23.4,22.2,20.6,20.1,20,20.5,21.3,22.7,23.4],"rh":[75,71,74,83,77,74,75,74,74,74,78,78],"p":[104,48,115,392,111,63,57,47,45,88,170,94],"w":[19,19,19,19,22,24,25,23,23,22,18,16]},"syd":{"e":69,"t":[22.4,22.2,21.1,17.7,14.4,11.9,12.3,13.7,15.9,17.5,19.5,21.4],"tx":[26.4,26.6,25.2,22.1,19.1,16.8,17,19,21.5,23.1,24.3,26.3],"tn":[19.3,18.8,17.6,14.1,10.7,8,8.6,9.5,11,13.1,15.6,17.5],"td":[18.4,17.8,16.9,13.7,10.3,6.9,7.2,8.5,8.4,11.3,14.3,16],"rh":[79,77,79,79,78,73,73,73,66,70,74,74],"p":[135,124,169,138,103,60,106,46,54,86,90,66],"w":[22,23,20,19,19,19,22,19,23,23,22,22]},"mel":{"e":21,"t":[20.7,19.7,18.5,14.7,11.5,10,9.4,11.3,12.5,14,16.5,18.5],"tx":[26.6,25.9,24.2,19.5,15.9,13.4,13.2,15.4,17.3,19.1,21.7,24.5],"tn":[16,14.7,13.9,10.7,8.2,7.1,6.4,8,8.6,9.8,12.5,13.7],"td":[14.3,12.1,12.1,10.4,8.2,6.5,6.1,7.2,7.2,8.7,10.4,11.7],"rh":[70,65,70,77,81,80,81,77,72,73,70,68],"p":[96,24,43,91,61,67,65,61,58,128,93,89],"w":[23,24,22,19,18,22,21,23,24,24,23,23]},"bne":{"e":15,"t":[24.3,23.9,23.2,20.5,17.4,14.9,14.4,16.4,18.2,20.3,22,23.8],"tx":[29.1,29.1,28.3,25.9,22.6,21.3,20.5,23.1,24.9,26.4,27.7,29.3],"tn":[20.6,20,19.4,16.4,13.6,10.2,9.9,11.4,12.8,15.5,17.6,19.5],"td":[20.2,19.5,19.2,15.8,13.1,8.9,9.2,11.4,12.7,14.9,16.5,18.9],"rh":[79,78,80,77,79,70,74,76,74,74,74,76],"p":[154,263,179,70,139,15,51,46,91,115,164,144],"w":[17,17,16,16,15,15,16,15,17,18,17,17]},"akl":{"e":35,"t":[20.4,20.2,18.4,17.3,14.8,13.3,12.3,11.7,13.4,14.6,16.4,18.9],"tx":[23.3,23.2,21.6,20,17.5,15.8,14.9,14.9,16.3,17.5,19.6,22],"tn":[18,17.7,15.8,15.1,12.7,11.3,10.2,9.2,11.2,12.3,13.9,16.5],"td":[16,15.9,13.8,13.5,11.5,10.3,9.3,8.8,9.9,10.9,12.5,14.9],"rh":[77,77,75,79,81,83,83,83,80,79,78,79],"p":[153,139,82,104,114,108,158,112,112,115,138,125],"w":[26,25,25,27,27,26,29,24,28,28,26,23]}};
+const D=[
+["mad","Madrid","España","España",40.42,-3.70,55,0,"Agua de la sierra, muy blanda."],
+["bcn","Barcelona","España","España",41.39,2.17,330,1,"Muy dura; mezcla Ter-Llobregat, varía por barrio."],
+["vlc","Valencia","España","España",39.47,-0.38,310,1,"Muy dura (Turia y Júcar)."],
+["svq","Sevilla","España","España",37.39,-5.98,130,0,"Dura moderada."],
+["agp","Málaga","España","España",36.72,-4.42,190,1,"Muy dura en buena parte de la ciudad."],
+["bio","Bilbao","España","España",43.26,-2.93,60,0,"Blanda."],
+["eas","San Sebastián","España","España",43.32,-1.98,60,1,"Blanda; de las mejor valoradas por la OCU."],
+["pmi","Palma de Mallorca","España","España",39.57,2.65,450,1,"De las más duras de Europa; acuíferos calizos."],
+["ibz","Ibiza","España","España",38.91,1.43,300,1,"Mezcla de pozos y desalada; muy variable."],
+["alc","Alicante","España","España",38.35,-0.48,280,1,"Variable según la proporción de agua desalada."],
+["grx","Granada","España","España",37.18,-3.60,110,0,"Moderada, de Sierra Nevada."],
+["lpa","Las Palmas de G.C.","España","España",28.12,-15.43,60,1,"Mayoritariamente desalada: blanda."],
+["tfn","Santa Cruz de Tenerife","España","España",28.46,-16.25,80,1,"Blanda pero muy mineralizada (bicarbonato sódico de origen volcánico)."],
+["scq","Santiago de Compostela","España","España",42.88,-8.54,30,0,"Muy blanda, granítica."],
+["zaz","Zaragoza","España","España",41.65,-0.88,250,0,"Dura, aunque ha mejorado con el agua del Pirineo."],
+["cdz","Cádiz","España","España",36.53,-6.29,120,1,"Moderada."],
+["mjv","Murcia","España","España",37.99,-1.13,300,0,"Muy dura."],
+["mah","Menorca (Maó)","España","España",39.89,4.26,400,1,"Acuífero calizo: muy dura."],
+["lis","Lisboa","Portugal","Europa",38.72,-9.14,100,1,"Moderada."],
+["opo","Oporto","Portugal","Europa",41.15,-8.61,40,1,"Blanda."],
+["lon","Londres","Reino Unido","Europa",51.51,-0.13,290,0,"Acuífero de creta: muy dura (240 a 360 según zona)."],
+["edi","Edimburgo","Reino Unido","Europa",55.95,-3.19,30,0,"Muy blanda, de embalses de montaña."],
+["dub","Dublín","Irlanda","Europa",53.35,-6.26,160,0,"Dura moderada; varía por zona."],
+["par","París","Francia","Europa",48.86,2.35,270,0,"Muy dura (Sena y acuíferos calizos)."],
+["nce","Niza","Francia","Europa",43.70,7.27,230,1,"Muy dura."],
+["bru","Bruselas","Bélgica","Europa",50.85,4.35,300,0,"Muy dura."],
+["ams","Ámsterdam","Países Bajos","Europa",52.37,4.90,140,0,"Dura moderada, descalcificada en planta."],
+["ber","Berlín","Alemania","Europa",52.52,13.40,250,0,"Agua subterránea, unos 14 °dH."],
+["muc","Múnich","Alemania","Europa",48.14,11.58,280,0,"Alpina y caliza: muy dura."],
+["vie","Viena","Austria","Europa",48.21,16.37,150,0,"Manantiales alpinos; dura moderada."],
+["zrh","Zúrich","Suiza","Europa",47.37,8.54,250,0,"Muy dura."],
+["rom","Roma","Italia","Europa",41.90,12.50,330,0,"Manantiales calizos: muy dura."],
+["mil","Milán","Italia","Europa",45.46,9.19,290,0,"Agua subterránea muy dura."],
+["flr","Florencia","Italia","Europa",43.77,11.26,300,0,"Muy dura."],
+["ath","Atenas","Grecia","Europa",37.98,23.73,150,1,"Dura moderada."],
+["ist","Estambul","Turquía","Europa",41.01,28.98,100,1,"Moderada."],
+["prg","Praga","Chequia","Europa",50.08,14.44,130,0,"Dura moderada."],
+["bud","Budapest","Hungría","Europa",47.50,19.04,280,0,"Muy dura."],
+["cph","Copenhague","Dinamarca","Europa",55.68,12.57,330,1,"100 % agua subterránea de caliza: muy dura."],
+["sto","Estocolmo","Suecia","Europa",59.33,18.07,110,1,"Moderada."],
+["osl","Oslo","Noruega","Europa",59.91,10.75,50,0,"Muy blanda."],
+["hel","Helsinki","Finlandia","Europa",60.17,24.94,60,1,"Blanda."],
+["rkv","Reikiavik","Islandia","Europa",64.15,-21.94,20,0,"Fría, muy blanda. La caliente es geotermal y huele a azufre: normal."],
+["rak","Marrakech","Marruecos","África",31.63,-8.01,null,0,"Sin dato municipal fiable; en la región suele ser dura."],
+["nyc","Nueva York","EE. UU.","América",40.71,-74.01,30,1,"Muy blanda (Catskills y Delaware)."],
+["mia","Miami","EE. UU.","América",25.76,-80.19,200,1,"Acuífero calizo de Biscayne; variable."],
+["lax","Los Ángeles","EE. UU.","América",34.05,-118.24,250,1,"Variable según la mezcla (río Colorado y norte de California)."],
+["sfo","San Francisco","EE. UU.","América",37.77,-122.42,50,1,"Muy blanda (Hetch Hetchy)."],
+["las","Las Vegas","EE. UU.","América",36.17,-115.14,300,0,"Río Colorado: muy dura."],
+["chi","Chicago","EE. UU.","América",41.88,-87.63,140,0,"Lago Míchigan; dura moderada."],
+["yyz","Toronto","Canadá","América",43.65,-79.38,125,0,"Lago Ontario; dura moderada."],
+["yul","Montreal","Canadá","América",45.50,-73.57,110,0,"Moderada."],
+["yvr","Vancouver","Canadá","América",49.28,-123.12,10,1,"Extremadamente blanda."],
+["hnl","Honolulu","EE. UU.","América",21.31,-157.86,null,1,"Acuífero basáltico; sin dato municipal verificado."],
+["mex","Ciudad de México","México","América",19.43,-99.13,130,0,"Muy variable por colonia."],
+["cun","Cancún","México","América",21.16,-86.85,400,1,"Acuífero kárstico del Yucatán: muy dura."],
+["bog","Bogotá","Colombia","América",4.71,-74.07,20,0,"Muy blanda, de páramo."],
+["mde","Medellín","Colombia","América",6.24,-75.58,20,0,"Muy blanda."],
+["lim","Lima","Perú","América",-12.05,-77.04,200,1,"Río Rímac: dura."],
+["cuz","Cusco","Perú","América",-13.53,-71.97,null,0,"Sin dato fiable. Ojo: 3.400 m de altitud."],
+["lpb","La Paz","Bolivia","América",-16.50,-68.15,null,0,"Sin dato fiable. Más de 3.600 m: UV extremo."],
+["bue","Buenos Aires","Argentina","América",-34.60,-58.38,70,1,"Río de la Plata; moderada."],
+["scl","Santiago de Chile","Chile","América",-33.45,-70.67,250,0,"Cuenca del Maipo: dura, varía por comuna."],
+["rio","Río de Janeiro","Brasil","América",-22.91,-43.17,30,1,"Blanda."],
+["sao","São Paulo","Brasil","América",-23.55,-46.63,30,0,"Blanda."],
+["hav","La Habana","Cuba","América",23.11,-82.37,null,1,"Terreno kárstico; sin dato verificado."],
+["puj","Punta Cana","Rep. Dominicana","América",18.58,-68.40,null,1,"Pozos y desalada de hoteles; muy variable."],
+["tyo","Tokio","Japón","Asia y Oriente Medio",35.68,139.69,60,0,"Blanda."],
+["kyo","Kioto","Japón","Asia y Oriente Medio",35.01,135.77,40,0,"Muy blanda."],
+["sel","Seúl","Corea del Sur","Asia y Oriente Medio",37.57,126.98,60,0,"Blanda (río Han)."],
+["pek","Pekín","China","Asia y Oriente Medio",39.90,116.41,200,0,"Dura y variable."],
+["sha","Shanghái","China","Asia y Oriente Medio",31.23,121.47,120,1,"Moderada."],
+["hkg","Hong Kong","China","Asia y Oriente Medio",22.32,114.17,30,1,"Blanda."],
+["bkk","Bangkok","Tailandia","Asia y Oriente Medio",13.76,100.50,80,0,"Moderada."],
+["hkt","Phuket","Tailandia","Asia y Oriente Medio",7.88,98.39,null,1,"Pozos y embalses; muy variable."],
+["dps","Bali","Indonesia","Asia y Oriente Medio",-8.65,115.22,null,1,"Mucho pozo; dureza muy variable entre alojamientos."],
+["sin","Singapur","Singapur","Asia y Oriente Medio",1.35,103.82,30,1,"Blanda (incluye agua regenerada y desalada)."],
+["kul","Kuala Lumpur","Malasia","Asia y Oriente Medio",3.14,101.69,40,0,"Blanda."],
+["han","Hanói","Vietnam","Asia y Oriente Medio",21.03,105.85,null,0,"Variable; parte de agua subterránea."],
+["sgn","Ho Chi Minh","Vietnam","Asia y Oriente Medio",10.82,106.63,50,0,"Blanda."],
+["del","Delhi","India","Asia y Oriente Medio",28.61,77.21,200,0,"Mucha agua subterránea: dura y variable."],
+["bom","Bombay","India","Asia y Oriente Medio",19.08,72.88,40,1,"Blanda (embalses)."],
+["mle","Maldivas","Maldivas","Asia y Oriente Medio",4.18,73.51,20,1,"Desalada: muy blanda."],
+["dxb","Dubái","EAU","Asia y Oriente Medio",25.20,55.27,80,1,"Desalada y remineralizada; puede llevar bastante cloro."],
+["tlv","Tel Aviv","Israel","Asia y Oriente Medio",32.09,34.78,180,1,"Mezcla con desalada; históricamente dura."],
+["cai","El Cairo","Egipto","África",30.04,31.24,120,0,"Nilo; moderada."],
+["cpt","Ciudad del Cabo","Sudáfrica","África",-33.92,18.42,20,1,"Muy blanda."],
+["nbo","Nairobi","Kenia","África",-1.29,36.82,50,0,"Blanda. 1.700 m de altitud."],
+["znz","Zanzíbar","Tanzania","África",-6.16,39.19,null,1,"Acuífero coralino; sin dato verificado."],
+["syd","Sídney","Australia","Oceanía",-33.87,151.21,50,1,"Blanda."],
+["mel","Melbourne","Australia","Oceanía",-37.81,144.96,15,1,"De las más blandas del mundo."],
+["bne","Brisbane","Australia","Oceanía",-27.47,153.03,70,1,"Moderada."],
+["akl","Auckland","Nueva Zelanda","Oceanía",-36.85,174.76,100,1,"Moderada."]
+].map(a=>({id:a[0],n:a[1],c:a[2],r:a[3],lat:a[4],lon:a[5],h:a[6],coast:!!a[7],nt:a[8]}));
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const fmt=(x,d=0)=>x==null||isNaN(x)?"?":x.toLocaleString("es-ES",{maximumFractionDigits:d,minimumFractionDigits:d});
+const store={get(k,f){try{const v=localStorage.getItem("hebra2."+k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem("hebra2."+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.opacity=0,3200)}
+function hz(h){if(h==null)return{k:"Sin dato",c:"#d6dcdc"};if(h<60)return{k:"Blanda",c:"#bfe7e4"};if(h<120)return{k:"Moderada",c:"#e5ecb8"};if(h<180)return{k:"Dura",c:"#f6d49a"};return{k:"Muy dura",c:"#f5a98f"}}
+function tdz(t){t=Math.round(t);if(t<2)return"muy seco";if(t<10)return"seco templado";if(t<15)return"zona ideal";if(t<18)return"húmedo";return"tropical"}
+function dist(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
+function uvClear(lat,mo,elev){const n=[15,46,74,105,135,166,196,227,258,288,319,349][mo];const dec=23.44*Math.sin(2*Math.PI*(284+n)/365);const sza=Math.abs(lat-dec)*Math.PI/180;const mu=Math.max(0,Math.cos(sza));return Math.min(16,11.5*Math.pow(mu,2.42)*(1+0.08*Math.max(0,elev||0)/1000))}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+/* ================= DIAGNÓSTICO ================= */
+const PATS=[["1","1","Liso"],["2a","2A","Onda suave"],["2b","2B","Onda en S"],["2c","2C","Onda marcada"],["3a","3A","Rizo amplio"],["3b","3B","Rizo medio"],["3c","3C","Rizo cerrado"],["4a","4A","Muelle"],["4b","4B","Zigzag"],["4c","4C","Zigzag denso"]];
+function patPath(k){const W=44,H=52;if(k==="1")return[8,17,26,35].map(x=>`M${x} 4V${H-4}`).join("");
+ const lines=k[0]==="4"?[11,22,33]:[12,30];let d="";
+ const cfg={"2a":[2.5,26,0],"2b":[4,20,0],"2c":[5.5,15,0],"3a":[5,0,1,5.5,3.2],"3b":[4.4,0,1,4.4,2.5],"3c":[3.6,0,1,3.8,1.9],"4a":[3,0,1,3.4,1.4],"4b":[3.2,6,2],"4c":[2.6,4,2]}[k];
+ lines.forEach(x0=>{let pts=[];
+  if(cfg[2]===0){for(let y=4;y<=H-4;y+=1)pts.push([x0+cfg[0]*Math.sin((y-4)/cfg[1]*2*Math.PI),y])}
+  else if(cfg[2]===1){const A=cfg[0],B=cfg[3],c=cfg[4];for(let t=0;t<=(H-8)/c;t+=.15)pts.push([x0+A*Math.sin(t),4+c*t-B*Math.cos(t)+B])}
+  else{let y=4,s=1;while(y<=H-4){pts.push([x0+s*cfg[0],y]);y+=cfg[1]/2;s=-s}}
+  d+="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")});return d}
+const STEPS=[
+ {t:"Forma natural",q:[{k:"pat",t:"¿Qué forma tiene tu pelo al secarse al aire, sin peinar?",type:"pat"}]},
+ {t:"Grosor y densidad",q:[{k:"thick",t:"Grosor de cada hebra",sub:"Frota un pelo entre los dedos. Si casi no lo notas, es fino; si lo notas como un hilo, grueso.",o:[["fino","Fino"],["medio","Medio"],["grueso","Grueso"]]},{k:"dens",t:"Cantidad de pelo",sub:"Con el pelo seco y la raya al medio, ¿se ve el cuero cabelludo?",o:[["baja","Se ve bastante","poca densidad"],["media","Se ve algo","densidad media"],["alta","Casi no se ve","mucha densidad"]]},{k:"len",t:"Largo",o:[["corto","Corto","por encima de la barbilla"],["medio","Medio","hasta los hombros"],["largo","Largo","media espalda"],["mlargo","Muy largo","más abajo"]]}]},
+ {t:"Historial químico",q:[{k:"hist",multi:1,t:"¿Qué tiene tu pelo ahora mismo (en los largos)?",sub:"Marca todo lo que aplique. Si nunca le has hecho nada, marca solo «Virgen».",o:[["virgen","Virgen","nada químico"],["tinte","Tinte permanente"],["semi","Tono sobre tono o semipermanente"],["henna","Henna o tinte vegetal"],["mechas","Mechas o balayage"],["deco","Decoloración completa"],["alis","Alisado o keratina"],["perm","Permanente"],["canas","Canas sin teñir"]]},{k:"when",t:"¿Cuándo fue el último proceso químico?",o:[["1m","Hace menos de un mes"],["6m","De uno a seis meses"],["mas","Más de seis meses"],["nunca","Nunca"]]}]},
+ {t:"Calor",q:[{k:"heat",t:"¿Con qué frecuencia usas plancha, tenacillas o secador a temperatura alta?",o:[["nunca","Casi nunca"],["semanal","1 o 2 veces por semana"],["diario","Casi a diario"]]},{k:"prot",t:"¿Usas protector térmico?",o:[["si","Siempre"],["aveces","A veces"],["no","No"]]}]},
+ {t:"Cómo se comporta",q:[{k:"beh",multi:1,t:"Marca lo que te pasa a menudo",sub:"Estas señales dicen más de tu porosidad que cualquier test casero.",o:[["tardaMojar","Tarda en empaparse en la ducha"],["tardaSecar","Tarda horas en secarse"],["secaRapido","Se seca rapidísimo"],["encima","Los productos se quedan encima o la apelmazan"],["absorbe","Absorbe la mascarilla y pide más"],["encrespa","Se encrespa con la humedad"],["enreda","Se enreda con facilidad"],["puntas","Puntas abiertas o blanquecinas"],["rigido","Se nota rígido o como paja tras tratamientos"]]}]},
+ {t:"Elasticidad",q:[{k:"elast",t:"Coge un pelo mojado y estíralo con suavidad",sub:"Es el test casero más útil: habla del equilibrio entre proteína e hidratación dentro del córtex.",o:[["vuelve","Se estira y vuelve","fibra equilibrada"],["novuelve","Se estira mucho y no vuelve","le falta estructura"],["rompe","Se rompe casi sin estirar","le falta flexibilidad"],["nose","No lo he probado"]]}]},
+ {t:"Cuero cabelludo",q:[{k:"oil",t:"Después de lavarlo, ¿cuándo se nota graso?",o:[["1","Al día siguiente"],["2","A los dos o tres días"],["4","Casi nunca"]]},{k:"sc",multi:1,t:"¿Notas algo de esto?",o:[["picor","Picor"],["caspa","Caspa"],["tirantez","Tirantez o sequedad"],["sensible","Sensibilidad o rojeces"],["caida","Más caída de lo normal"]]},{k:"wash",t:"¿Cada cuánto te lavas el pelo?",o:[["diario","A diario"],["2-3","Cada 2 o 3 días"],["semanal","Una o dos veces por semana"]]}]},
+ {t:"Agua de casa",q:[{k:"home",type:"city",t:"¿En qué ciudad vives?",sub:"Usamos la dureza del agua de tu red y su clima para comparar con tus viajes."},{k:"filtro",t:"¿Tienes descalcificador en casa?",o:[["no","No"],["filtro","Filtro de ducha"],["desc","Descalcificador de casa"]]}]},
+ {t:"Objetivos",q:[{k:"goals",multi:1,t:"¿Qué te gustaría conseguir?",o:[["definir","Definir ondas o rizos"],["frizz","Menos encrespamiento"],["brillo","Más brillo"],["volumen","Más volumen"],["reparar","Reparar daño"],["color","Que el color dure"],["cuero","Cuero cabelludo sano"],["simple","Rutina sencilla"]]}]},
+ {t:"Tu piel",q:[{k:"skin",t:"Tipo de piel",o:[["seca","Seca"],["normal","Normal"],["mixta","Mixta"],["grasa","Grasa"],["sensible","Sensible o atópica"]]},{k:"photo",t:"Fototipo",sub:"I: siempre te quemas y nunca te bronceas. VI: piel muy oscura, rara vez te quemas.",o:[["1","I"],["2","II"],["3","III"],["4","IV"],["5","V"],["6","VI"]]},{k:"skf",multi:1,t:"Además",o:[["acne","Tendencia acneica"],["rosa","Rojeces o rosácea"],["manchas","Manchas"]]}]}
+];
+const DEF={pat:"2b",thick:"medio",dens:"media",len:"medio",hist:["tinte"],when:"6m",heat:"semanal",prot:"aveces",beh:["encrespa"],elast:"nose",oil:"2",sc:[],wash:"2-3",home:"mad",filtro:"no",goals:["frizz","brillo"],skin:"mixta",photo:"3",skf:[]};
+const P=Object.assign({},DEF,store.get("p",{}));
+let step=store.get("step",0);
+function saveP(){store.set("p",P)}
+function diag(){
+ const h=new Set(P.hist||[]),b=new Set(P.beh||[]),sc=new Set(P.sc||[]);
+ const virgen=h.has("virgen")&&h.size===1;
+ let dmg=0,why=[];
+ const add=(v,t)=>{dmg+=v;if(t)why.push(t)};
+ if(h.has("deco"))add(4,"decoloración");else if(h.has("mechas"))add(3,"mechas");
+ if(h.has("alis"))add(2.5,"alisado");if(h.has("perm"))add(2.5,"permanente");if(h.has("tinte"))add(1.5,"tinte permanente");if(h.has("semi")||h.has("henna"))add(.5);
+ if(P.heat==="diario")add(P.prot==="si"?1.5:2.5,"calor diario");else if(P.heat==="semanal")add(P.prot==="si"?.5:1);
+ if(P.len==="largo")add(.8,"largo");if(P.len==="mlargo")add(1.4,"muy largo");
+ if(b.has("puntas"))add(1);if(b.has("enreda"))add(.5);if(P.elast==="rompe")add(1.5);if(P.elast==="novuelve")add(1);if(P.when==="1m"&&!virgen)add(.4);
+ dmg=cl(dmg,0,10);
+ let por=dmg*.45+(b.has("secaRapido")?1.5:0)+(b.has("absorbe")?1:0)+(b.has("encrespa")?.8:0)+(b.has("enreda")?.4:0)+(P.pat[0]>="3"?.4:0)-(b.has("tardaMojar")?1.6:0)-(b.has("tardaSecar")?1:0)-(b.has("encima")?1.4:0);
+ const porK=por<.6?"baja":por<3?"media":"alta";
+ const pw=[];if(b.has("tardaMojar"))pw.push("tarda en mojarse");if(b.has("encima"))pw.push("el producto se queda encima");if(b.has("secaRapido"))pw.push("se seca muy rápido");if(b.has("absorbe"))pw.push("lo absorbe todo");if(dmg>=3)pw.push("historial químico o térmico");
+ let prot=.4,hyd=.45;
+ if(P.elast==="novuelve"){prot=.85;hyd=.5}else if(P.elast==="rompe"){prot=.25;hyd=.85}else if(P.elast==="vuelve"){prot=.35;hyd=.4}
+ if(b.has("rigido")){prot=Math.min(prot,.2);hyd=Math.max(hyd,.8)}
+ if(h.has("deco")||h.has("mechas"))prot=Math.max(prot,b.has("rigido")?.2:.65);
+ if(porK==="alta")hyd=Math.max(hyd,.7);if(P.thick==="fino")prot=Math.max(prot,.45);
+ const oil=P.oil==="1"?.85:P.oil==="2"?.45:.15;
+ const scalp=P.oil==="1"?"graso":(P.oil==="4"||sc.has("tirantez"))?"seco":"normal";
+ const homeD=byId[P.home]||null;const hh=homeD?homeD.h:null;
+ const hardEff=P.filtro==="desc"?40:hh;
+ const pat=P.pat,curl=+pat[0];
+ return{h,b,sc,virgen,dmg,why,por:cl(por/5),porK,pw,prot:cl(prot),hyd:cl(hyd),oil,scalp,homeD,hard:hardEff,pat,curl,fine:P.thick==="fino",thickH:P.thick==="grueso",light:h.has("deco")||h.has("mechas")||h.has("canas"),colored:h.has("tinte")||h.has("semi")||h.has("henna")||h.has("mechas")||h.has("deco")};
+}
+function patName(k){const p=PATS.find(x=>x[0]===k);return p?p[1]+" ("+p[2].toLowerCase()+")":""}
+function oneLine(g){
+ const forma=g.curl===1?"Pelo liso":g.curl===2?"Pelo ondulado "+g.pat.toUpperCase():g.curl===3?"Rizo "+g.pat.toUpperCase():"Rizo afro "+g.pat.toUpperCase();
+ const gr=P.thick==="fino"?"fino":P.thick==="grueso"?"grueso":"de grosor medio";
+ const st=g.dmg<2?"con la fibra en buen estado":g.dmg<4.5?"con daño moderado"+(g.why.length?" ("+g.why.slice(0,2).join(" y ")+")":""):"muy sensibilizado"+(g.why.length?" por "+g.why.slice(0,2).join(" y "):"");
+ const need=g.prot>.6&&g.hyd>.6?"Pide estructura e hidratación":g.prot>.6?"Pide estructura (proteína)":g.hyd>.6?"Pide hidratación y flexibilidad":"Busca equilibrio";
+ return `${forma}, ${gr}, ${st}. ${need}${g.fine?", sin peso":""}.`}
+function meters(g){const L=(v,lo,hi)=>v<.34?[lo,"var(--ok)"]:v<.67?["medio","var(--mid)"]:[hi,"var(--hi)"];
+ const rows=[["Daño acumulado",g.dmg/10,"bajo","alto"],["Porosidad",g.por,"baja","alta"],["Necesita proteína",g.prot,"poco","mucho"],["Necesita hidratación",g.hyd,"poco","mucho"],["Grasa en el cuero",g.oil,"poca","mucha"],["Cal en casa",g.hard==null?.45:cl((g.hard-40)/320),"poca","mucha"]];
+ return rows.map(([l,v,lo,hi])=>{const[t,c]=L(v,lo,hi);return`<div class="meter"><span>${l}</span><div class="bar"><i style="width:${Math.max(4,v*100)}%;background:${c}"></i></div><span style="color:${c}">${l==="Porosidad"?g.porK:t}</span></div>`}).join("")}
+function renderFicha(){const g=diag();
+ $("#ficha").innerHTML=`<span class="tag">Tu ficha capilar · se actualiza en vivo</span><div class="one">${esc(oneLine(g))}</div>${meters(g)}
+ <p class="why">Porosidad ${g.porK}${g.pw.length?". Señales: "+g.pw.join(", "):""}. Cuero cabelludo ${g.scalp}${g.sc.has("caspa")?" con caspa":""}${g.sc.has("sensible")?", sensible":""}. ${g.homeD?`Agua de ${esc(g.homeD.n)}: ${g.homeD.h==null?"sin dato":fmt(g.homeD.h)+" mg/L"}${P.filtro==="desc"?" (con descalcificador)":""}.`:""}</p>
+ <div class="nav2"><a class="btn dark" href="#rutina-anchor" id="seeRut">Ver mi rutina completa</a></div>`;
+ renderRutina(g)}
+function renderWiz(){const S=STEPS[step];
+ const qh=S.q.map(q=>{
+  if(q.type==="pat")return`<div class="q"><h4>${q.t}</h4><div class="pat">${PATS.map(([v,c,l])=>`<button type="button" class="chip" data-k="pat" data-v="${v}" aria-pressed="${P.pat===v}"><svg viewBox="0 0 44 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${patPath(v)}"/></svg><b style="font:600 14px var(--head)">${c}</b><small>${l}</small></button>`).join("")}</div></div>`;
+  if(q.type==="city")return`<div class="q"><h4>${q.t}</h4><p class="sub">${q.sub}</p><div class="sug"><input class="homein" id="hIn" placeholder="Tu ciudad" value="${esc(byId[P.home]?.n||"")}" role="combobox" aria-expanded="false" aria-controls="hList" aria-autocomplete="list" aria-label="Tu ciudad"><ul id="hList" role="listbox" hidden></ul></div></div>`;
+  const v=P[q.k];const on=o=>q.multi?(v||[]).includes(o):v===o;
+  return`<div class="q"><h4>${q.t}</h4>${q.sub?`<p class="sub">${q.sub}</p>`:""}<div class="chips">${q.o.map(([val,l,s])=>`<button type="button" class="chip" data-k="${q.k}" data-v="${val}" data-m="${q.multi?1:0}" aria-pressed="${on(val)}">${l}${s?`<small>${s}</small>`:""}</button>`).join("")}</div></div>`}).join("");
+ $("#wiz").innerHTML=`<div class="steps" role="tablist">${STEPS.map((s,i)=>`<button type="button" data-step="${i}" title="${s.t}" aria-label="Paso ${i+1}: ${s.t}" ${i===step?'aria-current="step"':""} class="${i<step?"done":""}"></button>`).join("")}</div>
+ <span class="stepn">Paso ${step+1} de ${STEPS.length}</span><h3>${S.t}</h3>${qh}
+ <div class="nav2"><button class="btn ghost" type="button" id="prevS" ${step===0?"disabled style='opacity:.4'":""}>Anterior</button>${step<STEPS.length-1?`<button class="btn dark" type="button" id="nextS">Siguiente</button>`:`<a class="btn" href="#rutina-anchor">Ver mi rutina</a>`}</div>`;
+ const hi=$("#hIn");if(hi)attachSug(hi,$("#hList"),d=>{P.home=d.id;saveP();renderFicha();update()},false)}
+$("#wiz").addEventListener("click",e=>{
+ const st=e.target.closest("[data-step]");if(st){step=+st.dataset.step;store.set("step",step);renderWiz();return}
+ if(e.target.id==="prevS"&&step>0){step--;store.set("step",step);renderWiz();return}
+ if(e.target.id==="nextS"){step++;store.set("step",step);renderWiz();document.getElementById("wiz").scrollIntoView({block:"nearest"});return}
+ const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k,v=b.dataset.v;
+ if(b.dataset.m==="1"){let a=new Set(P[k]||[]);
+  if(k==="hist"&&v==="virgen"&&!a.has("virgen"))a=new Set(["virgen"]);else{a.has(v)?a.delete(v):a.add(v);if(k==="hist"&&v!=="virgen")a.delete("virgen")}
+  P[k]=[...a];b.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",a.has(c.dataset.v)))}
+ else{P[k]=v;b.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===v))}
+ saveP();renderFicha();update()});
+
+/* rutina de casa */
+function homePlan(g){const R=[],add=(sec,t,d,inci)=>R.push({sec,t,d,inci});
+ const goals=new Set(P.goals||[]);
+ /* lavado */
+ const freq=g.scalp==="graso"?"cada 1 o 2 días":g.curl>=3?"cada 3 a 5 días":"cada 2 o 3 días";
+ const surfStrong=g.scalp==="graso"&&!g.colored&&g.curl<3;
+ add("lavar",`Lava ${freq}`,g.scalp==="graso"?"Tu cuero cabelludo produce sebo rápido. Lavar más a menudo con un champú suave es mejor que aguantar días y luego usar uno muy detergente.":g.scalp==="seco"?"Tu cuero cabelludo produce poco sebo. Espaciar lavados y usar tensioactivos suaves protege su barrera.":"Frecuencia estándar para tu cuero cabelludo. Concentra el champú en la raíz y deja que la espuma limpie los largos al aclarar.",surfStrong?"Sodium Laureth Sulfate tolerado; o Sodium C14-16 Olefin Sulfonate":"Sodium Cocoyl Isethionate, Sodium Methyl Cocoyl Taurate, Coco-Glucoside, Cocamidopropyl Betaine");
+ if(g.sc.has("caspa"))add("lavar","Champú anticaspa dos veces por semana","La caspa se asocia a la levadura Malassezia y a un desequilibrio del microbioma del cuero cabelludo. Deja actuar el champú tres a cinco minutos antes de aclarar.","Piroctone Olamine, Climbazole, Salicylic Acid");
+ if(g.sc.has("sensible")||g.sc.has("picor"))add("lavar","Fórmulas sin perfume para el cuero cabelludo","Las fragancias y la metilisotiazolinona son de los alérgenos más frecuentes en cosmética capilar.","Evita Parfum, Methylisothiazolinone; busca Panthenol, Allantoin, Bisabolol");
+ if(g.hard!=null&&g.hard>180||g.light)add("lavar",g.hard>180?"Quelante cada una o dos semanas":"Quelante una vez al mes",g.hard>180?`El agua de tu casa ronda ${fmt(g.hard)} mg/L. El calcio y el magnesio se fijan en la fibra y la vuelven rígida y opaca; un champú con quelantes los retira.`:"Los rubios, decolorados y canas captan metales y minerales con más facilidad y viran de tono.","Disodium EDTA, Tetrasodium Glutamate Diacetate, Sodium Phytate, Etidronic Acid");
+ /* acondicionar */
+ add("acond",g.fine?"Acondicionador ligero solo de medios a puntas":"Acondicionador en cada lavado",g.fine?"En pelo fino, las cremas ricas apelmazan. Busca acondicionadores con catiónicos y poco aceite.":"El acondicionador neutraliza la carga negativa que deja el champú, reduce la fricción y alisa la cutícula.",g.fine?"Behentrimonium Chloride, Cetrimonium Chloride, Polyquaternium-10":"Behentrimonium Methosulfate, Cetearyl Alcohol, Amodimethicone");
+ if(g.prot>.6&&g.hyd>.6)add("acond","Alterna mascarillas: una semana proteína, otra hidratación","Tu fibra necesita las dos cosas. Alternar evita la rigidez por exceso de proteína y la flacidez por exceso de hidratación.","Hydrolyzed Keratin, Hydrolyzed Wheat Protein / Glycerin, Panthenol, Butyrospermum Parkii Butter");
+ else if(g.prot>.6)add("acond","Mascarilla con proteína cada semana","Tu pelo se estira y no vuelve: le falta estructura. Las proteínas hidrolizadas de bajo peso molecular rellenan huecos del córtex y de la cutícula.","Hydrolyzed Keratin, Hydrolyzed Silk, Hydrolyzed Rice Protein, Bis-Aminopropyl Diglycol Dimaleate");
+ else if(g.hyd>.6)add("acond","Mascarilla hidratante y emoliente, sin proteína por ahora","Tu pelo se rompe o está rígido: necesita flexibilidad, no más estructura. Deja las proteínas unas semanas.","Glycerin, Panthenol, Cetearyl Alcohol, Butyrospermum Parkii Butter, Squalane");
+ else add("acond","Mascarilla cada una o dos semanas","Tu fibra está equilibrada. Mantenla con una mascarilla nutritiva de vez en cuando.");
+ if(g.porK==="alta")add("acond","Aceite de coco antes del lavado","El aceite de coco penetra en la fibra y reduce la pérdida de proteína durante el lavado. Aplícalo en largos 20 a 30 minutos antes del champú.","Cocos Nucifera Oil");
+ if(g.porK==="baja")add("acond","Calor suave con la mascarilla","Con porosidad baja el producto cuesta que entre. Aplica la mascarilla con el pelo húmedo y un gorro térmico o toalla caliente 10 minutos. Evita mantecas pesadas.");
+ /* peinado */
+ if(g.curl>=2)add("peinar",g.curl>=3?"Define el rizo en mojado y no lo toques al secar":"Realza la onda sin peso","Aplica el leave-in y el gel con el pelo empapado, arruga hacia arriba y deja secar al aire o con difusor. Cuando seque, rompe el «casco» del gel con las manos.",g.fine?"Polyquaternium-11, PVP, Hydroxyethylcellulose (geles ligeros)":"Polyquaternium-69, Glycerin, Aloe Barbadensis Leaf Juice, Guar Hydroxypropyltrimonium Chloride");
+ else add("peinar",goals.has("volumen")?"Volumen desde la raíz":"Secado con cepillo y protección","Seca la raíz primero, con el chorro de aire hacia abajo para alisar la cutícula y ganar brillo.",goals.has("volumen")?"Espumas con Polyquaternium-4 o PVP; evita aceites en raíz":"Cyclopentasiloxane, Dimethicone (protegen y aportan brillo)");
+ if(P.heat!=="nunca")add("peinar","Protector térmico siempre","El secado a alta temperatura daña más la fibra que dejarla secar al aire; a 15 cm y en movimiento, el secador es aceptable. Plancha por debajo de 185 °C en pelo teñido o fino.","Dimethicone, Amodimethicone, Polyquaternium-55, Hydrolyzed Wheat Protein");
+ add("peinar","Noche: funda o coletero de satén","Reduce la fricción y la rotura mientras duermes. En rizos, recoge en «piña» alta y floja.");
+ /* cuero */
+ if(g.sc.has("caida"))add("cuero","Caída aumentada: consulta con dermatología","Si notas más caída durante semanas, calvas o un afinamiento visible, conviene descartar causas médicas (hierro, tiroides, efluvio, alopecias). La cosmética no la trata.");
+ if(g.scalp==="seco")add("cuero","Sérum calmante en el cuero cabelludo","Un cuero seco y tirante agradece humectantes y calmantes ligeros aplicados en la raíz.","Niacinamide, Panthenol, Glycerin, Allantoin");
+ if(goals.has("cuero")&&g.scalp==="graso")add("cuero","Exfoliación química suave cada dos semanas","Un sérum o champú con ácido salicílico ayuda a retirar sebo oxidado y escamas.","Salicylic Acid 0,5 a 2 %");
+ /* color */
+ if(g.colored)add("color","Cuida el color","Lava con agua tibia, usa champú suave y añade un protector con filtros UV en verano. El cloro, el sol y el agua dura son los que más lo apagan.","Ethylhexyl Methoxycinnamate, Cinnamidopropyltrimonium Chloride, Tocopherol");
+ if(g.light)add("color","Matizador cada dos o tres lavados","El pigmento violeta neutraliza el amarillo del rubio y las canas. No abuses: deja un tono gris en pelo muy poroso.","CI 60730 o Basic Violet 2 en champús matizadores");
+ /* corte */
+ add("corte",g.dmg>=4.5?"Sanea cada 8 semanas":g.dmg>=2?"Sanea cada 10 a 12 semanas":"Corta cuando lo notes","Las puntas abiertas no se reparan: si no se cortan, la abertura sube por la fibra.");
+ /* listas */
+ const seek=new Set(),avoid=new Set();
+ if(g.prot>.6)["Hydrolyzed Keratin","Hydrolyzed Silk","Bis-Aminopropyl Diglycol Dimaleate"].forEach(x=>seek.add(x));
+ if(g.hyd>.6)["Glycerin","Panthenol","Squalane","Butyrospermum Parkii Butter"].forEach(x=>seek.add(x));
+ if(g.hard>180||g.light)["Disodium EDTA","Tetrasodium Glutamate Diacetate","Sodium Phytate"].forEach(x=>seek.add(x));
+ if(g.colored)["Ethylhexyl Methoxycinnamate","Tocopherol"].forEach(x=>seek.add(x));
+ if(g.fine){avoid.add("Mantecas en las primeras posiciones");avoid.add("Aceites pesados en la raíz")}
+ if(g.colored||g.curl>=3||g.sc.has("sensible"))avoid.add("Sodium Lauryl Sulfate como tensioactivo principal");
+ if(g.prot<.3)avoid.add("Proteínas hidrolizadas por unas semanas");
+ if(g.porK==="alta"||g.curl>=3)avoid.add("Alcohol Denat. en las primeras posiciones");
+ if(g.sc.has("sensible")||g.sc.has("picor"))avoid.add("Parfum y Methylisothiazolinone");
+ if(g.porK==="baja")avoid.add("Siliconas no solubles si solo lavas con champús muy suaves");
+ return{R,seek:[...seek],avoid:[...avoid]}}
+const SECH={lavar:"Lavado",acond:"Tratamiento",peinar:"Peinado y noche",cuero:"Cuero cabelludo",color:"Color",corte:"Corte"};
+function renderRutina(g){const{R,seek,avoid}=homePlan(g);
+ const secs=Object.keys(SECH).filter(k=>R.some(r=>r.sec===k));
+ $("#rutina").innerHTML=`<div id="rutina-anchor" style="scroll-margin-top:120px"></div>
+ <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:44px 0 0;border-top:1px solid var(--ink);padding-top:22px"><div style="max-width:820px"><span class="kick">Tu rutina en casa</span><h3 style="margin:0;font-size:clamp(22px,2.4vw,28px)">${esc(oneLine(g))}</h3></div><div class="actions" style="margin:0"><a class="btn dark" href="#viaje">Llévala de viaje</a><button class="btn ghost" type="button" id="copyHome">Copiar rutina</button></div></div>
+ <div class="routine">${secs.map(k=>`<article class="box rc"><h3>${SECH[k]}</h3><ul>${R.filter(r=>r.sec===k).map(i=>`<li><b>${esc(i.t)}</b><p>${esc(i.d)}</p>${i.inci?`<span class="inci">${esc(i.inci)}</span>`:""}</li>`).join("")}</ul></article>`).join("")}
+  <article class="box rc"><h3>En la etiqueta</h3><h4 style="margin:4px 0 8px;color:var(--ok)">Busca</h4><p class="mono" style="font-size:13px;text-align:left">${seek.length?seek.map(esc).join(" · "):"Fórmulas sencillas y equilibradas."}</p><h4 style="margin:14px 0 8px;color:var(--hi)">Limita</h4><ul style="gap:6px">${avoid.length?avoid.map(a=>`<li style="font-size:14.5px">${esc(a)}</li>`).join(""):"<li>Nada en especial para tu perfil.</li>"}</ul><p class="note" style="margin-top:14px">Compruébalo con el lector de etiquetas más abajo.</p></article>
+ </div>`;
+ lastHome={g,R,seek,avoid}}
+let lastHome=null;
+$("#rutina").addEventListener("click",async e=>{if(e.target.id!=="copyHome"||!lastHome)return;
+ const t=`Mi rutina Hebra\n${oneLine(lastHome.g)}\n\n`+lastHome.R.map(r=>"• "+r.t+(r.inci?" ("+r.inci+")":"")).join("\n")+"\n\nBusca: "+lastHome.seek.join(", ")+"\nLimita: "+lastHome.avoid.join(", ");
+ try{await navigator.clipboard.writeText(t);toast("Rutina copiada.")}catch(err){toast("Tu navegador no permite copiar desde aquí.")}});
+
+/* ================= BUSCADOR ================= */
+function attachSug(inp,ul,onPick,allowWorld){
+ let items=[],idx=-1,timer;
+ const close=()=>{ul.hidden=true;inp.setAttribute("aria-expanded","false")};
+ const show=()=>{ul.innerHTML=items.map((d,i)=>`<li role="option" id="${ul.id}-${i}" aria-selected="${i===idx}" data-i="${i}"><span>${esc(d.n)}</span><small>${esc(d.c)}${d.world?" · mundial":""}</small></li>`).join("");ul.hidden=!items.length;inp.setAttribute("aria-expanded",String(!!items.length))};
+ inp.addEventListener("input",()=>{const q=norm(inp.value.trim());idx=-1;
+  items=q?D.filter(d=>norm(d.n+" "+d.c).includes(q)).slice(0,8):[];show();
+  clearTimeout(timer);
+  if(allowWorld&&q.length>2&&items.length<3)timer=setTimeout(async()=>{try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(inp.value.trim())}&count=6&language=es`);const j=await r.json();
+   const w=(j.results||[]).map(g=>({id:"w"+g.id,n:g.name,c:[g.admin1,g.country].filter(Boolean).join(", "),lat:g.latitude,lon:g.longitude,elev:g.elevation,world:1}));
+   items=items.concat(w.filter(x=>!items.some(i=>i.n===x.n))).slice(0,8);show()}catch(e){}},350)});
+ inp.addEventListener("keydown",e=>{if(ul.hidden)return;if(e.key==="ArrowDown"){idx=Math.min(items.length-1,idx+1);show();e.preventDefault()}else if(e.key==="ArrowUp"){idx=Math.max(0,idx-1);show();e.preventDefault()}else if(e.key==="Enter"&&idx>=0){e.preventDefault();pick(items[idx])}else if(e.key==="Escape")close()});
+ ul.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();pick(items[+li.dataset.i])}});
+ inp.addEventListener("blur",()=>setTimeout(close,150));
+ function pick(d){inp.value=d.n;close();onPick(d)}
+}
+
+/* ================= VIAJE ================= */
+const ACTS=[["playa","Playa y mar"],["pisc","Piscina"],["sol","Mucho sol"],["nieve","Montaña o nieve"],["deporte","Deporte, sudor"],["vuelo","Vuelo de más de 4 h"],["ciudad","Ciudad"]];
+let A=new Set(store.get("acts",["playa","sol","vuelo"]));
+function renderActs(){$("#acts").innerHTML=ACTS.map(([k,l])=>`<button type="button" class="chip" data-a="${k}" aria-pressed="${A.has(k)}">${l}</button>`).join("")}
+$("#acts").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.a;A.has(k)?A.delete(k):A.add(k);b.setAttribute("aria-pressed",A.has(k));store.set("acts",[...A]);update()});
+const T={dest:null,from:null,to:null};
+const liveCache={};
+function iso(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function pd(s){const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
+async function fetchWorld(d){
+ if(liveCache[d.id])return liveCache[d.id];
+ const V="temperature_2m_mean,temperature_2m_max,temperature_2m_min,dew_point_2m_mean,relative_humidity_2m_mean,precipitation_sum,wind_speed_10m_max";
+ const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${d.lat}&longitude=${d.lon}&start_date=2023-01-01&end_date=2024-12-31&daily=${V}&timezone=GMT`);
+ const j=await r.json();if(j.error)throw new Error(j.reason);
+ const m=Array.from({length:12},()=>({t:[],tx:[],tn:[],td:[],rh:[],p:0,w:[]}));const dd=j.daily;
+ dd.time.forEach((ti,n)=>{const o=m[+ti.slice(5,7)-1];[["t","temperature_2m_mean"],["tx","temperature_2m_max"],["tn","temperature_2m_min"],["td","dew_point_2m_mean"],["rh","relative_humidity_2m_mean"],["w","wind_speed_10m_max"]].forEach(([k,v])=>{if(dd[v][n]!=null)o[k].push(dd[v][n])});if(dd.precipitation_sum[n]!=null)o.p+=dd.precipitation_sum[n]});
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+ const c={e:j.elevation,t:m.map(o=>av(o.t)),tx:m.map(o=>av(o.tx)),tn:m.map(o=>av(o.tn)),td:m.map(o=>av(o.td)),rh:m.map(o=>av(o.rh)),p:m.map(o=>o.p/2),w:m.map(o=>av(o.w))};
+ liveCache[d.id]=c;return c}
+async function fetchForecast(d,from,to){
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${d.lat}&longitude=${d.lon}&hourly=dew_point_2m,relative_humidity_2m&daily=temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_sum,wind_speed_10m_max&forecast_days=16&timezone=auto`);
+ const j=await r.json();if(j.error)throw new Error(j.reason);
+ const f=iso(from),t=iso(to);
+ const di=j.daily.time.map((x,i)=>[x,i]).filter(([x])=>x>=f&&x<=t).map(a=>a[1]);if(!di.length)return null;
+ const hi=j.hourly.time.map((x,i)=>[x.slice(0,10),i]).filter(([x])=>x>=f&&x<=t).map(a=>a[1]);
+ const av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ return{tx:Math.max(...di.map(i=>j.daily.temperature_2m_max[i])),tn:Math.min(...di.map(i=>j.daily.temperature_2m_min[i])),uv:Math.max(...di.map(i=>j.daily.uv_index_max[i])),p:di.reduce((s,i)=>s+(j.daily.precipitation_sum[i]||0),0),w:av(di.map(i=>j.daily.wind_speed_10m_max[i])),td:av(hi.map(i=>j.hourly.dew_point_2m[i])),rh:av(hi.map(i=>j.hourly.relative_humidity_2m[i])),days:di.length}}
+function nearestH(d){let best=null,bd=1e9;D.forEach(x=>{const k=dist(d.lat,d.lon,x.lat,x.lon);if(k<bd){bd=k;best=x}});return bd<60?{h:best.h,via:best}:{h:null,via:null}}
+function monthsOf(a,b){const out=[];const d=new Date(a.getFullYear(),a.getMonth(),1);while(d<=b&&out.length<12){out.push(d.getMonth());d.setMonth(d.getMonth()+1)}return out.length?out:[a.getMonth()]}
+function agg(c,ms,lat){const av=k=>ms.reduce((s,m)=>s+c[k][m],0)/ms.length;
+ return{t:av("t"),tx:Math.max(...ms.map(m=>c.tx[m])),tn:Math.min(...ms.map(m=>c.tn[m])),td:av("td"),rh:av("rh"),p:av("p"),w:av("w"),uv:Math.round(Math.max(...ms.map(m=>uvClear(lat,m,c.e))))}}
+function prof(){const g=diag();return{curly:g.curl>=3,wavy:g.curl>=2,fine:g.fine,hiP:g.porK==="alta",loP:g.porK==="baja",deco:g.h.has("deco")||g.h.has("mechas"),color:g.colored,grey:g.h.has("canas"),light:g.light,g}}
+function risks(x,h,acts){const p=prof();
+ const fr=cl((x.td-12)/10)*(1+.25*p.wavy+.2*p.curly+.3*p.hiP-.15*p.loP+.15*p.deco)*.8;
+ const dr=cl(cl((6-x.td)/14)+.3*cl((x.w-25)/40)+.25*cl((x.tx-32)/10)+(acts.has("vuelo")?.12:0)+(acts.has("nieve")?.15:0))*(1+.3*p.hiP+.2*p.curly+.2*p.deco)*.85;
+ const mi=h==null?.45:cl((h-60)/300)*(1+.35*p.deco+.2*p.color+.2*p.grey+.2*p.curly+.15*p.hiP)*.9;
+ const uv=cl(x.uv/12)*(1+.3*(p.deco||p.color)+.15*p.grey+.1*p.fine+(acts.has("playa")||acts.has("nieve")||acts.has("sol")?.15:0))*.85;
+ const sa=((acts.has("playa")?.55:0)+(acts.has("pisc")?.45:0))*(1+.3*p.deco+.2*p.hiP);
+ const se=cl((x.t-21)/8)*cl((x.rh-50)/30)+(acts.has("deporte")?.2:0)+(P.oil==="1"?.15:0);
+ return{fr:cl(fr),dr:cl(dr),mi:cl(mi),uv:cl(uv),sa:cl(sa),se:cl(se)}}
+const lvl=v=>v<.34?["bajo","var(--ok)"]:v<.67?["medio","var(--mid)"]:["alto","var(--hi)"];
+function spf(uv){const ph=+P.photo;if(uv>=8)return ph>=5?30:50;if(uv>=6)return ph<=2?50:30;if(uv>=3)return ph<=3?30:15;return ph<=2?30:15}
+function plan(x,h,R,acts,home){const p=prof(),L={antes:[],dia:[],agua:[],piel:[],vuelta:[]};
+ const add=(s,t,d,inci)=>L[s].push({t,d,inci});
+ const hd=home&&home.h!=null&&h!=null?h-home.h:null;
+ if(R.mi>.45||p.light)add("antes","Champú quelante una semana antes","Llega con la fibra limpia de minerales: sin cal ni restos que luego reaccionen con un agua distinta.","Disodium EDTA, Tetrasodium Glutamate Diacetate, Sodium Phytate");
+ if(R.uv>.5&&p.color)add("antes","No retoques el color justo antes","Mejor 10 a 14 días antes y no la víspera: el colorante recién depositado es el que más se pierde con sol y cloro.");
+ if(p.deco&&R.sa>.3)add("antes","Reconstrucción la semana previa","Un decolorado poroso absorbe más sal, cloro y cobre. Rellenar la fibra antes reduce lo que capta.","Hydrolyzed Keratin, Hydrolyzed Wheat Protein, Bis-Aminopropyl Diglycol Dimaleate");
+ if(acts.has("vuelo"))add("antes","Prepara el pelo para el avión","Trenza floja o moño bajo con coletero de seda: la cabina ronda el 10 a 20 % de humedad y el reposacabezas roza durante horas.");
+ if(R.fr>.5)add("dia","Sella con un formador de película",`Con un punto de rocío medio de ${fmt(x.td)} °C el aire empuja agua dentro de la fibra. Necesitas una barrera ligera, no más hidratación.`,"Polyquaternium-11 o -69, VP/VA Copolymer, Amodimethicone, Dimethicone");
+ if(R.fr>.5&&p.wavy)add("dia","Baja la glicerina del leave-in","Si la glicerina aparece entre los tres primeros ingredientes de tu crema de peinado, guárdala para casa.","Glycerin lejos del principio de la lista");
+ if(x.td<2)add("dia","Humectantes sí, pero sellados",`Con ${fmt(x.td)} °C de punto de rocío el aire roba agua. Usa humectantes de alto peso molecular y cierra con un emoliente.`,"Sodium Hyaluronate, Hydrolyzed Proteins + Butyrospermum Parkii Butter, Squalane");
+ else if(x.td<10&&R.dr>.3)add("dia","Hidrata en capas","Leave-in acondicionador y unas gotas de aceite en medios y puntas: el clima es seco y la fibra pierde agua.","Behentrimonium Methosulfate, Cetearyl Alcohol, Caprylic/Capric Triglyceride");
+ if(x.td>=10&&x.td<15)add("dia","Estás en la zona ideal","Punto de rocío entre 10 y 15 °C: tu rutina de casa funcionará casi igual. Aprovecha para lucir el pelo al natural.");
+ if(R.uv>.45)add("dia","Protege del sol también el pelo",`UV máximo esperado: ${fmt(x.uv)}. Sombrero de ala ancha (es lo que más protege) y un leave-in con filtros para la fibra.`,"Ethylhexyl Methoxycinnamate, Cinnamidopropyltrimonium Chloride, Benzophenone-4, Tocopherol");
+ if(R.uv>.45)add("dia","Protege la raya y las entradas",`El cuero cabelludo se quema donde se ve la piel. Bruma o stick con SPF ${spf(x.uv)}.`);
+ if(R.se>.4||P.oil==="1")add("dia","Lava el cuero cabelludo más a menudo y con suavidad","Calor y humedad disparan sudor y sebo. Un champú suave con más frecuencia es mejor que uno potente de vez en cuando.","Sodium Cocoyl Isethionate, Coco-Glucoside, Decyl Glucoside");
+ if((P.sc||[]).includes("caspa")&&(R.se>.3||x.t>24))add("dia","Activo anticaspa a mano","La Malassezia prospera con calor y sebo. Alterna tu champú con uno anticaspa dos veces por semana.","Piroctone Olamine, Climbazole, Salicylic Acid");
+ if(hd!=null&&hd>120)add("dia","Vas a un agua mucho más dura que la tuya",`Unos ${fmt(hd)} mg/L más que en ${esc(home.n)}. Notarás menos espuma y el pelo más áspero: un acondicionador ácido en el último aclarado ayuda.`,"Citric Acid, Lactic Acid, acondicionadores de pH 3,5 a 4,5");
+ if(hd!=null&&hd<-120)add("dia","Vas a un agua mucho más blanda","El aclarado parecerá eterno y resbaladizo: es normal. Usa menos champú y acondicionador que en casa o el pelo quedará pesado.");
+ if(h!=null&&h>180&&hd==null)add("dia","Agua muy dura en destino","Último aclarado con agua embotellada si tienes el pelo rubio o con canas, y acondicionador ácido para cerrar la cutícula.","Citric Acid, Gluconolactone");
+ if(h==null)add("dia","Mide el agua al llegar","No hay dato fiable de dureza. Unas tiras reactivas en la ducha te dicen en diez segundos si necesitas el quelante.");
+ if(acts.has("nieve"))add("dia","Gorro con forro de satén","Frío, viento y lana rompen y encrespan. El satén reduce la fricción y el reflejo de la nieve multiplica el UV.");
+ if(acts.has("playa")||acts.has("pisc")){
+  add("agua","Moja el pelo con agua dulce antes del baño","Una fibra ya saturada de agua dulce absorbe menos sal, cloro y cobre. Si añades un leave-in o aceite, mejor.","Cocos Nucifera Oil, Simmondsia Chinensis Seed Oil, Cetrimonium Chloride");
+  add("agua","Recógelo","Trenza o moño bajo: menos enredos y menos rotura por fricción con arena y viento.");
+  add("agua","Aclara con agua dulce en cuanto puedas","No lo dejes secar con sal o cloro. Aclarado y acondicionador lo antes posible.");}
+ if(acts.has("pisc"))add("agua",p.light?"Quelante tras la piscina (imprescindible en rubios)":"Quelante una vez por semana",p.light?"El verde no es el cloro, es el cobre de los algicidas, y el pelo dañado capta hasta tres veces más.":"Retira el cobre y el cloro acumulados antes de que se oxiden en la fibra.","Disodium EDTA, Tetrasodium EDTA, Sodium Phytate");
+ if(acts.has("playa"))add("agua","Mascarilla dos veces por semana","La sal deshidrata por ósmosis. Una mascarilla con aceites y catiónicos devuelve el lípido y suaviza la cutícula.","Behentrimonium Chloride, Butyrospermum Parkii Butter, Argania Spinosa Kernel Oil");
+ const sk=P.skin,f=new Set(P.skf||[]);
+ add("piel",`Fotoprotector SPF ${spf(x.uv)} cada día`,`Con UV ${fmt(x.uv)} y fototipo ${["I","II","III","IV","V","VI"][+P.photo-1]}. Reaplica cada dos horas al aire libre y siempre tras el baño.`,f.has("acne")||sk==="grasa"?"Fluidos o geles no comedogénicos; Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine":sk==="sensible"?"Filtros minerales (Zinc Oxide, Titanium Dioxide) sin perfume":null);
+ if(x.td>=18)add("piel","Aligera texturas","Con tanta humedad, crema en gel por la mañana; la piel no necesita oclusivos.","Niacinamide, Glycerin, Sodium Hyaluronate en base gel");
+ if(x.td<5||acts.has("vuelo")||acts.has("nieve"))add("piel","Refuerza la barrera","Aire seco: crema con lípidos de la barrera por la noche y bálsamo en labios.","Ceramide NP, Cholesterol, Phytosphingosine, Squalane");
+ if(h!=null&&h>180&&(sk==="sensible"||sk==="seca"))add("piel","Ojo con el agua dura y tu piel","El agua dura deja más residuo de tensioactivo y aumenta la pérdida de agua. Limpiador sin jabón, aclarado corto e hidrata en los tres minutos siguientes.","Sodium Cocoyl Isethionate; evita Sodium Lauryl Sulfate");
+ if(f.has("manchas")&&x.uv>=6)add("piel","Las manchas se activan con el sol","Fotoprotector con color (protege también de la luz visible) y antioxidante por la mañana.","Iron Oxides, Ascorbic Acid o Tocopherol");
+ if(f.has("rosa")&&(x.tx>30||x.uv>=8))add("piel","Rojeces: calor y sol son disparadores","Sombra en las horas centrales y nada de exfoliantes durante el viaje.","Azelaic Acid, Centella Asiatica Extract");
+ if(R.mi>.4||R.sa>.3)add("vuelta","Quelante y reconstrucción al volver","Retira la cal, la sal o el cobre acumulados y repón la fibra.","EDTA o GLDA + Hydrolyzed Keratin");
+ if(R.uv>.5&&p.color)add("vuelta","Matiza o refresca el color","El sol habrá virado el tono. Un matizador o un baño de color devuelve el reflejo sin más química.");
+ add("vuelta","Sanea las puntas si hace falta","Si se notan rugosas y se enredan, un corte pequeño evita que la rotura suba.");
+ const kit=[["Champú suave",1],["Acondicionador",1],["Leave-in "+(R.fr>.5?"anti-humedad":"hidratante"),1],["Champú quelante en tamaño viaje",R.mi>.45||acts.has("pisc")||p.light],["Aceite ligero para puntas",R.dr>.3||acts.has("playa")],["Protector capilar con filtros UV",R.uv>.45],["Sombrero o gorra",R.uv>.45],["SPF "+spf(x.uv)+" facial",1],["SPF corporal resistente al agua",acts.has("playa")||acts.has("pisc")],["Bálsamo labial con SPF",x.uv>=6||x.td<5],["Coletero de seda o satén",1],["Peine de púas anchas",p.wavy||acts.has("playa")],["Tiras reactivas de dureza",h==null||p.light],["Crema barrera de noche",x.td<5||acts.has("vuelo")],["Champú anticaspa",(P.sc||[]).includes("caspa")],["Mascarilla en monodosis",acts.has("playa")||R.dr>.4]];
+ L.neceser=kit.filter(k=>k[1]).map(k=>k[0]);
+ return L}
+const SECT=[["antes","Antes de salir"],["dia","En destino"],["agua","Playa y piscina"],["piel","Tu piel"],["vuelta","Al volver"]];
+let last=null;
+async function update(){
+ const d=T.dest;if(!d)return;
+ const from=T.from,to=T.to;const ms=monthsOf(from,to);
+ let c=CLIM[d.id],live=null,hv=d.h,via=null;
+ if(!c){try{c=await fetchWorld(d)}catch(e){}}
+ if(!c){$("#result").innerHTML=`<div class="res-empty">No he podido descargar el clima de ${esc(d.n)}. Elige uno de los 93 destinos del atlas.</div>`;return}
+ if(d.world){const nh=nearestH(d);hv=nh.h;via=nh.via}
+ let x=agg(c,ms,d.lat);
+ const days=(from-new Date().setHours(0,0,0,0))/864e5;
+ if(days>=-1&&days<15){try{live=await fetchForecast(d,from,to);if(live)x=Object.assign({},x,{tx:live.tx,tn:live.tn,uv:Math.round(live.uv),td:live.td,rh:live.rh,w:live.w})}catch(e){}}
+ const home=byId[P.home]||null;const hx=home&&CLIM[home.id]?agg(CLIM[home.id],ms,home.lat):null;
+ const R=risks(x,hv,A),L=plan(x,hv,R,A,home);
+ const nights=Math.max(1,Math.round((to-from)/864e5));
+ const hzz=hz(hv);
+ const rr=[["fr","Encrespamiento"],["dr","Deshidratación"],["mi","Cal y minerales"],["uv","Daño solar"],["sa","Sal y cloro"],["se","Sudor y sebo"]];
+ const worst=Math.max(R.fr,R.dr,R.mi,R.uv,R.se);
+ const score=Math.round(100-(.55*worst+.45*(R.fr*.22+R.dr*.2+R.mi*.2+R.uv*.22+R.sa*.08+R.se*.08))*100);
+ const p0=new Set();const cal=MES.map((m,i)=>{const xi=agg(c,[i],d.lat);const ri=risks(xi,hv,p0);const s=100-(.55*Math.max(ri.fr,ri.dr,ri.uv,ri.se)+.45*(ri.fr*.3+ri.dr*.3+ri.uv*.25+ri.se*.15))*100;
+  const col=s>=75?"#bfe7c9":s>=60?"#e5ecb8":s>=45?"#f6d49a":"#f5a98f";return{m,i,s,col,td:xi.td}});
+ const best=[...cal].sort((a,b)=>b.s-a.s).slice(0,3).sort((a,b)=>a.i-b.i).map(o=>MESL[o.i]);
+ let cmp="";
+ if(home&&hx&&home.id!==d.id){const dTd=x.td-hx.td,dUv=x.uv-hx.uv;
+  cmp=`<p><b>Aire.</b> ${Math.abs(dTd)<1.5?"Muy parecido al de casa.":dTd>0?`Unos ${fmt(dTd)} °C más de punto de rocío que en ${esc(home.n)}: más humedad y más encrespamiento potencial.`:`Unos ${fmt(-dTd)} °C menos de punto de rocío que en ${esc(home.n)}: aire más seco.`}</p>
+  <p><b>Agua.</b> ${hv==null||home.h==null?"No hay datos suficientes para comparar.":Math.abs(hv-home.h)<60?"Dureza similar a la de casa.":hv>home.h?`Pasas de ${fmt(home.h)} a unos ${fmt(hv)} mg/L: mucho más calcárea.`:`Pasas de ${fmt(home.h)} a unos ${fmt(hv)} mg/L: mucho más blanda.`}</p>
+  <p><b>Sol.</b> ${Math.abs(dUv)<1.5?"Intensidad UV parecida.":dUv>0?`Índice UV ${fmt(dUv)} puntos más alto que en casa esas fechas.`:`Índice UV ${fmt(-dUv)} puntos más bajo que en casa.`}</p>`}
+ else cmp=`<p class="note">Indica tu ciudad en el diagnóstico (paso 8) para comparar el agua y el aire de casa con los del destino.</p>`;
+ const sec=SECT.filter(([k])=>L[k].length).map(([k,t])=>`<article class="box rc"><h3>${t}</h3><ul>${L[k].map(i=>`<li><b>${i.t}</b><p>${i.d}</p>${i.inci?`<span class="inci">${esc(i.inci)}</span>`:""}</li>`).join("")}</ul></article>`).join("");
+ const kitKey="kit."+d.id;const kitDone=new Set(store.get(kitKey,[]));
+ $("#result").innerHTML=`
+ <div class="pass">
+  <div class="main">
+   <div class="route-line"><span class="from">${home?esc(home.n):"Tu casa"}</span><svg viewBox="0 0 60 20" aria-hidden="true"><path d="M2 14C18 2 40 2 54 10" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="3 4"/><path d="M50 5l7 6-9 2" fill="var(--coral)"/></svg><span class="city">${esc(d.n)}</span></div>
+   <div class="badges"><span class="badge">${esc(d.c)}</span><span class="badge">${from.toLocaleDateString("es-ES",{day:"numeric",month:"short"})} · ${to.toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</span><span class="badge">${nights} noche${nights>1?"s":""}</span>${live?`<span class="badge live">Previsión real de ${live.days} días</span>`:`<span class="badge">Clima típico de ${ms.map(m=>MESL[m]).join(" y ")}</span>`}</div>
+   <div class="metrics">
+    <div class="m"><div class="k">Punto de rocío</div><div class="v">${fmt(x.td)} <small>°C</small></div><div class="x">${tdz(x.td)}</div></div>
+    <div class="m"><div class="k">Temperatura</div><div class="v">${fmt(x.tn)} a ${fmt(x.tx)} <small>°C</small></div><div class="x">humedad relativa ${fmt(x.rh)} %</div></div>
+    <div class="m"><div class="k">UV máximo</div><div class="v">${fmt(x.uv)}</div><div class="x">${x.uv>=11?"extremo":x.uv>=8?"muy alto":x.uv>=6?"alto":x.uv>=3?"moderado":"bajo"}${c.e>1500?` · ${fmt(c.e)} m de altitud`:""}</div></div>
+    <div class="m"><div class="k">Dureza del agua</div><div class="v">${hv==null?"?":fmt(hv)} <small>${hv==null?"":"mg/L"}</small></div><div class="x"><span class="dot" style="background:${hzz.c}"></span>${hzz.k}${via&&via.id!==d.id?` · ref. ${esc(via.n)}`:""}</div></div>
+    <div class="m"><div class="k">Lluvia</div><div class="v">${fmt(live?live.p:x.p)} <small>mm${live?"":"/mes"}</small></div><div class="x">${(live?live.p/live.days:x.p/30)>3?"lleva paraguas o capucha":"poco probable"}</div></div>
+    <div class="m"><div class="k">Viento máximo medio</div><div class="v">${fmt(x.w)} <small>km/h</small></div><div class="x">${x.w>30?"enredos asegurados: recógelo":x.w>22?"notable: mejor recogido":"tranquilo"}</div></div>
+   </div>
+   <div class="risks" aria-label="Riesgos para tu pelo">${rr.map(([k,l])=>{const v=R[k],[t,co]=lvl(v);return`<div class="risk"><span>${l}</span><div class="bar"><i style="width:${Math.max(4,v*100)}%;background:${co}"></i></div><span style="color:${co}">${t}</span></div>`}).join("")}</div>
+  </div>
+  <div class="stub"><div><small>Índice Hebra</small><b>${score}</b><small>de 100 para tu pelo en estas fechas</small></div><div><small>Mejores meses para tu pelo</small><div style="font-weight:600">${best.join(", ")}</div></div><div><small>${esc(d.nt)}</small></div></div>
+ </div>
+ <div class="grid2">
+  <div class="box panel"><h3>Calendario capilar de ${esc(d.n)}</h3><p class="note">Lo cómodo que es cada mes para tu pelo, sin contar playa ni piscina. Debajo, el punto de rocío medio.</p>
+   <div class="cal">${cal.map(o=>`<div style="background:${o.col}" class="${ms.includes(o.i)?"sel":""}" title="${MESL[o.i]}: ${Math.round(o.s)}/100"><b>${o.m}</b>${fmt(o.td)}°</div>`).join("")}</div>
+   <div class="legend"><span><i style="background:#bfe7c9"></i>ideal</span><span><i style="background:#e5ecb8"></i>bueno</span><span><i style="background:#f6d49a"></i>exigente</span><span><i style="background:#f5a98f"></i>difícil</span><span><i style="background:transparent;outline:2px solid var(--coral)"></i>tu viaje</span></div></div>
+  <div class="box panel cmp"><h3>${home&&home.id!==d.id?`${esc(home.n)} frente a ${esc(d.n)}`:"Casa frente a destino"}</h3>${cmp}</div>
+ </div>
+ <div class="routine">${sec}
+  <article class="box rc"><h3>Tu neceser</h3><div class="kit">${L.neceser.map(k=>`<label><input type="checkbox" data-kit="${esc(k)}" ${kitDone.has(k)?"checked":""}><span>${esc(k)}</span></label>`).join("")}</div><p class="note" style="margin-top:10px">En cabina, envases de 100 ml como máximo.</p></article>
+ </div>
+ <div class="actions"><button class="btn" type="button" id="copyBtn">Copiar mi parte</button><button class="btn ghost" type="button" id="cardBtn" ${window.self!==window.top?"hidden":""}>Descargar tarjeta para redes</button></div>
+ <p class="note">Clima: ${live?"previsión Open-Meteo para tus fechas":"media 2022 a 2024 (ERA5)"}. UV: ${live?"previsión":"máximo teórico con cielo despejado"}. Dureza: valor orientativo de la red municipal.</p>`;
+ $("#resLead").textContent=`${d.n}, ${ms.map(m=>MESL[m]).join(" y ")}: punto de rocío ${fmt(x.td)} °C (${tdz(x.td)}), UV ${fmt(x.uv)} y agua ${hzz.k.toLowerCase()}.`;
+ last={d,x,R,L,score,hv,ms,home};
+ renderInci();
+}
+$("#result").addEventListener("change",e=>{const i=e.target.closest("[data-kit]");if(!i||!last)return;const k="kit."+last.d.id;const s=new Set(store.get(k,[]));i.checked?s.add(i.dataset.kit):s.delete(i.dataset.kit);store.set(k,[...s])});
+$("#result").addEventListener("click",async e=>{if(!last)return;
+ if(e.target.id==="copyBtn"){const {d,x,L,score,hv}=last;
+  const txt=`Mi parte capilar Hebra · ${d.n}\nÍndice Hebra: ${score}/100\nPunto de rocío ${fmt(x.td)} °C · UV ${fmt(x.uv)} · Agua ${hv==null?"sin dato":fmt(hv)+" mg/L"}\n\n`+SECT.filter(([k])=>L[k].length).map(([k,t])=>t+":\n"+L[k].map(i=>"• "+i.t).join("\n")).join("\n\n")+"\n\nNeceser: "+L.neceser.join(", ");
+  try{await navigator.clipboard.writeText(txt);toast("Parte copiado.")}catch(err){toast("Tu navegador no permite copiar desde aquí.")}}
+ if(e.target.id==="cardBtn")drawCard()});
+function drawCard(){const {d,x,score,hv,ms}=last;const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const g=cv.getContext("2d");
+ g.fillStyle="#0c4a55";g.fillRect(0,0,1080,1350);g.fillStyle="#ff6a4d";g.beginPath();g.arc(880,220,150,0,7);g.fill();
+ g.strokeStyle="#e6ad7b";g.lineWidth=10;g.lineCap="round";g.beginPath();g.moveTo(80,1150);g.bezierCurveTo(300,850,350,600,560,520);g.bezierCurveTo(760,440,820,330,880,220);g.stroke();
+ g.fillStyle="#fff";g.font="700 64px Fraunces, Georgia";g.fillText("hebra",80,130);
+ g.font="600 100px Raleway, Arial";g.fillText(d.n.length>14?d.n.slice(0,14)+"…":d.n,80,420);
+ g.font="400 40px Geologica, Arial";g.fillStyle="#c5dedd";g.fillText(ms.map(m=>MESL[m]).join(" y "),80,480);
+ g.fillStyle="#fff";g.font="600 220px Raleway, Arial";g.fillText(String(score),80,760);g.font="400 40px Geologica, Arial";g.fillText("Índice Hebra para mi pelo",86,820);
+ [["Punto de rocío",fmt(x.td)+" °C"],["UV máximo",fmt(x.uv)],["Dureza del agua",hv==null?"sin dato":fmt(hv)+" mg/L"]].forEach((r,i)=>{g.fillStyle="#c5dedd";g.font="400 38px Geologica, Arial";g.fillText(r[0],560,960+i*90);g.fillStyle="#fff";g.font="600 46px Raleway, Arial";g.fillText(r[1],560,1005+i*90)});
+ cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hebra-"+d.id+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})}
+
+/* ================= LECTOR INCI ================= */
+const CAT={
+ sulf:["Tensioactivo fuerte","#f5a98f"],surf:["Tensioactivo suave","#f6d49a"],sil:["Silicona no soluble","#cfd8f5"],silw:["Silicona soluble o volátil","#dfe6fb"],cat:["Acondicionador catiónico","#bfe7e4"],film:["Formador de película","#c9e6d0"],fat:["Alcohol graso","#ece3d0"],alc:["Alcohol secante","#ffc9bb"],hum:["Humectante","#d6ecf7"],oilp:["Aceite que penetra","#f2d5b8"],oil:["Aceite o emoliente","#f6e4cf"],prot:["Proteína o aminoácido","#e5d5f0"],bond:["Reparador de enlaces","#d9c8ee"],chel:["Quelante","#c5ead9"],acid:["Ajuste de pH ácido","#e4f0c4"],uv:["Filtro UV","#ffe2a8"],anti:["Antioxidante","#f0e6b8"],dand:["Anticaspa o queratolítico","#d4e9c1"],pres:["Conservante","#e3e3e3"],irr:["Conservante sensibilizante","#ffb9a8"],frag:["Perfume o alérgeno","#f8d4e3"],thick:["Espesante o textura","#ececec"],act:["Activo calmante o cuidado","#d2efe8"],col:["Colorante","#e8dff5"],base:["Base","#f1f1f1"]};
+const ING=[
+ ["sulf","sodium lauryl sulfate","ammonium lauryl sulfate","tea-lauryl sulfate","sodium laureth sulfate","ammonium laureth sulfate","sodium c14-16 olefin sulfonate","sodium coco-sulfate","sodium myreth sulfate"],
+ ["surf","cocamidopropyl betaine","sodium cocoyl isethionate","sodium lauroyl methyl isethionate","sodium methyl cocoyl taurate","disodium laureth sulfosuccinate","coco-glucoside","decyl glucoside","lauryl glucoside","sodium cocoamphoacetate","disodium cocoamphodiacetate","sodium lauroyl sarcosinate","sodium cocoyl glutamate","sodium lauroyl glutamate","sodium cocoyl glycinate","cocamide mea","cocamide dea","sodium lauroyl lactylate","lauramidopropyl betaine","coco-betaine","polyglyceryl-4 caprate","sodium lauryl sulfoacetate"],
+ ["sil","dimethicone","amodimethicone","dimethiconol","phenyl trimethicone","trimethylsilylamodimethicone","bis-aminopropyl dimethicone","cetyl dimethicone","stearyl dimethicone","aminopropyl dimethicone"],
+ ["silw","cyclopentasiloxane","cyclomethicone","cyclohexasiloxane","peg-12 dimethicone","peg-8 dimethicone","peg/ppg-18/18 dimethicone","bis-peg-18 methyl ether dimethyl silane","dimethicone copolyol","peg-7 amodimethicone","lauryl peg/ppg-18/18 methicone"],
+ ["cat","behentrimonium chloride","behentrimonium methosulfate","cetrimonium chloride","cetrimonium bromide","steartrimonium chloride","stearamidopropyl dimethylamine","brassicamidopropyl dimethylamine","behenamidopropyl dimethylamine","polyquaternium-10","polyquaternium-7","polyquaternium-6","polyquaternium-37","polyquaternium-22","guar hydroxypropyltrimonium chloride","hydroxypropyl guar hydroxypropyltrimonium chloride","quaternium-80","dicetyldimonium chloride","distearoylethyl hydroxyethylmonium methosulfate","hydroxyethyl cetearamidopropyldimonium chloride"],
+ ["film","polyquaternium-11","polyquaternium-69","polyquaternium-4","polyquaternium-55","polyquaternium-59","pvp","vp/va copolymer","pvp/va copolymer","acrylates copolymer","vp/dmapa acrylates copolymer","polyquaternium-46","polyquaternium-68","polyquaternium-28"],
+ ["fat","cetearyl alcohol","cetyl alcohol","stearyl alcohol","behenyl alcohol","myristyl alcohol","lauryl alcohol","cetearyl glucoside"],
+ ["alc","alcohol denat.","alcohol denat","alcohol","isopropyl alcohol","sd alcohol 40","ethanol"],
+ ["hum","glycerin","propylene glycol","butylene glycol","propanediol","panthenol","dexpanthenol","sodium pca","sodium lactate","sorbitol","honey","mel","aloe barbadensis leaf juice","aloe barbadensis leaf extract","sodium hyaluronate","hyaluronic acid","urea","hydroxyethyl urea","glycereth-26","inositol","betaine","pentylene glycol","hexylene glycol","trehalose","polyglycerin-3","caprylyl glycol","glyceryl glucoside","agave tequilana leaf extract"],
+ ["oilp","cocos nucifera oil","cocos nucifera (coconut) oil","orbignya oleifera seed oil","persea gratissima oil","babassu oil"],
+ ["oil","argania spinosa kernel oil","simmondsia chinensis seed oil","prunus amygdalus dulcis oil","ricinus communis seed oil","helianthus annuus seed oil","olea europaea fruit oil","butyrospermum parkii butter","theobroma cacao seed butter","squalane","caprylic/capric triglyceride","isopropyl myristate","isopropyl palmitate","coco-caprylate/caprate","coco-caprylate","paraffinum liquidum","mineral oil","petrolatum","camellia oleifera seed oil","rosa canina fruit oil","macadamia ternifolia seed oil","vitis vinifera seed oil","moringa oleifera seed oil","c12-15 alkyl benzoate","dicaprylyl carbonate","hydrogenated castor oil","cera alba","beeswax","lanolin","isoamyl laurate","undecane","tridecane","hemisqualane","glyceryl stearate","peg-100 stearate","ceramide np","cholesterol","phytosphingosine","mangifera indica seed butter","astrocaryum murumuru seed butter"],
+ ["prot","hydrolyzed keratin","hydrolyzed wheat protein","hydrolyzed silk","silk amino acids","hydrolyzed rice protein","hydrolyzed collagen","hydrolyzed soy protein","hydrolyzed quinoa","hydrolyzed oat protein","hydrolyzed pea protein","hydrolyzed vegetable protein","arginine","serine","glycine","alanine","cysteine","lysine","proline","glutamic acid","keratin","hydrolyzed corn protein","hydrolyzed sweet almond protein"],
+ ["bond","bis-aminopropyl diglycol dimaleate","maleic acid","succinic acid"],
+ ["chel","disodium edta","tetrasodium edta","trisodium ethylenediamine disuccinate","tetrasodium glutamate diacetate","sodium phytate","phytic acid","etidronic acid","sodium gluconate","pentasodium pentetate","trisodium dicarboxymethyl alaninate","edta","tetrasodium etidronate"],
+ ["acid","citric acid","lactic acid","gluconolactone","malic acid","glycolic acid","tartaric acid","acetic acid"],
+ ["uv","ethylhexyl methoxycinnamate","benzophenone-4","benzophenone-3","butyl methoxydibenzoylmethane","octocrylene","cinnamidopropyltrimonium chloride","diethylamino hydroxybenzoyl hexyl benzoate","bis-ethylhexyloxyphenol methoxyphenyl triazine","ethylhexyl triazone","zinc oxide","titanium dioxide","ethylhexyl salicylate","homosalate","methylene bis-benzotriazolyl tetramethylbutylphenol"],
+ ["anti","tocopherol","tocopheryl acetate","ascorbic acid","ascorbyl palmitate","ferulic acid","bht","rosmarinus officinalis leaf extract"],
+ ["dand","piroctone olamine","climbazole","salicylic acid","zinc pyrithione","ketoconazole","selenium sulfide","selenium disulfide","sulfur"],
+ ["pres","phenoxyethanol","sodium benzoate","potassium sorbate","benzyl alcohol","ethylhexylglycerin","methylparaben","propylparaben","ethylparaben","butylparaben","benzoic acid","sorbic acid","dehydroacetic acid","sodium dehydroacetate","chlorphenesin","caprylhydroxamic acid","levulinic acid","sodium levulinate","p-anisic acid","sodium anisate"],
+ ["irr","methylisothiazolinone","methylchloroisothiazolinone","dmdm hydantoin","imidazolidinyl urea","diazolidinyl urea","quaternium-15","formaldehyde","sodium hydroxymethylglycinate","iodopropynyl butylcarbamate"],
+ ["frag","parfum","fragrance","aroma","linalool","limonene","citronellol","geraniol","hexyl cinnamal","coumarin","benzyl salicylate","citral","eugenol","benzyl benzoate","alpha-isomethyl ionone","butylphenyl methylpropional","amyl cinnamal","hydroxycitronellal","cinnamal","farnesol","benzyl cinnamate","isoeugenol"],
+ ["thick","sodium chloride","xanthan gum","hydroxyethylcellulose","carbomer","guar gum","hydroxypropyl methylcellulose","sclerotium gum","sodium polyacrylate","acrylates/c10-30 alkyl acrylate crosspolymer","peg-150 distearate","peg-120 methyl glucose dioleate","glycol distearate","cellulose gum","polysorbate 20","polysorbate 80","peg-40 hydrogenated castor oil","ppg-26-buteth-26","laureth-4","sodium hydroxide","triethanolamine","aminomethyl propanol","silica","starch","hydroxypropyl starch phosphate","laureth-23","ceteareth-20","steareth-21","isostearyl alcohol"],
+ ["act","niacinamide","allantoin","bisabolol","caffeine","biotin","menthol","centella asiatica extract","zinc pca","azelaic acid","camellia sinensis leaf extract","chamomilla recutita flower extract","piroctone"],
+ ["base","aqua","water","eau","aqua/water","aqua (water)"]
+];
+const ILK={};ING.forEach(([c,...n])=>n.forEach(x=>ILK[x]=c));
+const NOTE={sulf:"Limpian mucho. Bien para cuero graso o mucho producto; agresivos para tintes, rizos y cueros sensibles.",sil:"Reducen fricción y protegen del calor. Pueden acumularse si nunca usas un champú capaz de retirarlas.",alc:"En las primeras posiciones reseca; al final de la lista suele ser vehículo sin importancia.",hum:"Atraen agua. Funcionan con punto de rocío medio; en aire muy húmedo encrespan y en muy seco pueden resecar.",oilp:"Penetra en la fibra y reduce la pérdida de proteína en el lavado (aceite de coco, Rele y Mohile 2003).",chel:"Secuestran calcio, magnesio y metales: clave con agua dura, piscina y rubios.",irr:"Alérgeno de contacto frecuente: evítalo si tienes piel o cuero sensible.",frag:"Perfume o alérgeno declarado. Irrelevante para casi todos, a evitar en cueros sensibles.",bond:"Tecnología que actúa sobre los enlaces rotos en decoloraciones.",prot:"Aportan estructura. Útiles si el pelo se estira y no vuelve; en exceso, rigidez."};
+const EX=[
+ "Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Glycerin, Parfum, Polyquaternium-10, Citric Acid, Sodium Benzoate, Disodium EDTA, Limonene, Linalool",
+ "Aqua, Cetearyl Alcohol, Behentrimonium Chloride, Butyrospermum Parkii Butter, Glycerin, Hydrolyzed Keratin, Amodimethicone, Cocos Nucifera Oil, Panthenol, Phenoxyethanol, Parfum, Citric Acid, Tocopherol",
+ "Aqua, Glycerin, Cetearyl Alcohol, Behentrimonium Methosulfate, Polyquaternium-69, Aloe Barbadensis Leaf Juice, Propanediol, Hydrolyzed Wheat Protein, Phenoxyethanol, Methylisothiazolinone, Parfum",
+ "Aqua, Cyclopentasiloxane, Alcohol Denat., Dimethicone, Ethylhexyl Methoxycinnamate, Cinnamidopropyltrimonium Chloride, Tocopheryl Acetate, Polyquaternium-11, Parfum, Hexyl Cinnamal"];
+function parseInci(t){const out=[];let depth=0,cur="";for(const ch of t.replace(/\n/g,",")){if(ch==="(")depth++;if(ch===")")depth=Math.max(0,depth-1);if((ch===","||ch===";"||ch==="•")&&depth===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);
+ return out.map(s=>s.replace(/\*+/g,"").replace(/\s+/g," ").trim()).filter(Boolean).map(s=>s.replace(/\s*\(and\)\s*/ig,", "))}
+function classify(name){const n=name.toLowerCase().replace(/\s+/g," ").trim();
+ if(ILK[n])return ILK[n];const nb=n.replace(/\s*\(.*?\)\s*/g," ").trim();if(ILK[nb])return ILK[nb];
+ if(/^ci \d+/.test(n)||/basic (violet|blue|brown|red)/.test(n)||/^(hc|acid) /.test(n))return"col";
+ if(/hydrolyzed .*protein|hydrolyzed /.test(n))return"prot";if(/dimethicone|siloxane|methicone/.test(n))return n.includes("peg")?"silw":"sil";
+ if(/polyquaternium-/.test(n))return"cat";if(/ seed oil| fruit oil| kernel oil| nut oil|\boil\b/.test(n))return"oil";if(/ butter/.test(n))return"oil";if(/ extract| juice/.test(n))return"act";if(/paraben/.test(n))return"pres";if(/ sulfate$/.test(n))return"sulf";if(/glucoside|betaine|isethionate|taurate|sarcosinate|glutamate|amphoacetate/.test(n))return"surf";
+ return null}
+function renderInci(){const t=$("#inciIn").value.trim();const out=$("#inciOut");
+ if(!t){out.innerHTML=`<p class="note">Pega una lista o prueba uno de los ejemplos. El análisis usa tu diagnóstico${last?` y tu viaje a ${esc(last.d.n)}`:""}.</p>`;return}
+ const items=parseInci(t).map((n,i)=>({n,i,c:classify(n)}));
+ const oneIdx=items.findIndex(x=>["pres","frag","irr"].includes(x.c));
+ const counts={};items.forEach(x=>{const k=x.c||"?";counts[k]=(counts[k]||0)+1});
+ const g=diag(),has=c=>items.filter(x=>x.c===c),top=(c,n=5)=>items.slice(0,n).some(x=>x.c===c),pos=n=>items.findIndex(x=>x.n.toLowerCase().startsWith(n));
+ const V=[],v=(k,t,d)=>V.push({k,t,d});
+ const type=has("sulf").length||has("surf").length>1?"limpiador":has("cat").length||has("fat").length?"acondicionador o tratamiento":has("film").length||has("uv").length?"leave-in o protector":"producto";
+ if(has("sulf").length&&top("sulf",4)){if(g.colored||g.curl>=3||g.sc.has("sensible"))v("bad","Tensioactivo fuerte como base","Para tu perfil ("+[g.colored?"pelo teñido":"",g.curl>=3?"rizo":"",g.sc.has("sensible")?"cuero sensible":""].filter(Boolean).join(", ")+") es mejor un champú con tensioactivos suaves.");else v("warn","Champú de limpieza intensa","Bien para cuero graso o para retirar acumulación. Si notas sequedad, alterna con uno suave.")}
+ if(has("chel").length){v(g.hard>180||g.light||(last&&last.hv>180)?"good":"warn","Lleva quelante ("+has("chel")[0].n+")",g.hard>180||(last&&last.hv>180)?"Muy útil con el agua dura de casa o del destino.":"Ayuda a que los minerales no se fijen; en la mayoría de fórmulas está en dosis baja como estabilizante.")}
+ else if(g.hard>180||(last&&last.hv>180))v("warn","Sin quelantes","Con agua dura, complementa con un champú quelante cada una o dos semanas.");
+ const gp=pos("glycerin");if(gp>-1&&gp<4){if(last&&last.x.td>=18)v("bad","Glicerina en posición "+(gp+1),`En ${last.d.n} el punto de rocío medio es de ${fmt(last.x.td)} °C: la glicerina tirará de la humedad y favorecerá el encrespamiento.`);else if(last&&last.x.td<2)v("warn","Glicerina en posición "+(gp+1),`En ${last.d.n} el aire es muy seco: séllala con un aceite o crema.`);else v("good","Glicerina en las primeras posiciones","Humectante eficaz con punto de rocío entre 2 y 15 °C.")}
+ if(has("prot").length||has("bond").length){if(g.prot<.3)v("warn","Contiene proteína","Tu pelo está rígido o se rompe: alterna con productos sin proteína unas semanas.");else if(g.prot>.6)v("good","Contiene proteína","Tu fibra la necesita para recuperar estructura.")}
+ if(has("sil").length){if(g.fine&&top("sil",5))v("warn","Silicona no soluble alta en la lista","En pelo fino puede apelmazar. Úsala de medios a puntas y alterna con un champú que la retire.");else v("good","Silicona no soluble","Protege del calor y la fricción y aporta brillo. Solo cuidado con la acumulación si lavas siempre con fórmulas muy suaves.")}
+ if(has("oilp").length){v(g.porK==="baja"?"warn":"good","Aceite de coco",g.porK==="baja"?"Con porosidad baja puede quedarse encima y apelmazar.":"Penetra en la fibra y reduce la pérdida de proteína al lavar.")}
+ if(top("alc",5))v(g.porK==="alta"||g.curl>=3?"bad":"warn","Alcohol secante en las primeras posiciones","Se evapora y ayuda a secar rápido, pero reseca la fibra porosa y el rizo.");
+ if(has("irr").length)v(g.sc.has("sensible")||P.skin==="sensible"?"bad":"warn",has("irr")[0].n,"Conservante sensibilizante. Evítalo si tienes piel o cuero cabelludo sensible.");
+ if(has("frag").length>2&&(g.sc.has("sensible")||g.sc.has("picor")))v("warn","Perfume con varios alérgenos declarados","Con cuero sensible o picor, mejor fórmulas sin perfume.");
+ if(has("uv").length)v(last&&last.x.uv>=6?"good":"warn","Lleva filtro UV capilar",last&&last.x.uv>=6?`Muy útil con el UV ${fmt(last.x.uv)} de tu destino.`:"Útil en verano y en viajes con sol intenso.");
+ if(has("film").length&&last&&last.x.td>=18)v("good","Formador de película","Ayuda a frenar el encrespamiento con humedad alta.");
+ if(has("cat").length&&g.fine&&has("oil").length>3&&top("oil",5))v("warn","Mucho emoliente para pelo fino","Úsalo solo en puntas o elige una versión ligera.");
+ if(!V.length)v("good","Sin alertas para tu perfil","Ningún ingrediente choca con tu diagnóstico.");
+ const unknown=items.filter(x=>!x.c).length;
+ out.innerHTML=`<span class="kick">Parece un ${type} · ${items.length} ingredientes</span>
+ <div class="ing">${items.map((x,i)=>{const cc=CAT[x.c]||["Sin clasificar","transparent"];return`<span title="${esc(cc[0])}${NOTE[x.c]?": "+esc(NOTE[x.c]):""}" style="background:${cc[1]};color:#14262a;${x.c?"":"border-color:var(--line);background:transparent;color:var(--ink)"}"><i>${i+1}</i>${esc(x.n)}</span>`}).join("")}</div>
+ <div class="catlist">${Object.entries(counts).filter(([k])=>k!=="?").map(([k,n])=>`<div><span class="sw" style="background:${CAT[k][1]}"></span>${CAT[k][0]}<b>${n}</b></div>`).join("")}${unknown?`<div><span class="sw" style="border:1px solid var(--line)"></span>Sin clasificar<b>${unknown}</b></div>`:""}</div>
+ ${oneIdx>0?`<p class="note">A partir de «${esc(items[oneIdx].n)}» (posición ${oneIdx+1}) lo más probable es que todo esté por debajo del 1 %.</p>`:""}
+ <h4 style="margin:18px 0 10px">Para ti${last?` y tu viaje a ${esc(last.d.n)}`:""}</h4><ul class="verd">${V.map(x=>`<li class="${x.k}"><b>${esc(x.t)}</b>${esc(x.d)}</li>`).join("")}</ul>`}
+$("#inciIn").addEventListener("input",()=>{clearTimeout(renderInci.t);renderInci.t=setTimeout(renderInci,250)});
+document.querySelector(".ex").addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(!b)return;$("#inciIn").value=EX[+b.dataset.ex];renderInci()});
+
+/* ================= MITOS ================= */
+const MYTHS=[
+ ["no","Falso","El test del vaso de agua mide tu porosidad","Si el pelo flota o se hunde depende sobre todo del sebo, los restos de producto y la tensión superficial del agua. Te dice más cuánto tarda en empaparse y en secarse, y tu historial químico."],
+ ["no","Falso","Un filtro de ducha quita la cal","Los filtros de carbón, KDF o vitamina C reducen el cloro, pero no retiran calcio ni magnesio. La dureza solo se elimina por intercambio iónico, con un descalcificador."],
+ ["mat","Matizado","El cloro te pone el pelo verde","El color verde lo da el cobre de algicidas y tuberías. El cloro oxida la cutícula y facilita que el cobre entre, sobre todo en pelo rubio o decolorado."],
+ ["no","Falso","Las siliconas son malas para el pelo","Reducen la fricción, protegen del calor y dan brillo. El problema aparece si se acumulan porque solo usas limpiadores muy suaves que no las retiran."],
+ ["mat","Matizado","El agua dura no afecta al pelo","Los estudios de resistencia se contradicen (Srinivasan 2013 frente a Luqman 2018), pero sí está demostrado que los minerales se depositan y vuelven la fibra más rígida, sobre todo si está decolorada."],
+ ["no","Falso","Cortar las puntas hace que crezca más rápido","El pelo crece desde el folículo y el corte no lo acelera. Lo que hace es frenar que la abertura de las puntas suba, así conservas más largo."],
+ ["no","Falso","Lavarlo a diario hace que se caiga","Los pelos que ves en la ducha ya estaban en fase de caída. Lavar más o menos solo cambia cuándo los ves, no cuántos se caen."],
+ ["mat","Matizado","La sal del mar es buena para el pelo","Da textura porque eriza la cutícula, pero deshidrata por ósmosis y deja cristales que raspan. Un día no pasa nada; un verano entero sin aclarar, sí."],
+ ["mat","Matizado","Necesitas sí o sí un champú sin sulfatos","Depende del cuero cabelludo y del pelo. Con cuero graso o mucho producto, un sulfato bien formulado va bien; con tinte, rizo o cuero sensible, mejor tensioactivos suaves."],
+ ["si","Cierto","El sol daña el pelo aunque no lo notes","La radiación UV degrada proteínas de la cutícula y el pigmento. El pelo claro y decolorado acumula más daño, y la humedad alta lo acelera."]];
+$("#mythList").innerHTML=MYTHS.map(([c,v,t,d])=>`<article class="myth"><span class="v ${c}">${v}</span><h3>${t}</h3><p>${d}</p></article>`).join("");
+
+/* ================= CIENCIA ================= */
+const SCI=[
+ ['<circle cx="21" cy="21" r="20" fill="#ffe1d8"/><path d="M12 28c4-9 7-12 9-12s5 3 9 12" fill="none" stroke="#e2553f" stroke-width="2.6" stroke-linecap="round"/>',"Punto de rocío, no humedad relativa","La humedad relativa depende de la temperatura; el punto de rocío mide cuánta agua hay de verdad en el aire. Por encima de unos 18 °C el córtex absorbe agua, se hincha de forma desigual y la cutícula se levanta. Por debajo de 2 °C ocurre lo contrario y los humectantes pueden sacar agua de la fibra.","Física del sorbato agua y queratina bien establecida (Robbins). Los umbrales concretos vienen de la práctica de formulación."],
+ ['<circle cx="21" cy="21" r="20" fill="#e6efee"/><path d="M21 8c6 8 10 12 10 18a10 10 0 0 1-20 0c0-6 4-10 10-18Z" fill="#6cc3cc"/>',"Agua dura: calcio y magnesio","Los iones divalentes se fijan a los grupos aniónicos de la queratina, sobre todo en pelo decolorado, y forman jabones insolubles con los tensioactivos. Resultado: rigidez, menos brillo, peor peinado y tonos cobrizos en rubios. En la piel, más residuo de tensioactivo y más pérdida de agua.","Mixta en resistencia (Srinivasan 2013; Luqman 2018), clara en depósito y rigidez (Evans 2011) y en barrera cutánea (Danby 2018). Los descalcificadores no mejoraron el eccema infantil en un ensayo clínico (Thomas 2011)."],
+ ['<circle cx="21" cy="21" r="20" fill="#fff0d6"/><circle cx="21" cy="21" r="7" fill="#ff9a6b"/>',"Sol: proteína y color","La radiación UVB oxida la cistina de la cutícula; la UVA y la luz visible degradan la melanina y los colorantes. El pelo pierde proteína, se vuelve áspero y el color vira. El claro y el decolorado son los más afectados.","Sólida (Nogueira y Joekes 2004; Ruetsch 2000; Daniels 2026)."],
+ ['<circle cx="21" cy="21" r="20" fill="#d9efc2"/><path d="M7 24c4-4 8-4 12 0s8 4 12 0 5-3 7-1" fill="none" stroke="#0c4a55" stroke-width="2.6" stroke-linecap="round"/>',"Cloro, cobre y mar","El cloro oxida la cutícula y aumenta la fricción entre fibras; en nadadores de élite se ha observado pérdida completa de cutícula. El cobre de algicidas tiñe de verde el pelo claro. El mar deshidrata por ósmosis y deja cristales de sal.","Nanko 2000 (61 % de nadadores con decoloración frente a 0 % de controles); Fair y Gupta 1987; casos clínicos de cobre."],
+ ['<circle cx="21" cy="21" r="20" fill="#cfe3f5"/><path d="M9 25 35 16l-4 5-13 4 4 7-5 1-4-6-4 1Z" fill="#0c4a55"/>',"Calor, avión y viento","El secador a máxima temperatura y muy cerca daña más que el secado al aire; a unos 15 cm y en movimiento es aceptable. La cabina de un avión ronda el 10 a 20 % de humedad. El viento añade fricción.","Lee 2011 sobre secado; datos de humedad de cabina de aviación civil."],
+ ['<circle cx="21" cy="21" r="20" fill="#f2e6d8"/><circle cx="21" cy="19" r="8" fill="none" stroke="#0c4a55" stroke-width="2.6"/><path d="M13 32c3-4 13-4 16 0" fill="none" stroke="#0c4a55" stroke-width="2.6"/>',"Cuero cabelludo: piel con pelo","La caspa se asocia a la levadura Malassezia y a un desequilibrio del microbioma. Calor y humedad disparan sudor y sebo; el frío seco descama. Tratar el cuero cabelludo como piel es la gran tendencia de 2026 y tiene base dermatológica.","Saxena 2018 sobre microbioma; Gavazzoni Dias 2015 sobre cosmética capilar."]];
+$("#sciGrid").innerHTML=SCI.map(([ic,t,p,ev])=>`<article class="sc"><svg class="ic" viewBox="0 0 42 42" aria-hidden="true">${ic}</svg><h3>${t}</h3><p>${p}</p><p class="ev">Evidencia: ${ev}</p></article>`).join("");
+
+/* ================= ATLAS ================= */
+let sortK="h",sortD=-1;
+function renderAtlas(){const q=norm($("#aq").value.trim()),r=$("#ar").value;
+ const rows=D.filter(d=>(!q||norm(d.n+" "+d.c).includes(q))&&(!r||d.r===r)).map(d=>({...d,tdJ:CLIM[d.id]?CLIM[d.id].td[6]:null,tdE:CLIM[d.id]?CLIM[d.id].td[0]:null}));
+ rows.sort((a,b)=>{const va=sortK==="n"?a.n:sortK==="td"?a.tdJ:a.h,vb=sortK==="n"?b.n:sortK==="td"?b.tdJ:b.h;if(va==null)return 1;if(vb==null)return-1;return(sortK==="n"?va.localeCompare(vb):va-vb)*sortD});
+ $("#atb").innerHTML=rows.map(d=>{const z=hz(d.h);return`<tr><td><b>${esc(d.n)}</b><span class="nt">${esc(d.c)}</span></td><td class="n"><span class="dot" style="background:${z.c}"></span>${d.h==null?"sin dato":fmt(d.h)}<span class="nt">${z.k}</span></td><td class="n">${fmt(d.tdJ)} / ${fmt(d.tdE)} °C</td><td>${esc(d.nt)}<br><button class="go" data-go="${d.id}" type="button">Planificar</button></td></tr>`}).join("")||`<tr><td colspan="4">Ninguna ciudad coincide.</td></tr>`}
+$("#aq").addEventListener("input",renderAtlas);$("#ar").addEventListener("change",renderAtlas);
+document.querySelectorAll("th[data-s]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.s;sortD=sortK===k?-sortD:(k==="n"?1:-1);sortK=k;renderAtlas()}));
+$("#atb").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;setDest(byId[b.dataset.go]);document.getElementById("viaje").scrollIntoView()});
+
+/* ================= ARRANQUE ================= */
+function setDest(d){T.dest=d;$("#qDest").value=d.n;store.set("dest",d.world?d:d.id);update()}
+function readDates(){let f=$("#qFrom").value?pd($("#qFrom").value):null,t=$("#qTo").value?pd($("#qTo").value):null;if(!f)f=new Date();if(!t||t<f){t=new Date(f);t.setDate(t.getDate()+7);$("#qTo").value=iso(t)}T.from=f;T.to=t;store.set("dates",[iso(f),iso(t)])}
+attachSug($("#qDest"),$("#qList"),d=>{setDest(d)},true);
+$("#qf").addEventListener("submit",e=>{e.preventDefault();const v=norm($("#qDest").value.trim());const m=D.find(d=>norm(d.n)===v)||D.find(d=>norm(d.n).startsWith(v));if(m)setDest(m);else if(T.dest)update();document.getElementById("viaje").scrollIntoView()});
+["#qFrom","#qTo"].forEach(s=>$(s).addEventListener("change",()=>{readDates();update()}));
+$("#yr").textContent=new Date().getFullYear();
+const navLinks=[...document.querySelectorAll(".top nav a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+["diagnostico","viaje","etiquetas","mitos","atlas","ciencia","paula"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+renderWiz();renderActs();renderAtlas();
+const sd=store.get("dates",null);let f0,t0;
+if(sd&&pd(sd[0])>=new Date(new Date().setHours(0,0,0,0))){f0=pd(sd[0]);t0=pd(sd[1])}else{f0=new Date();f0.setDate(f0.getDate()+40);t0=new Date(f0);t0.setDate(t0.getDate()+9)}
+$("#qFrom").value=iso(f0);$("#qTo").value=iso(t0);readDates();
+const sdst=store.get("dest","cun");T.dest=typeof sdst==="string"?(byId[sdst]||byId.cun):sdst;$("#qDest").value=T.dest.n;
+renderFicha();update();
+}
+</script>
+</body>
+</html>
