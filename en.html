@@ -299,7 +299,7 @@ body.nodiag [data-pane="viajeSub:parte"] .pick,body.nodiag [data-pane="viajeSub:
 .sp h4{font:600 18px/1.3 var(--head);margin:6px 0 4px}.sp p{font-size:14.5px;margin:0 0 8px;text-align:left}
 .sp .look{font:400 12.5px/1.5 var(--mono);background:var(--lag2);padding:8px 10px}
 .sp .look b,.sp .where b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
-.exa{margin:0 0 8px;font-size:13.5px}.exa>b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--coral);margin-bottom:4px}.exa p{margin:0 0 6px!important;font-size:14px!important}.exa span{font-weight:600}.exa small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
+.exa{margin:0 0 8px;font-size:13.5px}.exa>b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--coral);margin-bottom:4px}.exa p{margin:0 0 6px!important;font-size:14px!important}.exa span{font-weight:600}.exa em{font:500 11px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:2px;white-space:nowrap}.exa .fitok{background:#d7efe7;color:#1f6f60}.exa .fitmid{background:#fbe8cf;color:#8a5212}.exa .exr{display:inline-block;margin-top:3px;background:none;border:0;padding:0;color:var(--lagT);text-decoration:underline;font:500 12.5px var(--body);cursor:pointer}.exa small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
 .sp .where{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
 .pri{align-self:flex-start;font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:2px}
 .pri.p1{background:var(--coral);color:#fff}.pri.p2{background:var(--lag);color:#fff}.pri.p3{background:var(--lag2);color:var(--ink)}
@@ -1292,7 +1292,7 @@ function cleanOCR(t){t=t.replace(/\r/g,"");const m=t.match(/(ingr[ée]dient[ie]?
  return t.replace(/[|_~{}<>«»"“”]/g,"").replace(/\s*,\s*/g,", ").replace(/\.\s*$/,"").trim()}
 
 /* el motor */
-function analyse(text,typeSel){
+function analyse(text,typeSel,noTrip){
  const items=parseInci(text).map((n,i)=>{const fx=fixName(n);const name=fx?tcase(fx):n;return{n:name,orig:fx?n:null,i,c:classify(name),k:nkey(name)}});
  const has=c=>items.filter(x=>x.c===c),top=(c,n=5)=>items.slice(0,n).some(x=>x.c===c),pos=k=>items.findIndex(x=>x.k===k||x.k.startsWith(k));
  const waterFirst=items[0]&&items[0].c==="base";
@@ -1316,7 +1316,7 @@ function analyse(text,typeSel){
  above.forEach((x,j)=>x.w=raw[j]/sa*(1-lowShare));items.filter(x=>x.low).forEach(x=>x.w=lowShare/lowN);
  /* perfil y viaje */
  const touched=isDone();const g=diag();const V=[],v=(k,t,d)=>V.push({k,t,d});
- const trip=last&&last.d?last:null;const td=trip?trip.x.td:null,uvT=trip?trip.x.uv:null,hv=trip?trip.hv:null;
+ const trip=!noTrip&&last&&last.d?last:null;const td=trip?trip.x.td:null,uvT=trip?trip.x.uv:null,hv=trip?trip.hv:null;
  const L=[];/* avisos legales */
  items.forEach(x=>{if(BANNED[x.k])L.push({k:"bad",t:x.n,d:BANNED[x.k]})});
  const cyc=items.find(x=>/^(cyclopentasiloxane|cyclomethicone|cyclohexasiloxane)$/.test(x.k));
@@ -1375,7 +1375,7 @@ function verdictBox(A){const g=A.g;const prof=A.touched?oneLine(g).split(".")[0]
  return`<div class="vhero ${A.level}"><small>${esc(A.TN)}${A.trip?" for your trip to "+esc(A.trip.d.n):""}</small><b>${esc(T[0])}</b><span>${A.touched?esc("For "+prof+(A.trip?", in "+A.trip.d.n:"")+". "+T[1]+"."):esc(T[1]+".")}</span></div>`}
 function renderInci(){const t=$("#inciIn").value.trim();const out=$("#inciOut");
  if(!t){out.innerHTML=`<div class="empty"><h3 style="font-size:22px">Scan the label of a product you have to hand</h3><p>In a few seconds you’ll see what each ingredient does, where the part of the formula below 1% starts and whether it suits ${store.get("touched",0)?"your hair":"your hair (if you take the diagnosis first)"}${last&&last.d?` and with your trip to ${esc(last.d.n)}`:""}.</p><p>No bottle nearby? Try one of the examples.</p></div>`;XR=null;return}
- const A=analyse(t,$("#xType").value);XR=A;
+ const A=analyse(t,$("#xType").value,XNT===$("#inciIn").value);XR=A;
  if(!A.items.length){out.innerHTML='<p class="empty">We didn’t find any ingredients. Check they are separated by commas.</p>';return}
  const groups={};A.items.forEach(x=>{const r=x.c?CAT[x.c][2]:"otros";(groups[r]=groups[r]||[]).push(x)});
  const order=["limpia","acond","hidrata","nutre","repara","protege","scalp","perfuma","conserva","textura","otros","base"];
@@ -1520,8 +1520,8 @@ $("#dlgX").addEventListener("click",()=>{$("#dlg").hidden=true});
 if("serviceWorker" in navigator&&location.protocol==="https:"&&window.self===window.top){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
 /* ================= WHAT TO BUY ================= */
-const CH={super:["Supermarket",[2,5],"Lots of basic choice and low prices. Read the label carefully: some formulas are excellent and others are very basic."],
- drog:["Perfumery and drugstore",[4,12],"More treatment ranges and travel sizes. Good balance between price and formula."],
+const CH={super:["Supermarket (Mercadona, Lidl, Carrefour)",[2,5],"Lots of basic choice and low prices. Read the label carefully: some formulas are excellent and others are very basic."],
+ drog:["Perfumery and beauty store (Druni, Primor)",[4,12],"More treatment ranges and travel sizes. Good balance between price and formula."],
  farma:["Pharmacy and parapharmacy",[9,20],"Formulas for sensitive scalps, dandruff and hair loss, with more dermatological control."],
  pelu:["Professional salon",[12,30],"Large sizes and technical products (chelating shampoos, bond builders, toners)."],
  online:["Online shop",[3,25],"You can find everything and compare ingredient lists before buying."]};
@@ -1545,30 +1545,52 @@ function shopList(g){const L=[],add=(id,pri,t,why,look,mult,key)=>L.push({id,pri
  return L}
 /* Ejemplos de productos: lista de ingredientes publicada, revisada en diciembre de 2026 */
 const EXA=[
- ["champu-suave",["super"],"Deliplus (Mercadona)","Zero shampoo","Sulfate free: its base is Sodium Lauroyl Methyl Isethionate with Sodium Methyl Cocoyl Taurate."],
+ ["champu-suave",["super"],"Deliplus (Mercadona)","Zero Shampoo","Sulfate free: its base is Sodium Lauroyl Methyl Isethionate with Sodium Methyl Cocoyl Taurate.","Aqua, Sodium Lauroyl Methyl Isethionate, Cocamidopropyl Betaine, Sodium Methyl Cocoyl Taurate, PEG-7 Glyceryl Cocoate, Citric Acid, Phenoxyethanol"],
+ ["champu-suave",["super","drog"],"L'Oréal Paris","Elvive Low Shampoo","Sulfate-free cleansing cream: it barely lathers."],
+ ["champu-suave",["drog","farma"],"Caudalie","Gentle Treating Shampoo","No sulfates or silicones, made for frequent use and coloured hair."],
+ ["champu-suave",["drog"],"Arganour (Druni, Primor)","Sulfate-free moisturising shampoo","Sulfate free, with hyaluronic acid."],
+ ["champu-suave",["drog"],"Novex (Druni)","Mis Rizos shampoo","No sulfates or silicones; made for curls."],
+ ["champu-suave",["drog"],"Naturvital (Primor)","Organic Salon sulfate-free shampoo","Sulfate free, for a sensitive scalp."],
+ ["champu-suave",["drog","pelu","online"],"Olaplex","Nº4 Bond Maintenance Shampoo","Sulfate free, with the brand’s bond repairer."],
+ ["champu-suave",["pelu","drog","online"],"Redken","Acidic Bonding Concentrate (shampoo)","Decyl Glucoside and Sodium Cocoyl Isethionate, with Citric Acid and panthenol.","Aqua, Decyl Glucoside, Sodium Cocoyl Isethionate, Cocamidopropyl Betaine, Citric Acid, Sodium Hydroxide, Panthenol, Glycerin, Dimethicone, PEG-150 Distearate, Sodium Benzoate, Sodium Chloride"],
  ["champu-suave",["pelu","online"],"L'Oréal Professionnel","Metal Detox (shampoo)","Sulfate free, with an agent that removes metals such as copper."],
- ["champu-fuerte",["super"],"Deliplus (Mercadona)","Detox shampoo","Deep clean with Sodium Lauryl Sulfate: useful to remove build-up."],
+ ["champu-fuerte",["super"],"Deliplus (Mercadona)","Detox Shampoo","Deep clean with Sodium Lauryl Sulfate: useful to remove build-up."],
+ ["champu-fuerte",["super","drog"],"Garnier","Fructis Pure Clean Hair Reset (purificante)","Sodium Laureth Sulfate with Coco-Betaine: a thorough clean.","Aqua, Sodium Laureth Sulfate, Coco-Betaine, Citric Acid, Sodium Benzoate, Sodium Hydroxide, Parfum"],
+ ["champu-fuerte",["super","drog"],"Garnier","Original Remedies Rellenador","Ammonium Lauryl Sulfate como limpiador principal.","Aqua, Ammonium Lauryl Sulfate, Sodium Chloride, Cocamidopropyl Betaine, Sodium Hydroxide, Sodium Benzoate, Parfum"],
+ ["champu-fuerte",["drog"],"Arganour (Druni, Primor)","Shampoo for oily hair","Sulfate free, with Zinc PCA to balance sebum: the gentle option for an oily scalp."],
  ["anti",["super","drog"],"H&S","Anti-dandruff shampoo (several versions)","Piroctone Olamine with Sodium Laureth Sulfate."],
  ["anti",["drog"],"Ziaja Med","Anti-dandruff shampoo","Piroctone Olamine and Zinc Coceth Sulfate."],
- ["anti",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Sulfate free, with Piroctone Olamine and a chelating agent."],
- ["anti",["farma"],"ISDIN","Nutradeica anti-dandruff","Piroctone Olamine; there are versions for oily and dry dandruff."],
- ["anti",["farma","drog"],"Iraltone","DS shampoo","Piroctone Olamine, Climbazole and Salicylic Acid."],
+ ["anti",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Sulfate free, with Piroctone Olamine and a chelator."],
+ ["anti",["farma"],"ISDIN","Nutradeica anti-dandruff","Piroctone Olamine; there is a version for oily dandruff and one for dry dandruff.","Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, TEA-Lauryl Sulfate, Glycereth-2 Cocoate, Sodium Cocoamphoacetate, Laureth-9, Parfum, Phenoxyethanol, Piroctone Olamine, Lactic Acid"],
+ ["anti",["farma","drog"],"Iraltone","DS Shampoo","Piroctone Olamine, Climbazole and Salicylic Acid."],
  ["anti",["pelu"],"L'Oréal Professionnel","Scalp Advanced anti-dandruff","Piroctone Olamine and Salicylic Acid."],
+ ["acond",["super","drog"],"L'Oréal Paris","Elvive Hydra Hyaluronic (conditioner)","Behentrimonium Chloride and Cetrimonium Chloride with light silicones and glycerin.","Aqua, Cetearyl Alcohol, Dimethicone, Glycerin, Behentrimonium Chloride, Parfum, Amodimethicone, Phenoxyethanol, Cetrimonium Chloride, Isopropyl Alcohol, Lactic Acid, Sodium Hyaluronate"],
+ ["acond",["super","drog"],"Garnier","Fructis Hair Food Aloe Vera","No silicones or protein; it contains sunflower and coconut oils.","Aqua, Glycerin, Cetearyl Alcohol, Helianthus Annuus Seed Oil, Aloe Barbadensis Leaf Juice, Cocos Nucifera Oil, Stearamidopropyl Dimethylamine, Glyceryl Stearate, Hydroxypropyl Guar, Caprylyl Glycol, Citric Acid"],
  ["masc-prot",["super"],"Cien (Lidl)","Total Repair mask","With keratin and provitamin B5, according to the brand."],
+ ["masc-prot",["super","drog"],"Gliss (Schwarzkopf)","Total Repair 2-in-1 treatment","Hydrolyzed Keratin in sixth place, with Behentrimonium Chloride.","Aqua, Cetearyl Alcohol, Isopropyl Myristate, Behentrimonium Chloride, Distearoylethyl Hydroxyethylmonium Methosulfate, Hydrolyzed Keratin, Prunus Armeniaca Kernel Oil"],
  ["masc-hid",["super"],"Deliplus (Mercadona)","Hydra mask","With hyaluronic acid, niacinamide and panthenol, according to the brand."],
+ ["masc-hid",["super","drog"],"Garnier","Fructis Hair Food Aloe Vera","Glycerin, aloe and coconut oil, no protein. Also works as a leave-in.","Aqua, Glycerin, Cetearyl Alcohol, Helianthus Annuus Seed Oil, Aloe Barbadensis Leaf Juice, Cocos Nucifera Oil, Stearamidopropyl Dimethylamine, Glyceryl Stearate, Hydroxypropyl Guar, Caprylyl Glycol, Citric Acid"],
  ["masc-dos",["super"],"Cien (Lidl) and Deliplus (Mercadona)","Total Repair (protein) + Hydra (moisture)","Alternate one each week."],
- ["term",["super"],"Deliplus (Mercadona)","Termo Protect","Heat protection spray for straighteners and hairdryers."],
+ ["masc-dos",["super","drog"],"Gliss + Garnier","Total Repair (protein) + Hair Food Aloe (moisture)","Alternate one each week."],
+ ["term",["super"],"Deliplus (Mercadona)","Termo Protect","Protective spray for straighteners and hairdryers."],
+ ["term",["super","drog"],"Gliss (Schwarzkopf)","Express Repair spray conditioner","Light silicones with keratin; the brand states protection up to 230 °C.","Aqua, Trisiloxane, Dimethicone, Prunus Armeniaca Kernel Oil, Phenyl Trimethicone, Hydrolyzed Keratin, Dimethiconol, Polyquaternium-16, Cetrimonium Chloride, Parfum, Lactic Acid, Sodium Benzoate, Glycerin"],
  ["quel",["pelu","online"],"L'Oréal Professionnel","Metal Detox (shampoo)","With Glicoamine, which removes metals such as copper."],
- ["quel",["online"],"Olaplex","Broad Spectrum Chelating Treatment","Dedicated chelating treatment for limescale and metals."],
- ["quel",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Contains Trisodium Ethylenediamine Disuccinate (a chelating agent); useful if you also have dandruff."],
- ["bond",["pelu","online","drog"],"Olaplex","Nº.3 Hair Perfector","Bis-Aminopropyl Diglycol Dimaleate. Applied before shampooing."],
- ["leave",["super"],"Deliplus (Mercadona)","Curl Perfect curl activating gel","Gel with glycerin to define curls."],
- ["leave",["super"],"Deliplus (Mercadona)","Hydra Instant Conditioner","Leave-in conditioner spray."],
+ ["quel",["online"],"Olaplex","Broad Spectrum Chelating Treatment","A dedicated chelating treatment for limescale and metals."],
+ ["quel",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Contains Trisodium Ethylenediamine Disuccinate (a chelator); useful if you also have dandruff."],
+ ["bond",["pelu","online","drog"],"Olaplex","Nº.3 Hair Perfector","Bis-Aminopropyl Diglycol Dimaleate. Applied before shampoo."],
+ ["bond",["drog","online"],"K18","Leave-In Molecular Repair Mask","sh-Oligopeptide-78 peptide, leave-in. Alcohol is the second ingredient.","Aqua, Alcohol Denat., Propylene Glycol, Cetearyl Alcohol, Dicaprylyl Ether, Cetyl Esters, Behentrimonium Chloride, Polysorbate 20, sh-Oligopeptide-78, Hydrolyzed Wheat Protein"],
+ ["leave",["super"],"Deliplus (Mercadona)","Curl Perfect curl activating gel","Glycerin gel to define curls."],
+ ["leave",["super"],"Deliplus (Mercadona)","Hydra Instant Conditioner","Leave-in spray conditioner."],
  ["leave",["super"],"Secret Code (Lidl)","Curly range","Curl routine with coconut oil."],
+ ["leave",["super","drog"],"Garnier","Fructis Hair Food Aloe Vera (as a leave-in)","Can be left in, in small amounts: glycerin, aloe and coconut."],
  ["mat",["super","drog"],"L'Oréal Paris","Elvive Colour Vive Purple","CI 60730 with Sodium Laureth Sulfate: use it once a week."],
+ ["mat",["drog","pelu","online"],"Fanola","No Yellow Shampoo","CI 60730 (Acid Violet 43) with Sodium Laureth Sulfate.","Aqua, Sodium Laureth Sulfate, Sodium Cocoamphoacetate, Decyl Glucoside, Cocamidopropyl Betaine, Citric Acid, CI 60730, Parfum, Benzyl Alcohol, Propylene Glycol, Sodium Chloride"],
  ["mat",["drog"],"Ecoderma","Violet Blond Shampoo","CI 60730 with Sodium Coco-Sulfate."],
- ["mat",["farma"],"Phyto","Violet shampoo","Gentle base (Sodium Lauroyl Sarcosinate) with CI 60730."]];
-function exFor(key,chs){const all=EXA.filter(e=>e[0]===key);const mine=all.filter(e=>e[1].some(c=>chs.includes(c)));return{mine,other:all.filter(e=>!mine.includes(e))}}
+ ["mat",["farma"],"Phyto","Violet Shampoo","Gentle base (Sodium Lauroyl Sarcosinate) with CI 60730."]];
+const XTYPE={acond:"acond","champu-suave":"champu","champu-fuerte":"champu",anti:"champu",quel:"champu",mat:"champu","masc-prot":"acond","masc-hid":"acond","masc-dos":"acond",term:"sin",leave:"sin",bond:"sin"};
+let XNT=null;
+function fitEx(e){if(!e[5])return null;try{return analyse(e[5],XTYPE[e[0]]||"auto",true).level}catch(_){return null}}
+function exFor(key,chs){const rk={ok:0,mid:1,gen:1,null:2,no:9};const all=EXA.filter(e=>e[0]===key).map(e=>Object.assign([...e],{fit:fitEx(e)})).filter(e=>e.fit!=="no").sort((a,b)=>rk[a.fit]-rk[b.fit]);const mine=all.filter(e=>e[1].some(c=>chs.includes(c)));return{mine,other:all.filter(e=>!mine.includes(e))}}
 function priceOf(it,chs){let ok=chs.filter(c=>!(NOTIN[it.id]||[]).includes(c));const miss=!ok.length;if(miss)ok=["pelu","online"];let best=null;
  ok.forEach(c=>{const r=CH[c][1];const lo=Math.round(r[0]*it.mult),hi=Math.max(lo+1,Math.round(r[1]*it.mult));if(!best||lo<best.lo)best={lo,hi,best:c}});return{...best,miss}}
 function renderCompra(){const el=$("#compra");if(!el)return;
@@ -1583,11 +1605,12 @@ function renderCompra(){const el=$("#compra");if(!el)return;
   <div><span class="fl">Your budget</span><div class="chips" data-shop="b">${[["ajustado","Tight","up to 20 €"],["medio","Medium","from 20 to 50 €"],["amplio","Generous","over 50 €"]].map(([v,l,s])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.b===v}">${l}<small>${s}</small></button>`).join("")}</div></div>
   <div><span class="fl">Where do you usually shop?</span><div class="chips" data-shop="c">${Object.entries(CH).map(([k,[l]])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${chs.includes(k)}">${l}</button>`).join("")}</div></div></div>
  <div class="shopsum"><span class="kick">Your shopping</span><h3>${ins.length} products, between ${tmin} and ${tmax} €</h3><p>Start with the essentials. When you’re in the shop, scan the label with <a href="#rayos">X-ray</a> to confirm it suits you.</p></div>
- <div class="shop">${ins.map(it=>`<article class="box sp"><span class="pri p${it.pri}">${P1[it.pri]}</span><h4>${esc(it.t)}</h4><p>${esc(it.why)}</p><p class="look"><b>Look for on the label</b>${esc(it.look)}</p>${(()=>{const X=exFor(it.key,chs);const L=X.mine.length?X.mine:X.other.slice(0,1);return L.length?`<div class="exa"><b>${X.mine.length?"Examples in your shops":"Example in another shop"}</b>${L.slice(0,2).map(e=>`<p><span>${esc(e[2])}</span> ${esc(e[3])}<small>${esc(e[4])}</small></p>`).join("")}</div>`:""})()}<p class="where"><b>${esc(CH[it.p.best][0])}</b>From ${it.p.lo} to ${it.p.hi} € approx.${it.p.miss?" Not usually found in the shops you ticked.":""}</p></article>`).join("")}</div>
+ <div class="shop">${ins.map(it=>`<article class="box sp"><span class="pri p${it.pri}">${P1[it.pri]}</span><h4>${esc(it.t)}</h4><p>${esc(it.why)}</p><p class="look"><b>Look for on the label</b>${esc(it.look)}</p>${(()=>{const X=exFor(it.key,chs);const L=X.mine.length?X.mine:X.other.slice(0,1);return L.length?`<div class="exa"><b>${X.mine.length?"Examples in your shops":"Example in another shop"}</b>${L.slice(0,3).map(e=>`<p><span>${esc(e[2])}</span> ${esc(e[3])}${e.fit==="ok"?' <em class="fitok">Fits you</em>':e.fit==="mid"?' <em class="fitmid">With caveats</em>':""}<small>${esc(e[4])}</small>${e[5]?`<button type="button" class="exr" data-exr="${esc(e[5])}" data-ext="${XTYPE[e[0]]||"auto"}">See its X-ray</button>`:""}</p>`).join("")}</div>`:""})()}<p class="where"><b>${esc(CH[it.p.best][0])}</b>From ${it.p.lo} to ${it.p.hi} € approx.${it.p.miss?" Not usually found in the shops you ticked.":""}</p></article>`).join("")}</div>
  ${outs.length?`<p class="note">Outside your budget for now: ${outs.map(x=>esc(x.t.toLowerCase())).join(", ")}.</p>`:""}
  <p class="note">Guide market prices in Spain for a standard size; they vary by size and shop. The examples are independent: Hebra has no commercial relationship with any brand and isn’t paid to mention them. We chose them because their published ingredient list matches what you’re looking for (checked in December 2026). Formulas change: scan the label before buying. Trademarks belong to their owners.</p>
  <div class="shopch">${chs.map(c=>`<div><b>${CH[c][0]}</b><p>${CH[c][2]}</p></div>`).join("")}</div>`}
-$("#compra").addEventListener("click",e=>{const b=e.target.closest("[data-shop] .chip");if(!b)return;const k=b.parentElement.dataset.shop;const S=cur().shop||{b:"medio",c:["super","drog"]};
+$("#compra").addEventListener("click",e=>{const xr=e.target.closest("[data-exr]");if(xr){XNT=xr.dataset.exr;$("#inciIn").value=xr.dataset.exr;$("#xType").value=xr.dataset.ext;location.hash="#rayos";renderInci();return}
+ const b=e.target.closest("[data-shop] .chip");if(!b)return;const k=b.parentElement.dataset.shop;const S=cur().shop||{b:"medio",c:["super","drog"]};
  if(k==="b")S.b=b.dataset.v;else{const s=new Set(S.c);s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);S.c=[...s]}
  cur().shop=S;saveProf();renderCompra()});
 
