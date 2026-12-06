@@ -1,5 +1,5 @@
 /* Hebra: funciona sin conexión. Cambia VERSION al publicar una versión nueva. */
-const VERSION = "hebra-v5-3";
+const VERSION = "hebra-v5-4";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "paula.jpg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

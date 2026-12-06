@@ -59,6 +59,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .seg button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--coral)}
 @media(max-width:760px){.cols2{columns:1}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hv{margin-bottom:10px}.hv .vbox{max-width:300px}
 .lv{margin-bottom:34px}.lv .vbox{max-width:300px}
 .vband{background:var(--lag);color:#eaf6f5}.vband h2{color:#fff}.vband p{color:#cfe5e3}.vband .kick{color:#ffd2c4}
 .vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -203,8 +204,12 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
   </div>
 </div></div>
 <div class="band"><div class="wrap">
-  <span class="kick">How it works</span>
-  <h2>Your hair first. Everything else after</h2>
+  <div class="vgrid hv">
+    <div><span class="kick">How it works</span>
+    <h2>Your hair first. Everything else after</h2>
+    <p>See in one minute how to use Hebra: the hair quiz, your routine, what to buy, the plan for your trips and the label scanner.</p></div>
+    <div class="vbox"><video src="howto-en.mp4" poster="howto-poster-en.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Video: how Hebra works, with subtitles"></video></div>
+  </div>
   <div class="how">
     <a class="hw" href="#mipelo" data-sub="peloSub:preguntas"><span class="n">1</span><h3>Your diagnosis</h3><p>Ten questions about shape, thickness, chemical history and scalp. Four minutes.</p></a>
     <a class="hw" href="#mipelo" data-sub="peloSub:rutina"><span class="n">2</span><h3>Your routine and your shopping</h3><p>What to do at home and which products to look for based on your budget and where you shop.</p></a>
@@ -294,6 +299,7 @@ body.nodiag [data-pane="viajeSub:parte"] .pick,body.nodiag [data-pane="viajeSub:
 .sp h4{font:600 18px/1.3 var(--head);margin:6px 0 4px}.sp p{font-size:14.5px;margin:0 0 8px;text-align:left}
 .sp .look{font:400 12.5px/1.5 var(--mono);background:var(--lag2);padding:8px 10px}
 .sp .look b,.sp .where b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
+.exa{margin:0 0 8px;font-size:13.5px}.exa>b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--coral);margin-bottom:4px}.exa p{margin:0 0 6px!important;font-size:14px!important}.exa span{font-weight:600}.exa small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4}
 .sp .where{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
 .pri{align-self:flex-start;font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:2px}
 .pri.p1{background:var(--coral);color:#fff}.pri.p2{background:var(--lag);color:#fff}.pri.p3{background:var(--lag2);color:var(--ink)}
@@ -1520,16 +1526,16 @@ const CH={super:["Supermarket",[2,5],"Lots of basic choice and low prices. Read 
  pelu:["Professional salon",[12,30],"Large sizes and technical products (chelating shampoos, bond builders, toners)."],
  online:["Online shop",[3,25],"You can find everything and compare ingredient lists before buying."]};
 const NOTIN={quel:["super"],bond:["super","drog"],serum:["super"]};
-function shopList(g){const L=[],add=(id,pri,t,why,look,mult)=>L.push({id,pri,t,why,look,mult});
+function shopList(g){const L=[],add=(id,pri,t,why,look,mult,key)=>L.push({id,pri,t,why,look,mult,key:key||id});
  const strong=g.scalp==="graso"&&!g.colored&&!g.light&&g.curl<3&&!g.sc.has("sensible");
  if(g.sc.has("caspa"))add("anti",1,"Anti-dandruff shampoo","For your dandruff: alternate with your usual shampoo twice a week.","Piroctone Olamine or Climbazole among the ingredients; Salicylic Acid if there are flakes",1.1);
- add("champu",1,strong?"Full cleansing shampoo":"Gentle shampoo",strong?"Your scalp gets oily quickly and can handle a deep clean.":"Cleanses without stripping colour or drying the fibre.",strong?"Sodium Laureth Sulfate or Sodium C14-16 Olefin Sulfonate together with Cocamidopropyl Betaine":"In the first positions: Sodium Cocoyl Isethionate, Coco-Glucoside, Cocamidopropyl Betaine or Disodium Laureth Sulfosuccinate. Ideally no Sodium Lauryl Sulfate at the top",1);
+ add("champu",1,strong?"Full cleansing shampoo":"Gentle shampoo",strong?"Your scalp gets oily quickly and can handle a deep clean.":"Cleanses without stripping colour or drying the fibre.",strong?"Sodium Laureth Sulfate or Sodium C14-16 Olefin Sulfonate together with Cocamidopropyl Betaine":"In the first positions: Sodium Cocoyl Isethionate, Coco-Glucoside, Cocamidopropyl Betaine or Disodium Laureth Sulfosuccinate. Ideally no Sodium Lauryl Sulfate at the top",1,strong?"champu-fuerte":"champu-suave");
  add("acond",1,g.fine?"Light conditioner":"Conditioner","Detangles, removes static and closes the cuticle after every wash.",g.fine?"Behentrimonium Chloride or Cetrimonium Chloride near the top, and oils or butters near the end":"Cetearyl Alcohol and Behentrimonium Chloride in the first positions",1);
  if(P.heat!=="nunca")add("term",1,"Heat protector","You use heat: without a protector, the fibre loses protein and splits at the ends.","Dimethicone, Amodimethicone or Polyquaternium-55 before the fragrance",1.1);
- if(g.prot>.6&&g.hyd>.6)add("masc",2,"Two masks: one with protein and one moisturising","Your fibre needs structure and flexibility. Alternate one week each.","Protein: Hydrolyzed Keratin or Hydrolyzed Wheat Protein. Moisture: Glycerin, Panthenol, Butyrospermum Parkii Butter",2.4);
- else if(g.prot>.6)add("masc",2,"Protein mask","Your hair stretches and doesn’t spring back: it lacks structure.","Hydrolyzed Keratin, Hydrolyzed Wheat Protein or Hydrolyzed Rice Protein before the fragrance",1.3);
- else if(g.hyd>.6)add("masc",2,"Moisturising mask with no protein","Your hair is stiff or brittle: it needs flexibility, not more structure.","Glycerin, Panthenol, Cetearyl Alcohol and butters; no hydrolysed proteins",1.3);
- else add("masc",3,"Nourishing mask","To maintain the fibre every one or two weeks.","Cetearyl Alcohol, Behentrimonium Chloride and some oil or butter near the top",1.3);
+ if(g.prot>.6&&g.hyd>.6)add("masc",2,"Two masks: one with protein and one moisturising","Your fibre needs structure and flexibility. Alternate one week each.","Protein: Hydrolyzed Keratin or Hydrolyzed Wheat Protein. Moisture: Glycerin, Panthenol, Butyrospermum Parkii Butter",2.4,"masc-dos");
+ else if(g.prot>.6)add("masc",2,"Protein mask","Your hair stretches and doesn’t spring back: it lacks structure.","Hydrolyzed Keratin, Hydrolyzed Wheat Protein or Hydrolyzed Rice Protein before the fragrance",1.3,"masc-prot");
+ else if(g.hyd>.6)add("masc",2,"Moisturising mask with no protein","Your hair is stiff or brittle: it needs flexibility, not more structure.","Glycerin, Panthenol, Cetearyl Alcohol and butters; no hydrolysed proteins",1.3,"masc-hid");
+ else add("masc",3,"Nourishing mask","To maintain the fibre every one or two weeks.","Cetearyl Alcohol, Behentrimonium Chloride and some oil or butter near the top",1.3,"masc-hid");
  if(g.hard>180||g.light)add("quel",2,"Chelating shampoo",g.hard>180?`The water at your home is around ${fmt(g.hard)} mg/L of limescale: once every one or two weeks removes it from your hair.`:"Lightened hair picks up minerals and metals and changes tone.","Disodium EDTA, Tetrasodium Glutamate Diacetate or Sodium Phytate within the first ten",1.3);
  if(g.dmg>=4.5)add("bond",2,"Bond builder","Your chemical history is intense: it helps the fibre recover strength.","Bis-Aminopropyl Diglycol Dimaleate or Maleic Acid",2);
  if(g.curl>=2||g.porK==="alta")add("leave",2,g.curl>=3?"Leave-in and gel for curls":"Leave-in or leave-on cream",g.curl>=2?"Defines shape and tames frizz without rinsing.":"Your porous fibre loses water straight away: seal it after washing.",g.fine?"Polyquaternium-11 or PVP, and little oil":"Glycerin or Aloe Barbadensis Leaf Juice with Behentrimonium Chloride or Polyquaternium-69",1.2);
@@ -1537,6 +1543,32 @@ function shopList(g){const L=[],add=(id,pri,t,why,look,mult)=>L.push({id,pri,t,w
  if(g.colored||g.light)add("uv",3,"Colour protector with UV filter","Sun and chlorine are what dull colour most.","Ethylhexyl Methoxycinnamate or Cinnamidopropyltrimonium Chloride",1.3);
  if(g.scalp==="seco"||g.sc.has("picor"))add("serum",3,"Soothing scalp serum","Your scalp is dry or itchy: soothes and strengthens its barrier.","Niacinamide, Panthenol, Allantoin or Bisabolol, and no fragrance",1.6);
  return L}
+/* Ejemplos de productos: lista de ingredientes publicada, revisada en diciembre de 2026 */
+const EXA=[
+ ["champu-suave",["super"],"Deliplus (Mercadona)","Zero shampoo","Sulfate free: its base is Sodium Lauroyl Methyl Isethionate with Sodium Methyl Cocoyl Taurate."],
+ ["champu-suave",["pelu","online"],"L'Oréal Professionnel","Metal Detox (shampoo)","Sulfate free, with an agent that removes metals such as copper."],
+ ["champu-fuerte",["super"],"Deliplus (Mercadona)","Detox shampoo","Deep clean with Sodium Lauryl Sulfate: useful to remove build-up."],
+ ["anti",["super","drog"],"H&S","Anti-dandruff shampoo (several versions)","Piroctone Olamine with Sodium Laureth Sulfate."],
+ ["anti",["drog"],"Ziaja Med","Anti-dandruff shampoo","Piroctone Olamine and Zinc Coceth Sulfate."],
+ ["anti",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Sulfate free, with Piroctone Olamine and a chelating agent."],
+ ["anti",["farma"],"ISDIN","Nutradeica anti-dandruff","Piroctone Olamine; there are versions for oily and dry dandruff."],
+ ["anti",["farma","drog"],"Iraltone","DS shampoo","Piroctone Olamine, Climbazole and Salicylic Acid."],
+ ["anti",["pelu"],"L'Oréal Professionnel","Scalp Advanced anti-dandruff","Piroctone Olamine and Salicylic Acid."],
+ ["masc-prot",["super"],"Cien (Lidl)","Total Repair mask","With keratin and provitamin B5, according to the brand."],
+ ["masc-hid",["super"],"Deliplus (Mercadona)","Hydra mask","With hyaluronic acid, niacinamide and panthenol, according to the brand."],
+ ["masc-dos",["super"],"Cien (Lidl) and Deliplus (Mercadona)","Total Repair (protein) + Hydra (moisture)","Alternate one each week."],
+ ["term",["super"],"Deliplus (Mercadona)","Termo Protect","Heat protection spray for straighteners and hairdryers."],
+ ["quel",["pelu","online"],"L'Oréal Professionnel","Metal Detox (shampoo)","With Glicoamine, which removes metals such as copper."],
+ ["quel",["online"],"Olaplex","Broad Spectrum Chelating Treatment","Dedicated chelating treatment for limescale and metals."],
+ ["quel",["drog","online"],"Valquer","Zero anti-dandruff shampoo","Contains Trisodium Ethylenediamine Disuccinate (a chelating agent); useful if you also have dandruff."],
+ ["bond",["pelu","online","drog"],"Olaplex","Nº.3 Hair Perfector","Bis-Aminopropyl Diglycol Dimaleate. Applied before shampooing."],
+ ["leave",["super"],"Deliplus (Mercadona)","Curl Perfect curl activating gel","Gel with glycerin to define curls."],
+ ["leave",["super"],"Deliplus (Mercadona)","Hydra Instant Conditioner","Leave-in conditioner spray."],
+ ["leave",["super"],"Secret Code (Lidl)","Curly range","Curl routine with coconut oil."],
+ ["mat",["super","drog"],"L'Oréal Paris","Elvive Colour Vive Purple","CI 60730 with Sodium Laureth Sulfate: use it once a week."],
+ ["mat",["drog"],"Ecoderma","Violet Blond Shampoo","CI 60730 with Sodium Coco-Sulfate."],
+ ["mat",["farma"],"Phyto","Violet shampoo","Gentle base (Sodium Lauroyl Sarcosinate) with CI 60730."]];
+function exFor(key,chs){const all=EXA.filter(e=>e[0]===key);const mine=all.filter(e=>e[1].some(c=>chs.includes(c)));return{mine,other:all.filter(e=>!mine.includes(e))}}
 function priceOf(it,chs){let ok=chs.filter(c=>!(NOTIN[it.id]||[]).includes(c));const miss=!ok.length;if(miss)ok=["pelu","online"];let best=null;
  ok.forEach(c=>{const r=CH[c][1];const lo=Math.round(r[0]*it.mult),hi=Math.max(lo+1,Math.round(r[1]*it.mult));if(!best||lo<best.lo)best={lo,hi,best:c}});return{...best,miss}}
 function renderCompra(){const el=$("#compra");if(!el)return;
@@ -1551,9 +1583,9 @@ function renderCompra(){const el=$("#compra");if(!el)return;
   <div><span class="fl">Your budget</span><div class="chips" data-shop="b">${[["ajustado","Tight","up to 20 €"],["medio","Medium","from 20 to 50 €"],["amplio","Generous","over 50 €"]].map(([v,l,s])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${S.b===v}">${l}<small>${s}</small></button>`).join("")}</div></div>
   <div><span class="fl">Where do you usually shop?</span><div class="chips" data-shop="c">${Object.entries(CH).map(([k,[l]])=>`<button type="button" class="chip" data-v="${k}" aria-pressed="${chs.includes(k)}">${l}</button>`).join("")}</div></div></div>
  <div class="shopsum"><span class="kick">Your shopping</span><h3>${ins.length} products, between ${tmin} and ${tmax} €</h3><p>Start with the essentials. When you’re in the shop, scan the label with <a href="#rayos">X-ray</a> to confirm it suits you.</p></div>
- <div class="shop">${ins.map(it=>`<article class="box sp"><span class="pri p${it.pri}">${P1[it.pri]}</span><h4>${esc(it.t)}</h4><p>${esc(it.why)}</p><p class="look"><b>Look for on the label</b>${esc(it.look)}</p><p class="where"><b>${esc(CH[it.p.best][0])}</b>From ${it.p.lo} to ${it.p.hi} € approx.${it.p.miss?" Not usually found in the shops you ticked.":""}</p></article>`).join("")}</div>
+ <div class="shop">${ins.map(it=>`<article class="box sp"><span class="pri p${it.pri}">${P1[it.pri]}</span><h4>${esc(it.t)}</h4><p>${esc(it.why)}</p><p class="look"><b>Look for on the label</b>${esc(it.look)}</p>${(()=>{const X=exFor(it.key,chs);const L=X.mine.length?X.mine:X.other.slice(0,1);return L.length?`<div class="exa"><b>${X.mine.length?"Examples in your shops":"Example in another shop"}</b>${L.slice(0,2).map(e=>`<p><span>${esc(e[2])}</span> ${esc(e[3])}<small>${esc(e[4])}</small></p>`).join("")}</div>`:""})()}<p class="where"><b>${esc(CH[it.p.best][0])}</b>From ${it.p.lo} to ${it.p.hi} € approx.${it.p.miss?" Not usually found in the shops you ticked.":""}</p></article>`).join("")}</div>
  ${outs.length?`<p class="note">Outside your budget for now: ${outs.map(x=>esc(x.t.toLowerCase())).join(", ")}.</p>`:""}
- <p class="note">Guide market prices in Spain for a standard size; vary by size and shop. Hebra doesn’t recommend brands or get paid to: we tell you what to look for and you choose.</p>
+ <p class="note">Guide market prices in Spain for a standard size; they vary by size and shop. The examples are independent: Hebra has no commercial relationship with any brand and isn’t paid to mention them. We chose them because their published ingredient list matches what you’re looking for (checked in December 2026). Formulas change: scan the label before buying. Trademarks belong to their owners.</p>
  <div class="shopch">${chs.map(c=>`<div><b>${CH[c][0]}</b><p>${CH[c][2]}</p></div>`).join("")}</div>`}
 $("#compra").addEventListener("click",e=>{const b=e.target.closest("[data-shop] .chip");if(!b)return;const k=b.parentElement.dataset.shop;const S=cur().shop||{b:"medio",c:["super","drog"]};
  if(k==="b")S.b=b.dataset.v;else{const s=new Set(S.c);s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);S.c=[...s]}
